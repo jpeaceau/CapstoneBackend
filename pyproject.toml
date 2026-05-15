@@ -1,0 +1,57 @@
+[tool.poetry]
+name = "cbf-master-db"
+version = "0.1.0"
+description = "Community Broadcasting Foundation analytical master database — ACMA / ABS / ACNC integration with applicant validator"
+authors = ["CBF Capstone Project"]
+readme = "README.md"
+license = "Proprietary"
+packages = [
+  { include = "cbf_etl", from = "src" },
+  { include = "cbf_validator", from = "src" },
+  { include = "cbf_common", from = "src" },
+]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+duckdb = "^1.1"
+geopandas = "^1.0"
+pandas = "^2.0"
+pyarrow = "^15.0"
+requests = "^2.31"
+typer = "^0.12"
+rich = "^13.0"
+pydantic = "^2.0"
+python-dotenv = "^1.0"
+openpyxl = "^3.1"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0"
+pytest-cov = "^5.0"
+ruff = "^0.4"
+mypy = "^1.0"
+
+[tool.poetry.scripts]
+cbf-etl = "cbf_etl.cli:main"
+cbf-validate = "cbf_validator.cli:main"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "W"]
+ignore = []
+
+[tool.mypy]
+python_version = "3.11"
+strict_optional = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra -q"

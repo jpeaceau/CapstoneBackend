@@ -1,0 +1,205 @@
+<diagram program="umletino" version="15.1"><zoom_level>8</zoom_level><element><id>UMLClass</id><coordinates><x>688</x><y>288</y><w>240</w><h>144</h></coordinates><panel_attributes>DeviceDetails
+--
+sddId: BIGINT {PK}
+siteId: BIGINT {FK}
+licenceNo: Text {FK, NOT NULL}
+techSpecId: BIGINT {FK}
+primarySalCode: Text {FK, NOT NULL}
+eirp: DOUBLE
+eirpUnit: VARCHAR(8)
+frequency: BIGINT {NOT NULL}
+frequencyType: Literal {NOT NULL}
+height: DOUBLE</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>704</x><y>104</y><w>184</w><h>80</h></coordinates><panel_attributes>Site
+--
+siteId: BIGINT {PK}
+latitude: DOUBLE {NOT NULL}
+longitude: DOUBLE {NOT NULL}
+elevation: DOUBLE
+hcisL2: VARCHAR(8)</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>696</x><y>560</y><w>232</w><h>192</h></coordinates><panel_attributes>Licence
+--
+licenceNo: Text {PK}
+clientNo: BIGINT {FK, NOT NULL}
+licenceCategoryName: Literal {NOT NULL}
+licenceTypeName: Literal {NOT NULL}
+status: Literal {NOT NULL}
+dateIssued: Date {NOT NULL}
+dateOfEffect: Date
+dateOfExpiry: Date
+isActive: Binary {NOT NULL}
+isBroadcasting: Binary {NOT NULL}
+callSign: Text
+onAirId: Text
+regionCategory: Literal
+communityInterest: Text</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>992</x><y>560</y><w>200</w><h>144</h></coordinates><panel_attributes>Client
+--
+clientNo: BIGINT {PK}
+clientType: Literal {NOT NULL}
+clientFeeStatus: Literal
+industryCategory: Literal
+licencee: Text {NOT NULL}
+tradingName: Text
+acn: Text
+abn: Text
+postalSuburb: Text
+postalPostcode: Text</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>760</x><y>424</y><w>64</w><h>152</h></coordinates><panel_attributes>r1=licenceNo
+r2=licenceNo
+m1=1
+m2=0..*</panel_attributes><additional_attributes>10;10;10;170</additional_attributes></element><element><id>Relation</id><coordinates><x>760</x><y>176</y><w>48</w><h>128</h></coordinates><panel_attributes>r1=siteID
+r2=siteID
+m1=0..*
+m2=0..1</panel_attributes><additional_attributes>10;140;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>832</x><y>632</y><w>176</w><h>40</h></coordinates><panel_attributes>r1=clientNo
+r2=clientNo
+m1=1..*
+m2=1</panel_attributes><additional_attributes>10;20;200;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>992</x><y>800</y><w>208</w><h>120</h></coordinates><panel_attributes>ClientBSLFlags
+--
+clientNo: BIGINT {PK, FK}
+isChristian: Binary {NOT NULL}
+isMuslim: Binary {NOT NULL}
+# No other religion flags available.
+isMetro: Binary {NOT NULL}
+isSuburban: Binary {NOT NULL}
+isRegional: Binary {NOT NULL}
+isRemote: Binary {NOT NULL}</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1064</x><y>696</y><w>64</w><h>120</h></coordinates><panel_attributes>r1=clientNo
+r2=clientNo
+m1=1
+m2=0..1</panel_attributes><additional_attributes>10;10;10;130</additional_attributes></element><element><id>UMLClass</id><coordinates><x>1280</x><y>504</y><w>304</w><h>296</h></coordinates><panel_attributes>ACNCEntity
+--
+abn: Text {PK}
+charityLegalName: Text {NOT NULL}
+otherOrganisationNames: Text
+charityStatus: Literal {NOT NULL}
+registrationDate: Date {NOT NULL}
+charitySize: Literal
+dgrEndorsement: Binary {NOT NULL}
+isAdvancingReligion: Binary {NOT NULL}
+isAdvancingEducation: Binary {NOT NULL}
+isAdvancingCulture: Binary {NOT NULL}
+isAdvancingSocialWelfare: Binary {NOT NULL}
+isPbi: Binary {NOT NULL}
+benefitsAboriginalTsi: Binary {NOT NULL}
+benefitsFemales: Binary {NOT NULL}
+benefitsFinanciallyDisadvantaged: Binary {NOT NULL}
+benefitsGeneralCommunity: Binary {NOT NULL}
+benefitsDisabled: Binary {NOT NULL}
+benefitsRuralRegionalRemote: Binary {NOT NULL}
+benefitsReligion: Binary {NOT NULL}
+benefitsYouth: Binary {NOT NULL}
+benefitsElderly: Binary {NOT NULL}
+benefitsEthnicGroups: Binary {NOT NULL}
+lastSynced: Timestamp {NOT NULL}</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1192</x><y>632</y><w>104</w><h>40</h></coordinates><panel_attributes>r1=abn
+r2=abn
+m1=1
+m2=0..1</panel_attributes><additional_attributes>10;20;110;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>488</x><y>216</y><w>168</w><h>48</h></coordinates><panel_attributes>EstAbsSuburbsInRange
+--
+sddId: BIGINT {PK, FK}
+salCode: Text {PK, FK}</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>352</x><y>336</y><w>160</w><h>96</h></coordinates><panel_attributes>ABSSuburb
+--
+salCode: Text {PK}
+salName: Text {NOT NULL}
+state: Text
+areaSqkm: Decimal
+isRemainder: Binary {NOT NULL}
+asgsEdition: Text {NOT NULL}</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>504</x><y>400</y><w>200</w><h>40</h></coordinates><panel_attributes>r1=salCode
+r2=primarySalCode
+m1=1
+m2=0..*</panel_attributes><additional_attributes>10;20;190;20</additional_attributes></element><element><id>Relation</id><coordinates><x>504</x><y>256</y><w>72</w><h>96</h></coordinates><panel_attributes>r1=salCode
+r2=salCode
+m1=1
+m2=0..*</panel_attributes><additional_attributes>10;90;10;10;50;10</additional_attributes></element><element><id>Relation</id><coordinates><x>648</x><y>232</y><w>72</w><h>72</h></coordinates><panel_attributes>r1=sddId
+r2=sddId
+m1=0..*
+m2=1</panel_attributes><additional_attributes>10;10;50;10;50;60</additional_attributes></element><element><id>UMLClass</id><coordinates><x>40</x><y>256</y><w>208</w><h>56</h></coordinates><panel_attributes>SalLgaConcordance
+--
+salCode: Text {PK, FK}
+lgaCode: BIGINT {PK, FK}
+areaWeightPct: Decimal {NOT NULL}</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>240</x><y>264</y><w>136</w><h>88</h></coordinates><panel_attributes>r1=salCode
+r2=salCode
+m1=1..*
+m2=1</panel_attributes><additional_attributes>10;24;120;24;120;80</additional_attributes></element><element><id>Relation</id><coordinates><x>104</x><y>304</y><w>24</w><h>232</h></coordinates><panel_attributes>r1=lgaCode
+r2=lgaCode
+m1=1..*
+m2=1</panel_attributes><additional_attributes>10;10;10;230</additional_attributes></element><element><id>UMLClass</id><coordinates><x>40</x><y>528</y><w>168</w><h>72</h></coordinates><panel_attributes>LGARegion
+--
+lgaCode: BIGINT {PK}
+lgaName: Text {NOT NULL}
+state: Text</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>304</x><y>464</y><w>272</w><h>168</h></coordinates><panel_attributes>AbsLgaPopulation
+--
+lgaCode: BIGINT {PK, FK}
+year: Integer {PK}
+totalPopulation: Integer {NOT NULL}
+populationDensity: Decimal
+medianAge: Decimal
+medianAgeMale: Decimal
+medianAgeFemale: Decimal
+workingAgePopulation: Integer
+workingAgePct: Decimal
+medianHouseholdIncome: Decimal
+unemploymentRate: Decimal
+areaSqkm: Decimal</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>304</x><y>688</y><w>248</w><h>112</h></coordinates><panel_attributes>AbsLgaSubpopulation
+--
+lgaCode: BIGINT {PK, FK}
+year: Integer {PK}
+subpopDimension: Text {PK}
+subpopValue: Text {PK}
+count: Integer {NOT NULL}
+percentage: Decimal {NOT NULL}
+nationalPercentile: Decimal</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>200</x><y>552</y><w>120</w><h>40</h></coordinates><panel_attributes>r1=lgaCode
+r2=lgaCode
+m1=1
+m2=0..*</panel_attributes><additional_attributes>10;20;110;20</additional_attributes></element><element><id>Relation</id><coordinates><x>104</x><y>592</y><w>216</w><h>144</h></coordinates><panel_attributes>r1=lgaCode
+r2=lgaCode
+m1=1
+m2=0..*</panel_attributes><additional_attributes>10;10;10;150;250;150</additional_attributes></element><element><id>UMLClass</id><coordinates><x>992</x><y>312</y><w>208</w><h>144</h></coordinates><panel_attributes>CBFApplication
+--
+applicationId: BIGINT {PK}
+abn: Text {FK, NOT NULL}
+# CBF to complete, application
+# form shows ABN is required, and
+# is the only immediate value
+# for use. One CBF applicant may
+# apply for multiple grants, hence
+# one to many. The CBF may wish
+# to make a "CBFApplicant" and
+# "CBFClient" class.</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1064</x><y>448</y><w>40</w><h>128</h></coordinates><panel_attributes>r1=abn
+r2=abn
+m1=0..*
+m2=0..1</panel_attributes><additional_attributes>10;10;10;140</additional_attributes></element><element><id>UMLClass</id><coordinates><x>304</x><y>832</y><w>272</w><h>176</h></coordinates><panel_attributes>AbsSalPopulation
+--
+salCode: Text {PK, FK}
+censusYear: Integer {PK}
+totalPopulation: Integer {NOT NULL}
+populationDensity: Decimal
+medianAge: Decimal
+medianAgeMale: Decimal
+medianAgeFemale: Decimal
+workingAgePopulation: Integer
+workingAgePct: Decimal
+medianHouseholdIncome: Decimal
+areaSqkm: Decimal
+# Census-only; 5-yearly cadence.
+# Rows for 2011, 2016, 2021.</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>304</x><y>1040</y><w>248</w><h>128</h></coordinates><panel_attributes>AbsSalSubpopulation
+--
+salCode: Text {PK, FK}
+censusYear: Integer {PK}
+subpopDimension: Text {PK}
+subpopValue: Text {PK}
+count: Integer
+percentage: Decimal
+nationalPercentile: Decimal
+# count/percentage nullable due to
+# ABS Census cell suppression at SAL.</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>432</x><y>408</y><w>208</w><h>432</h></coordinates><panel_attributes>r1=salCode
+r2=salCode
+m1=1
+m2=0..*</panel_attributes><additional_attributes>80;8;192;8;192;424;8;424</additional_attributes></element><element><id>Relation</id><coordinates><x>448</x><y>392</y><w>176</w><h>656</h></coordinates><panel_attributes>r1=salCode
+r2=salCode
+m1=1
+m2=0..*</panel_attributes><additional_attributes>64;8;160;8;160;648;8;648</additional_attributes></element><element><id>UMLNote</id><coordinates><x>40</x><y>40</y><w>320</w><h>136</h></coordinates><panel_attributes>Reading conventions (ER-style):
+--
+- {PK}        = primary key (NOT NULL by SQL rule)
+- {FK}        = foreign key
+- {NOT NULL}  = explicit non-nullable column
+- All other attributes are NULLABLE by default
+- Multiplicities on relations are authoritative
+  for FK nullability; data dictionary is
+  authoritative for full type/constraint.
+bg=yellow</panel_attributes><additional_attributes></additional_attributes></element></diagram>

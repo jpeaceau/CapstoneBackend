@@ -1,0 +1,11 @@
+# CBF master DB ETL schedule
+# m h dom mon dow user command
+
+# 04:00 daily — full refresh (download + conform + mart)
+0 4 * * * root cbf-etl all >> /var/log/cbf-etl.log 2>&1
+
+# 00:01 daily — recompute date-dependent derived fields (is_active, etc.)
+# without re-fetching ACMA. Cheap; keeps the mart current across midnight rollover.
+1 0 * * * root cbf-etl all --skip-fetch >> /var/log/cbf-etl.log 2>&1
+
+# Required: empty line at end of crontab

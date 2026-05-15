@@ -1,0 +1,493 @@
+<diagram program="umletino" version="15.1"><zoom_level>4</zoom_level><element><id>UMLClass</id><coordinates><x>240</x><y>332</y><w>44</w><h>24</h></coordinates><panel_attributes>Definition
+--
+Attribute: Text
+Description: Text</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>432</x><y>708</y><w>92</w><h>240</h></coordinates><panel_attributes>Licence
+--
+Licence_No: Integer, {PK, NOT NULL}
+Access_ID: Integer {FK, NOT NULL}
+Device_ID: Long {FK, NOT NULL}
+&lt;&lt;ONN&gt;&gt; Client_No: Integer {FK}
+BSL_No: Integer {FK}
+&lt;&lt;ONN&gt;&gt; Plan_ID: Integer {FK}
+&lt;&lt;ONN&gt;&gt; Tech_Spec_ID: Integer {FK}
+&lt;&lt;ONN&gt;&gt; Site_ID: Integer {FK}
+Organisation_Name: Text
+Trading_Name: Text
+Postal_Street: Text
+Postal_Suburb: Text
+Postal_State: Text
+Postal_Postcode: Integer
+Licence_Type: Text
+Licence_Sub_Type: Text
+ABA_Purpose: Text
+Callsign: Text
+Carrier_Frequency: Integer
+Assign_Frequency: Integer
+Site_Name: Text
+Zone: Integer
+Easting: Integer
+Northing: Integer
+Latitude: Text
+Longitude: Text
+Site_State: Text
+Antenna_Height: Integer
+Transmitter_Power: Integer
+Max_ERP: Integer
+Emission_Desig: Text
+Antenna_Polarisation: Text
+Hours_Of_Operation: Text
+Special_Conditions: Text
+Advisory_Notes: Text
+Pattern: Text
+Frequency: Integer
+Max_CMF: Integer</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>536</x><y>364</y><w>72</w><h>60</h></coordinates><panel_attributes>&lt;&lt;ONN&gt;&gt;
+Mast
+--
+Device_ID: Integer
+Mast_No: Integer
+Orientation: Double
+Spacing: Double
+Elect_Ant_Hgt: Double
+Phase: Double
+Current_Ratio: Double</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>200</x><y>236</y><w>84</w><h>52</h></coordinates><panel_attributes>Plan
+--
+# OBSERVED EMPTY 07/05/26
+Plan_ID: Integer {PK}
+Licence_No: Integer {FK, NOT NULL}
+Drop_Thru_Name: Text
+Segment_Name: Text
+Drop_Thru_Area: Text
+Designated_Purpose: Text</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>708</x><y>600</y><w>56</w><h>48</h></coordinates><panel_attributes>Radiation_pattern
+--
+&lt;&lt;ONN&gt;&gt; Device_ID: {FK}
+Start_Angle: Double
+Stop_Angle: Double
+Max_Value: Double
+Elevation: Double
+Gen_Pol: Text</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>600</x><y>460</y><w>92</w><h>208</h></coordinates><panel_attributes>Tech_spec
+--
+Tech_Spec_ID: Integer {PK, NOT NULL}
+Access_ID: Integer {FK, NOT NULL}
+&lt;&lt;ONN&gt;&gt; Site_ID: Integer {FK}
+Plan_ID: Integer {FK}
+BSL_No: Integer {FK}
+&lt;&lt;ONN&gt;&gt; Device_ID: Integer {FK}
+SFN_ID: Integer {UNIQUE}
+Area_Served: Text
+Category: Text
+Sub_Category: Text
+Channel: Text
+Plan_Name: Text
+Date_Determined: DateTime
+Date_Varied: DateTime
+Site_Name: Text
+Site_State: Text
+Zone: Integer
+Easting: Integer
+Northing: Integer
+Latitude: Text
+Longitude: Text
+Mode: Text
+Carrier_Frequency: Integer
+Assign_Frequency: Integer
+Antenna_Height: Integer
+Max_ERP: Integer
+Antenna_polarisation: Text
+Emission_Desig: Text
+Hours_Of_Operation: Text
+Special_Conditions: Text
+Advisory_Notes: Text
+SFN_Name: Text
+Delay: Integer</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>224</x><y>292</y><w>60</w><h>36</h></coordinates><panel_attributes>&lt;&lt;ONN&gt;&gt;
+tech_spec_ImportErrors
+--
+Error: Text
+Field: Text
+Row: Integer</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>428</x><y>308</y><w>80</w><h>268</h></coordinates><panel_attributes>temporary_Licence
+--
+&lt;&lt;ONN&gt;&gt; Licence_No: Integer {PK}
+&lt;&lt;ONN&gt;&gt; Tech_Spec_ID: Integer {FK}
+&lt;&lt;ONN&gt;&gt; Client_No: Integer {FK}
+&lt;&lt;ONN&gt;&gt; Site_ID: Integer {FK}
+&lt;&lt;ONN&gt;&gt; Device_ID: Integer {FK}
+&lt;&lt;ONN&gt;&gt; Plan_ID: Integer {FK}
+&lt;&lt;ONN&gt;&gt; Access_ID: Integer {FK}
+BSL_No: Integer {FK}
+Organisation_Name: Text
+Trading_Name: Text
+Postal_Street: Text
+Postal_Suburb: Text
+Postal_State: Text
+Postal_Postcode: Integer
+Licence_Type: Text
+Licence_Sub_Type: Text
+Start_date: DateTime
+Expiry_Date: DateTime
+ABA_Purpose: Text
+Callsign: Text
+Carrier_Frequency: Integer
+Assign_Frequency: Integer
+Site_Name: Text
+Zone: Integer
+Easting: Integer
+Northing: Integer
+Latitude: Text
+Longitude: Text
+Site_State: Text
+Antenna_Height: Integer
+Transmitter_Power: Integer
+Max_ERP: Integer
+Emission_Desig: Text
+Antenna_Polarisation: Text
+Hours_Of_Operation: Text
+Special_Conditions: Text
+Advisory_Notes: Text
+Pattern: Text
+Frequency: Integer
+Max_CMF: Integer
+Area_Served: Text
+Mode: Text
+Channel: text</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>236</x><y>672</y><w>64</w><h>28</h></coordinates><panel_attributes>&lt;&lt;ONN&gt;&gt;
+User_advnotes_tech_spec
+--
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>168</x><y>672</y><w>64</w><h>28</h></coordinates><panel_attributes>User_speccond_licence
+--
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>100</x><y>672</y><w>64</w><h>28</h></coordinates><panel_attributes>User_advnotes_licence
+--
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>444</x><y>624</y><w>72</w><h>28</h></coordinates><panel_attributes>BSL
+--
+&lt;&lt;ONN&gt;&gt;  BSL_No: Integer {PK}
+Area_ID: Integer {FK}
+Licence_Area: Text</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLNote</id><coordinates><x>300</x><y>188</y><w>68</w><h>40</h></coordinates><panel_attributes>Values are considered
+nullable unless declared
+{NOT NULL}. The lack of
+the &lt;&lt;ONN&gt;&gt; sterotype
+does not imply null values
+were observed.
+bg=blue</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLNote</id><coordinates><x>300</x><y>344</y><w>68</w><h>20</h></coordinates><panel_attributes>Definitions table to
+be removed, documentation
+to be made external.
+bg=blue</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLNote</id><coordinates><x>300</x><y>236</y><w>68</w><h>36</h></coordinates><panel_attributes>Constraints are consistent
+with ACMA. For example,
+NOT NULL may not be
+declared even if there is
+no current null values.
+
+bg=blue</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLNote</id><coordinates><x>192</x><y>176</y><w>92</w><h>52</h></coordinates><panel_attributes>Legend
+--
+&lt;&lt;ONN&gt;&gt; - Observed not null, applicable
+	when no {NOT NULL} constraints are
+	placed, and no null values were
+	observed on 07/05/26. The lack of this
+	stereotype does not imply that null
+	values were observed. Child classes
+	inherit this.
+bg=orange</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLNote</id><coordinates><x>300</x><y>368</y><w>56</w><h>16</h></coordinates><panel_attributes>Plan was observed to
+be empty on 07/05/26
+bg=blue</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLNote</id><coordinates><x>300</x><y>312</y><w>56</w><h>28</h></coordinates><panel_attributes>No background is the
+broadcasting data, the
+gray background are
+from spectra classes.
+bg=blue</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>480</x><y>180</y><w>84</w><h>84</h></coordinates><panel_attributes>ANTENNA
+--
+ANTENNA_ID: Text {PK}
+GAIN: Double
+FRONT_TO_BACK: Double
+H_BEAMWIDTH: Double
+V_BEAMWIDTH: Double
+BAND_MIN_FREQ: Double
+BAND_MIN_FREQ_UNIT: Text
+BAND_MAX_FREQ: Double
+ANTENNA_SIZE: Double
+ANTENNA_TYPE: Text
+MODEL: Text
+MANUFACTURER: Text
+bg=gray</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>904</x><y>180</y><w>52</w><h>24</h></coordinates><panel_attributes>CLASS_OF_STATION
+--
+CODE: Char [6] {PK}
+DESCRIPTION: Text
+bg=gray</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>728</x><y>888</y><w>96</w><h>84</h></coordinates><panel_attributes>CLIENT
+--
+CLIENT_NO: Integer {PK}
+CAT_ID: Integer {FK}
+&lt;&lt;ONN&gt;&gt; CLIENT_TYPE_ID: Integer {FK}
+&lt;&lt;ONN&gt;&gt; FEE_STATUS_ID: Integer {FK}
+LICENCEE: Text
+TRADING_NAME: Text
+ACN: Char [27]
+ABN: Char [33]
+POSTAL_STREET: Text
+POSTAL_SUBURB: Text
+POSTAL_STATE: Char [9]
+POSTAL_POSTCODE: Char [18]
+bg=gray</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>980</x><y>56</y><w>96</w><h>24</h></coordinates><panel_attributes>LICENSING_AREA
+--
+LICENSING_AREA_ID: Integer {PK}
+DESCRIPTION: Text
+
+bg=gray</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>944</x><y>396</y><w>52</w><h>24</h></coordinates><panel_attributes>NATURE_OF_SERVICE
+--
+CODE: Char [6] {PK}
+DESCRIPTION: Text
+bg=gray</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1040</x><y>136</y><w>84</w><h>72</h></coordinates><panel_attributes>SITE
+--
+SITE_ID: Text {PK}
+LATITUDE: Double
+LONGITUDE: Double
+NAME: Text
+STATE: Text
+LICENSING_AREA_ID: Integer
+POSTCODE: Text
+SITE_PRECISION: Text
+ELEVATION: Integer
+HCIS_L2: Text
+bg=gray</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>920</x><y>116</y><w>88</w><h>36</h></coordinates><panel_attributes>ACCESS_AREA
+--
+AREA_ID: Integer {PK}
+AREA_CODE: Text {AK}
+&lt;&lt;ONN&gt;&gt; AREA_CATEGORY: Integer {FK}
+AREA_NAME: Text
+bg=gray</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>928</x><y>776</y><w>84</w><h>60</h></coordinates><panel_attributes>APPLIC_TEXT_BLOCK
+--
+APTB_ID: Integer {PK}
+&lt;&lt;ONN&gt;&gt; APTB_TABLE_ID: Integer {FK}
+&lt;&lt;ONN&gt;&gt; LICENCE_NO: Integer {FK}
+APTB_TABLE_PREFIX: Text
+APTB_DESCRIPTION: Text
+APTB_CATEGORY: Text
+APTB_TEXT: Text
+APTB_ITEM: Text
+bg=gray</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>576</x><y>972</y><w>72</w><h>36</h></coordinates><panel_attributes>AUTH_SPECTRUM_AREA
+--
+LICENCE_NO: Text {PK}
+AREA_CODE: Text {PK}
+AREA_NAME: Text
+AREA_DESCRIPTION: CLOB
+bg=gray</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>976</x><y>700</y><w>76</w><h>52</h></coordinates><panel_attributes>AUTH_SPECTRUM_FREQ
+--
+LICENCE_NO: Text {PK}
+AREA_CODE: Text {PK}
+AREA_NAME: Text
+LW_FREQUENCY_START: Integer
+LW_FREQUENCY_END: Integer
+UP_FREQUENCY_START: Integer
+UP_FREQUENCY_END: Integer
+bg=gray</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>672</x><y>40</y><w>120</w><h>352</h></coordinates><panel_attributes>DEVICE_DETAILS
+--
+# Unique as noted in dictionary.
+SDD_ID: Integer {PK, NOT NULL}
+&lt;&lt;ONN&gt;&gt; LICENCE_NO: Text {FK}
+SITE_ID: Text {FK}
+ANTENNA_ID: Text {FK}
+SS_ID: Integer {FK}
+SV_ID: Integer {FK}
+CLASS_OF_STATION_CODE: Text {FK}
+AREA_AREA_ID: Integer {FK}
+NATURE_OF_SERVICE_ID: Text {FK}
+TECH_SPEC_ID: Text {FK}
+SA_ID: Integer {FK}
+POLARISATION: Text {FK}
+EFL_ID: Text {UNIQUE}
+DEVICE_REGISTRATION_IDENTIFIER: Text {UNIQUE}
+FORMER_DEVICE_IDENTIFIER: Text
+AUTHORISATION_DATE: DateTime
+CERTIFICATION_METHOD: Text
+GROUP_FLAG: Text
+SITE_RADIUS: Integer
+FREQUENCY: Integer
+BANDWIDTH: Integer
+CARRIER_FREQ: Integer
+EMISSION: Text
+DEVICE_TYPE: Text
+TRANSMITTER_POWER: Integer
+TRANSMITTER_POWER_UNIT: Text
+AZIMUTH: Integer
+HEIGHT: Integer
+TILT: Integer
+FEEDER_LOSS: Integer
+LEVEL_OF_PROTECTION: Integer
+EIRP: Integer
+EIRP_UNIT: Text
+EFL_SYSTEM: Text
+LEQD_MODE: Text
+RECEIVER_THRESHOLD: Integer
+CALL_SIGN: Text
+AREA_DESCRIPTION: Text
+AP_ID: Integer
+SUPPLIMENTAL_FLAG: Text
+EQ_FREQ_RANGE_MIN: Integer
+EQ_FREQ_RANGE_MAX: Integer
+HOURS_OF_OPERATION: Text
+RELATED_EFL_ID: Integer {FK -&gt; EFL_ID}
+EQP_ID: Integer
+ANTENNA_MULTI_MODE: Text
+POWER_IND: Text
+LPON_CENTER_LONGITUDE: Integer
+LPON_CENTER_LATITUDE: Integer
+TCS_ID: Integer
+DROPTHROUGH_ID: Text
+STATION_TYPE: Text
+STATION_NAME: Text
+EFL_FREQ_IDENT: Text
+bg=gray</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>348</x><y>92</y><w>112</w><h>40</h></coordinates><panel_attributes>&lt;&lt;external&gt;&gt;
+LICENCE_HRP
+--
+# Not in cr_tables_oracle.sql; appears in published ERD only.
+DEVICE_REGISTRATION_IDENTIFIER: Integer {FK}
+SDD_ID: Integer
+START_ANGLE: Double
+STOP_ANGLE: Double
+POWER: Double
+bg=gray</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>816</x><y>516</y><w>56</w><h>28</h></coordinates><panel_attributes>LICENCE_SERVICE
+--
+SV_ID: Integer {PK}
+SV_NAME: Text
+bg=gray</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>756</x><y>704</y><w>80</w><h>108</h></coordinates><panel_attributes>LICENCE
+--
+LICENCE_NO: Text {PK}
+CLIENT_NO: Integer {FK}
+SV_ID: Integer {FK}
+SS_ID: Integer {FK}
+STATUS: Text {FK}
+BSL_NO: Text {FK}
+LICENCE_TYPE_NAME: Text
+LICENCE_CATEGORY_NAME: Text
+DATE_ISSUED: DateTime
+DATE_OF_EFFECT: DateTime
+DATE_OF_EXPIRY: DateTime
+STATUS_TEXT: Text
+AP_ID: Integer
+AP_PRJ_IDENT: Text
+SHIP_NAME: Text
+AWL_TYPE: Text
+bg=gray</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>864</x><y>220</y><w>68</w><h>48</h></coordinates><panel_attributes>SATELLITE
+--
+SA_ID: Integer {PK}
+SA_SAT_NAME: Text
+SA_SAT_LONG_NOM: Integer
+SA_SAT_INCEXC: Integer
+SA_SAT_GEO_POS: Text
+SA_SAT_MERIT_G_T: Integer
+bg=gray</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>892</x><y>0</y><w>56</w><h>40</h></coordinates><panel_attributes>ANTENNA_PATTERN
+--
+ANTENNA_ID: Text
+AZ_TYPE: Text
+ANGLE_REF: Integer
+ANGLE: Double
+ATTENUATION: Double
+bg=gray</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>884</x><y>948</y><w>52</w><h>28</h></coordinates><panel_attributes>INDUSTRY_CAT
+--
+CAT_ID: Integer {PK}
+DESCRIPTION: Text
+NAME: Text
+bg=gray</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>720</x><y>1024</y><w>52</w><h>24</h></coordinates><panel_attributes>CLIENT_TYPE
+--
+TYPE_ID: Integer {PK}
+NAME: Text
+bg=gray</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>916</x><y>740</y><w>48</w><h>28</h></coordinates><panel_attributes>&lt;&lt;ONN&gt;&gt;
+LICENCE_STATUS
+--
+STATUS: Text {PK}
+STATUS_TEXT: Text
+bg=gray</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>940</x><y>892</y><w>68</w><h>48</h></coordinates><panel_attributes>REPORTS_TEXT_BLOCK
+--
+RTB_ITEM: Text {PK}
+RTB_CATEGORY: Text
+RTB_DESCRIPTION: Text
+RTB_START_DATE: DateTime
+RTB_END_DATE: DateTime
+RTB_TEXT: Text
+bg=gray</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>924</x><y>312</y><w>76</w><h>24</h></coordinates><panel_attributes>ANTENNA_POLARITY
+--
+POLARISATION_CODE: Text {PK}
+POLARISATION_TEXT: Text
+bg=gray</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>776</x><y>1056</y><w>68</w><h>24</h></coordinates><panel_attributes>FEE_STATUS
+--
+FEE_STATUS_ID: Integer {PK}
+FEE_STATUS_TEXT: Text
+bg=gray</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>304</x><y>704</y><w>76</w><h>76</h></coordinates><panel_attributes>BSL
+--
+BSL_NO: Text {PK}
+MEDIUM_CATEGORY: Text
+REGION_CATEGORY: Text
+COMMUNITY_INTEREST: Text
+BSL_STATE: Text
+DATE_COMMENCED: DateTime
+ON_AIR_ID: Text
+CALL_SIGN: Text
+IBL_TARGET_AREA: Text
+AREA_CODE: Text
+REFERENCE: Text
+bg=gray</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>300</x><y>628</y><w>56</w><h>28</h></coordinates><panel_attributes>&lt;&lt;ONN&gt;&gt;
+BSL_AREA
+--
+AREA_CODE: Text {PK}
+AREA_NAME: Text
+bg=gray</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>676</x><y>388</y><w>44</w><h>80</h></coordinates><panel_attributes>m1=Tech_Spec_ID
+m2=TECH_SPEC_ID
+fg=green</panel_attributes><additional_attributes>10;180;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>560</x><y>224</y><w>120</w><h>16</h></coordinates><panel_attributes>m1=ANTENNA_ID
+m2=ANTENNA_ID</panel_attributes><additional_attributes>10;10;280;10</additional_attributes></element><element><id>Relation</id><coordinates><x>520</x><y>728</y><w>244</w><h>16</h></coordinates><panel_attributes>m2=LICENCE_NO
+m1=Licence_No
+fg=yellow</panel_attributes><additional_attributes>10;10;590;10</additional_attributes></element><element><id>Relation</id><coordinates><x>772</x><y>388</y><w>40</w><h>324</h></coordinates><panel_attributes>m1=LICENCE_NO
+m2=LICENCE_NO
+fg=yellow</panel_attributes><additional_attributes>10;10;10;790</additional_attributes></element><element><id>Relation</id><coordinates><x>792</x><y>808</y><w>36</w><h>88</h></coordinates><panel_attributes>m1=CLIENT_NO
+m2=CLIENT_NO</panel_attributes><additional_attributes>10;10;10;200</additional_attributes></element><element><id>Relation</id><coordinates><x>164</x><y>764</y><w>276</w><h>144</h></coordinates><panel_attributes>m1=Access_ID
+m2=Access_ID</panel_attributes><additional_attributes>10;10;10;330;670;330</additional_attributes></element><element><id>Relation</id><coordinates><x>504</x><y>332</y><w>176</w><h>16</h></coordinates><panel_attributes>m1=Tech_Spec_ID
+m2=TECH_SPEC_ID
+fg=green</panel_attributes><additional_attributes>10;10;420;10</additional_attributes></element><element><id>Relation</id><coordinates><x>504</x><y>508</y><w>104</w><h>16</h></coordinates><panel_attributes>m1=Tech_Spec_ID
+m2=Tech_Spec_ID
+fg=green</panel_attributes><additional_attributes>10;10;240;10</additional_attributes></element><element><id>Relation</id><coordinates><x>456</x><y>112</y><w>224</w><h>16</h></coordinates><panel_attributes>m1=DEVICE_REGISTRATION_IDENTIFIER
+m2=DEVICE_REGISTRATION_IDENTIFIER</panel_attributes><additional_attributes>10;10;540;10</additional_attributes></element><element><id>Relation</id><coordinates><x>476</x><y>572</y><w>28</w><h>60</h></coordinates><panel_attributes>m1=BSL_No
+m2=BSL_No
+fg=blue</panel_attributes><additional_attributes>10;10;10;130</additional_attributes></element><element><id>Relation</id><coordinates><x>512</x><y>636</y><w>96</w><h>16</h></coordinates><panel_attributes>m1=BSL_No
+m2=BSL_No
+fg=blue</panel_attributes><additional_attributes>10;10;220;10</additional_attributes></element><element><id>Relation</id><coordinates><x>476</x><y>648</y><w>28</w><h>68</h></coordinates><panel_attributes>m1=BSL_No
+m2=BSL_No
+fg=blue</panel_attributes><additional_attributes>10;10;10;150</additional_attributes></element><element><id>Relation</id><coordinates><x>352</x><y>636</y><w>100</w><h>16</h></coordinates><panel_attributes>m1=AREA_CODE
+m2=Area_ID</panel_attributes><additional_attributes>10;10;230;10</additional_attributes></element><element><id>Relation</id><coordinates><x>832</x><y>752</y><w>92</w><h>16</h></coordinates><panel_attributes>m1=STATUS
+m2=STATUS</panel_attributes><additional_attributes>10;10;210;10</additional_attributes></element><element><id>Relation</id><coordinates><x>356</x><y>648</y><w>116</w><h>64</h></coordinates><panel_attributes>m1=BSL_No
+m2=BSL_NO
+fg=blue</panel_attributes><additional_attributes>230;10;230;90;10;90;10;140</additional_attributes></element><element><id>Relation</id><coordinates><x>324</x><y>652</y><w>40</w><h>60</h></coordinates><panel_attributes>m1=AREA_CODE
+m2=AREA_CODE</panel_attributes><additional_attributes>10;10;10;130</additional_attributes></element><element><id>Relation</id><coordinates><x>352</x><y>776</y><w>88</w><h>44</h></coordinates><panel_attributes>m1=BSL_NO
+m2=BSL_No
+fg=blue</panel_attributes><additional_attributes>10;10;10;80;200;80</additional_attributes></element><element><id>Relation</id><coordinates><x>832</x><y>792</y><w>104</w><h>16</h></coordinates><panel_attributes>m1=LICENCE_NO
+m2=LICENCE_NO
+fg=yellow</panel_attributes><additional_attributes>10;10;240;10</additional_attributes></element><element><id>Relation</id><coordinates><x>788</x><y>36</y><w>172</w><h>48</h></coordinates><panel_attributes>m1=ANTENNA_ID
+m2=ANTENNA_ID</panel_attributes><additional_attributes>10;90;340;90;340;10</additional_attributes></element><element><id>Relation</id><coordinates><x>968</x><y>832</y><w>36</w><h>68</h></coordinates><panel_attributes>m1=APTB_ITEM
+m2=RTB_ITEM</panel_attributes><additional_attributes>10;10;10;150</additional_attributes></element><element><id>Relation</id><coordinates><x>788</x><y>320</y><w>144</w><h>16</h></coordinates><panel_attributes>m1=POLARISATION
+m2=POLARISATION_CODE</panel_attributes><additional_attributes>10;10;340;10</additional_attributes></element><element><id>Relation</id><coordinates><x>744</x><y>968</y><w>48</w><h>64</h></coordinates><panel_attributes>m1=TYPE_ID
+m2=CLIENT_TYPE_ID</panel_attributes><additional_attributes>10;140;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>604</x><y>392</y><w>68</w><h>76</h></coordinates><panel_attributes>m1=Device_ID
+m2=Device_ID</panel_attributes><additional_attributes>10;10;100;10;100;170</additional_attributes></element><element><id>Relation</id><coordinates><x>608</x><y>780</y><w>156</w><h>200</h></coordinates><panel_attributes>m1=LICENCE_NO
+m2=LICENCE_NO
+fg=yellow</panel_attributes><additional_attributes>10;480;10;10;370;10</additional_attributes></element><element><id>Relation</id><coordinates><x>16</x><y>640</y><w>568</w><h>368</h></coordinates><panel_attributes>m1=AREA_CODE
+m2=AREA_CODE</panel_attributes><additional_attributes>710;10;10;10;10;890;1400;890</additional_attributes></element><element><id>Relation</id><coordinates><x>808</x><y>968</y><w>44</w><h>96</h></coordinates><panel_attributes>m1=FEE_STATUS_ID
+m2=FEE_STATUS_ID</panel_attributes><additional_attributes>10;10;10;220</additional_attributes></element><element><id>Relation</id><coordinates><x>688</x><y>488</y><w>76</w><h>120</h></coordinates><panel_attributes>m1=Device_ID
+m2=Device_ID</panel_attributes><additional_attributes>10;10;120;10;120;280</additional_attributes></element><element><id>Relation</id><coordinates><x>788</x><y>240</y><w>84</w><h>16</h></coordinates><panel_attributes>m1=SA_ID
+m2=SA_ID</panel_attributes><additional_attributes>10;10;190;10</additional_attributes></element><element><id>Relation</id><coordinates><x>788</x><y>372</y><w>76</w><h>152</h></coordinates><panel_attributes>m1=SS_ID
+m2=SS_ID</panel_attributes><additional_attributes>10;10;140;10;140;360</additional_attributes></element><element><id>Relation</id><coordinates><x>824</x><y>540</y><w>24</w><h>172</h></coordinates><panel_attributes>m1=SS_ID
+m2=SS_ID</panel_attributes><additional_attributes>10;10;10;410</additional_attributes></element><element><id>Relation</id><coordinates><x>788</x><y>188</y><w>124</w><h>16</h></coordinates><panel_attributes>m1=CLASS_OF_STATION_CODE
+m2=CODE</panel_attributes><additional_attributes>10;10;290;10</additional_attributes></element><element><id>Relation</id><coordinates><x>788</x><y>132</y><w>140</w><h>16</h></coordinates><panel_attributes>m1=AREA_AREA_ID
+m2=AREA_ID</panel_attributes><additional_attributes>10;10;330;10</additional_attributes></element><element><id>Relation</id><coordinates><x>992</x><y>76</y><w>56</w><h>48</h></coordinates><panel_attributes>m1=LICENSING_AREA_ID
+m2=AREA_CATEGORY</panel_attributes><additional_attributes>10;10;10;100</additional_attributes></element><element><id>Relation</id><coordinates><x>1056</x><y>76</y><w>56</w><h>68</h></coordinates><panel_attributes>m1=LICENSING_AREA_ID
+m2=LICENSING_AREA_ID</panel_attributes><additional_attributes>10;10;10;150</additional_attributes></element><element><id>Relation</id><coordinates><x>832</x><y>720</y><w>152</w><h>16</h></coordinates><panel_attributes>m1=LICENCE_NO
+m2=LICENCE_NO
+fg=yellow</panel_attributes><additional_attributes>10;10;360;10</additional_attributes></element><element><id>Relation</id><coordinates><x>820</x><y>960</y><w>72</w><h>16</h></coordinates><panel_attributes>m1=CAT_ID
+m2=CAT_ID</panel_attributes><additional_attributes>10;10;160;10</additional_attributes></element><element><id>Relation</id><coordinates><x>788</x><y>348</y><w>236</w><h>56</h></coordinates><panel_attributes>m1=NATURE_OF_SERVICE
+m2=NATURE_OF_SERVICE</panel_attributes><additional_attributes>10;10;450;10;450;120</additional_attributes></element><element><id>UMLClass</id><coordinates><x>132</x><y>736</y><w>72</w><h>32</h></coordinates><panel_attributes>NotesClass
+--
+Access_ID: Integer {PK}
+Text_ID: Integer
+Text: Text</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>124</x><y>696</y><w>12</w><h>32</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;60</additional_attributes></element><element><id>Relation</id><coordinates><x>196</x><y>696</y><w>12</w><h>32</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;60</additional_attributes></element><element><id>Relation</id><coordinates><x>264</x><y>696</y><w>12</w><h>32</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;60</additional_attributes></element><element><id>Relation</id><coordinates><x>60</x><y>712</y><w>216</w><h>16</h></coordinates><panel_attributes></panel_attributes><additional_attributes>10;20;520;20</additional_attributes></element><element><id>UMLNote</id><coordinates><x>300</x><y>284</y><w>72</w><h>24</h></coordinates><panel_attributes>Relationships with common
+keys are highlighted in their
+own colour, variant by key.
+bg=blue</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>508</x><y>664</y><w>176</w><h>52</h></coordinates><panel_attributes>m1=Tech_Spec_ID
+m2=Tech_Spec_ID
+fg=green</panel_attributes><additional_attributes>10;110;10;70;350;70;350;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>940</x><y>516</y><w>56</w><h>28</h></coordinates><panel_attributes>LICENCE_SUBSERVICE
+--
+SS_ID: Integer {PK}
+SV_SV_ID: Integer {FK}
+SS_NAME: Text
+bg=gray</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>868</x><y>528</y><w>80</w><h>16</h></coordinates><panel_attributes>m1=SV_ID
+m2=SV_SV_ID</panel_attributes><additional_attributes>10;10;180;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>32</x><y>672</y><w>64</w><h>28</h></coordinates><panel_attributes>User_advnotes_licence
+--
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>60</x><y>696</y><w>12</w><h>32</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;60</additional_attributes></element><element><id>Relation</id><coordinates><x>164</x><y>716</y><w>12</w><h>28</h></coordinates><panel_attributes></panel_attributes><additional_attributes>10;10;10;50</additional_attributes></element></diagram>
