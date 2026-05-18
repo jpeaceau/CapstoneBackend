@@ -1,0 +1,211 @@
+TABLE NAME,COLUMN NAME,DATA TYPE,DATA LENGTH,DESCRIPTION
+ANTENNA,ANTENNA_ID,VARCHAR2,31,Antenna ID (ANTENNA_ID) -as in SPECTRA Antenna Table
+ANTENNA,GAIN,NUMBER,5,Antenna Gain (GAIN) - the main lobe (or forward) gain of the antenna recorded in decibels referenced to an isotropic radiator
+ANTENNA,FRONT_TO_BACK,NUMBER,5,Antenna Front-to-Back (FRONT_TO_BACK) - the ratio of forward gain to reverse gain of a directional antenna
+ANTENNA,H_BEAMWIDTH,NUMBER,5,Antenna Horizontal Beamwidth (H_BEAMWIDTH) - the angle between the -3db beamwidth points off the main lobe of the antenna
+ANTENNA,V_BEAMWIDTH,NUMBER,5,Antenna Vertical Beamwidth (V_BEAMWIDTH) - the angle between the -3db beamwidth points off the main lobe of the antenna
+ANTENNA,BAND_MIN_FREQ,NUMBER,11,Minimum Spectrum Band in which the antenna operates
+ANTENNA,BAND_MIN_FREQ_UNIT,VARCHAR2,3,Minimum Spectrum Band Unit
+ANTENNA,BAND_MAX_FREQ,NUMBER,11,Maximum Spectrum Band in which the antenna operates
+ANTENNA,BAND_MAX_FREQ_UNIT,VARCHAR2 (3 Byte),3,Maximum Spectrum Band Unit
+ANTENNA,ANTENNA_SIZE,NUMBER,10,Antenna Size (ANTENNA_SIZE) - the physical measurement of a parabolic antenna. In the case of multi-element aerials the number of elements and/or arrays as per the following examples:
+ANTENNA,ANTENNA_TYPE,VARCHAR2,240,Antenna Type (TYPE) - a description of the type of antenna used
+ANTENNA,MODEL,VARCHAR2,80,"Antenna Manufacturer (MANUFACTURER), Antenna Model (MODEL) - where the antenna Manufacturer and Model details are unknown these fields contain the text 'UNKNOWN' or, if representative of a prescribed notional antenna the text 'NOTIONAL' appears in the Manufacturer"
+ANTENNA,MANUFACTURER,VARCHAR2,255,"Antenna Manufacturer (MANUFACTURER), Antenna Model (MODEL) - where the antenna Manufacturer and Model details are unknown these fields contain the text 'UNKNOWN' or, if representative of a prescribed notional antenna the text 'NOTIONAL' appears in the Manufacturer"
+,,,,
+CLASS_OF_STATION,CODE,CHAR,6,Class of Station code.  Main identifier
+CLASS_OF_STATION,DESCRIPTION,VARCHAR2,360,Class of Station text description
+,,,,
+CLIENT,CLIENT_NO,INTEGER,,The client no stored in the ACMA's Customer relationship management (CRM)
+CLIENT,LICENCEE,VARCHAR2,300,Licensee (licensee) - which contains the name of the Licensee as printed on licences held by the Client
+CLIENT,TRADING_NAME,VARCHAR2,300,Trading Name (TRADING_NAME) - which can be used to find more information about the client's business (e.g. there are several clients where the Licensee is BHP and the Trading Name contains the division within the BHP)
+CLIENT,ACN,CHAR,27,Australian Company Number(ACN)
+CLIENT,ABN,CHAR,33,"Australian Business Number (ABN) - when not blank, the ABN of the Organisation"
+CLIENT,POSTAL_STREET,VARCHAR2,150,"Postal Street(POSTAL_STREET), Postal Suburb (POSTAL_SUBURB), Postal State (POSTAL_STATE) and Postal Code (POSTAL_POSTCODE) - the details of the Postal Address of the Client"
+CLIENT,POSTAL_SUBURB,VARCHAR2,120,"Postal Street (POSTAL_STREET), Postal Suburb (POSTAL_SUBURB), Postal State (POSTAL_STATE) and Postal Code (POSTAL_POSTCODE) - the details of the Postal Address of the Client"
+CLIENT,POSTAL_STATE,CHAR,9,"Postal Street (POSTAL_STREET), Postal Suburb (POSTAL_SUBURB), Postal State (POSTAL_STATE) and Postal Code (POSTAL_POSTCODE) - the details of the Postal Address of the Client"
+CLIENT,POSTAL_POSTCODE,CHAR,18,"Postal Street (POSTAL_STREET), Postal Suburb (POSTAL_SUBURB), Postal State (POSTAL_STATE) and Postal Code (POSTAL_POSTCODE) - the details of the Postal Address of the Client"
+CLIENT,CAT_ID,INTEGER,,"Industry Code (CAT_ID) - when none = 0, else contains the Code for the Organisation's Industry."
+CLIENT,CLIENT_TYPE_ID,INTEGER,,"CLIENT Type - 7-Person, 1- Commonwealth Department, 6-Community or Volunteer Group, 3-State Government, 4-Local Government, 5-Company, 2-Other Commonwealth Agency"
+CLIENT,FEE_STATUS_ID,INTEGER,,"Foreign key to FEE_STATUS, 1-Normal, 2-Concession, 3-Exempt"
+,,,,
+LICENSING_AREA,LICENSING_AREA_ID,NUMBER,3,Licensing Area ID - the ID value for the licensing charge area
+LICENSING_AREA,DESCRIPTION,VARCHAR2,120,"Licsensing Area Description (DESCRIPTION) the licensing charge area, also known as the spectrum use density area"
+,,,,
+NATURE_OF_SERVICE,CODE,CHAR,6,Nature of Service Code
+NATURE_OF_SERVICE,DESCRIPTION,VARCHAR2,240,Nature of Service Description
+,,,,
+SITE,SITE_ID,VARCHAR2,31,Site ID (SITE_ID) - as in SPECTRA Site Table
+SITE,LATITUDE,NUMBER,15,Latitude (FLOAT_latitude)- the latitude co-ordinates (in decimal degrees) of the Site.  Datum - GDA94
+SITE,LONGITUDE,NUMBER,15,Longitude (FLOAT_longitude)- the longitude co-ordinates (in decimal degrees) of the Site.  Datum - GDA94
+SITE,NAME,VARCHAR2,1023,SITE_NAME
+SITE,STATE,VARCHAR2,80,"Site State (STATE) - the Australian State of the Site (one of ACT, NSW, NT, QLD, SA, TAS, VIC, WA, EXT)"
+SITE,LICENSING_AREA_ID,NUMBER,3,Licensing Area ID - the ID value for the licensing charge area for the site
+SITE,POSTCODE,VARCHAR2,18,Site Postcode (postcode) - WARNING: this information is not being added for new sites or maintained for existing sites so should be considered unreliable; in a future release the field will be left blank for all records.
+SITE,SITE_PRECISION,VARCHAR2,31,"Site precision; Unknown, 10m, 100m"
+SITE,ELEVATION,NUMBER,5,Site elevation
+SITE,HCIS_L2,VARCHAR2,31,HCIS code for the ASMG Level 2 block that the site is located within; blank if the site is located outside the ASMG.  See the ASMG 2012 document on the ACMA website for more information about the ASMG and HCIS codes.
+,,,,
+ACCESS_AREA,AREA_ID,NUMBER,10,Area Id (AREA_ID) - as in SPECTRA ACCESS_AREA table
+ACCESS_AREA,AREA_CODE,VARCHAR2,256,Area Code ( AREA_CODE)
+ACCESS_AREA,AREA_NAME,VARCHAR2,256,Area Name
+ACCESS_AREA,AREA_CATEGORY,NUMBER,3,Area Category
+,,,,
+APPLIC_TEXT_BLOCK,APTB_ID,NUMBER,10,Primary Key 
+APPLIC_TEXT_BLOCK,APTB_TABLE_PREFIX,VARCHAR2,30,Indicator whether text is at station or licence level. 'TCS' for station level Advisory Notes and Special Conditions.  'LI' for licence level Advisory Notes and Special Conditions.
+APPLIC_TEXT_BLOCK,APTB_TABLE_ID,NUMBER,10,Joining key for station level Advisory Notes and Special Conditions.  Join DEVICE_DETAILS.TCS_ID to APTB_TABLE_ID where APTB_TABLE_PREFIX='TCS'
+APPLIC_TEXT_BLOCK,LICENCE_NO,VARCHAR2,63,Joining key for licence level Advisory Notes and Special Conditions.  Join LICENCE.LICENCE_NO where APTB_TABLE_PREFIX='LI' for licence level Advisory Notes and Special Conditions
+APPLIC_TEXT_BLOCK,APTB_DESCRIPTION,VARCHAR2,255,Summary description
+APPLIC_TEXT_BLOCK,APTB_CATEGORY,VARCHAR2,255,Text category.  Either 'ADVNOTE' for 'Advisory Note's or 'SPCOND' for 'Special Condition's
+APPLIC_TEXT_BLOCK,APTB_TEXT,VARCHAR2,1999,Text of Advisory Note or Special Condition.
+APPLIC_TEXT_BLOCK,APTB_ITEM,VARCHAR2,15,Pre Define code of Advisory Note or Special Condition.
+,,,,
+AUTH_SPECTRUM_AREA,LICENCE_NO,VARCHAR2,63,Spectrum Licence Number
+AUTH_SPECTRUM_AREA,AREA_CODE,VARCHAR2,256,Spectrum Licence Geographic Area codes.  Unique in conjunction with LICENCE_NO.
+AUTH_SPECTRUM_AREA,AREA_NAME,VARCHAR2,256,Area Name
+AUTH_SPECTRUM_AREA,AREA_DESCRIPTION,CLOB,32000,HCIS identifiers of Geographic Area
+,,,,
+AUTH_SPECTRUM_FREQ,LICENCE_NO,VARCHAR2,63,Spectrum Licence Number
+AUTH_SPECTRUM_FREQ,AREA_CODE,VARCHAR2,256,Spectrum Licence Geographic Area codes.
+AUTH_SPECTRUM_FREQ,AREA_NAME,VARCHAR2,256,Area Name
+AUTH_SPECTRUM_FREQ,LW_FREQUENCY_START,NUMBER,15,"Lower band, lower limit frequency"
+AUTH_SPECTRUM_FREQ,LW_FREQUENCY_END,NUMBER,15,"Lower band, upper limit frequency"
+AUTH_SPECTRUM_FREQ,UP_FREQUENCY_START,NUMBER,15,"Upper band, lower limit frequency (for paired bands)"
+AUTH_SPECTRUM_FREQ,UP_FREQUENCY_END,NUMBER,15,"Upper band, upper limit frequency (for paried bands)"
+,,,,
+DEVICE_DETAILS,SDD_ID,NUMBER,10,Non persistent unique key.  Unique for all DEVICE_DETAILS records but may vary between extract runs.
+DEVICE_DETAILS,LICENCE_NO,VARCHAR2,63,LICENCE NUMBER (LICENCE_NO) - the key to the SPECTRA Licence table
+DEVICE_DETAILS,DEVICE_REGISTRATION_IDENTIFIER,VARCHAR2,63,"Primary key identifier for Spectrum Licence Registrations.  Use when LICENCE_TYPE_NAME = 'Spectrum'.  Unique, when combined with DEVICE_TYPE (T or R).  Not populated for Apparatus Licence assignments."
+DEVICE_DETAILS,FORMER_DEVICE_IDENTIFIER,VARCHAR2,63,The former RADCOM assignment identifier in the form of ACCESS_ID-DEVICE_ID
+DEVICE_DETAILS,AUTHORISATION_DATE,DATE,,Date Approved - (AUTHORISATION_DATE) the date the frequency assignment (Spectrum Access) was approved - ISO FORMAT yyyy-mm-dd
+DEVICE_DETAILS,CERTIFICATION_METHOD,VARCHAR2,255,"Spectrum Licence device registration certification method; 'S145', 'Agreement' or 'Guard Space'."
+DEVICE_DETAILS,GROUP_FLAG,VARCHAR2,255,Spectrum Licence device registration group flag indicator
+DEVICE_DETAILS,SITE_RADIUS,NUMBER,10,Site Radius (site_radius) - The effective radius of a mobile site (used for Spectrum Licensing)
+DEVICE_DETAILS,FREQUENCY,NUMBER,15,Assigned Frequency (FREQUENCY) - normally the frequency (in Hertz) in the centre of the occupied bandwidth
+DEVICE_DETAILS,BANDWIDTH,NUMBER,15,Licensing Band Width - (BANDWIDTH) the bandwidth used for licensing charge purposes.
+DEVICE_DETAILS,CARRIER_FREQ,NUMBER,15,Carrier Frequency (CARRIER_FREQ) - the frequency (in Hertz) of the RF carrier if different to the assigned frequency (i.e. in the case of SSB A3J emissions)
+DEVICE_DETAILS,EMISSION,VARCHAR2,63,Emission Designator (emission) - recorded as per the ITU standard format
+DEVICE_DETAILS,DEVICE_TYPE,VARCHAR2,1,"Operating Mode (DEVICE_TYPE) - either 'T' for transmit, 'R' for receive"
+DEVICE_DETAILS,TRANSMITTER_POWER,NUMBER,20,Transmitter Power (TRANSMITTER_POWER) - the maximum level of RF power permitted to be produced by the transmitter
+DEVICE_DETAILS,TRANSMITTER_POWER_UNIT,VARCHAR2,31,Transmitter Power Unit
+DEVICE_DETAILS,SITE_ID,VARCHAR2,31,Site ID (SITE_ID) - the key to the SPECTRA Site table.  Populated for sited assignments.
+DEVICE_DETAILS,ANTENNA_ID,VARCHAR2,31,Antenna ID (ANTENNA_ID) - the key to the SPECTRA Antenna table
+DEVICE_DETAILS,POLARISATION,VARCHAR2,3,Antenna Polarity (ANTENNA_POLARITY.POLARISATION_CODE) - the polarisation of the antenna as required by the licence conditions
+DEVICE_DETAILS,AZIMUTH,NUMBER,20,Antenna Azimuth (AZIMUTH)
+DEVICE_DETAILS,HEIGHT,NUMBER,12,Antenna Height (HEIGHT)
+DEVICE_DETAILS,TILT,NUMBER,25,Antenna Tilt (TILT) - the tilt of the antenna +90 through 0 to -90
+DEVICE_DETAILS,FEEDER_LOSS,NUMBER,15,Feeder Loss
+DEVICE_DETAILS,LEVEL_OF_PROTECTION,NUMBER,10,Level of Protection (LEVEL_OF_PROTECTION) - (used for Spectrum Licensing)
+DEVICE_DETAILS,EIRP,NUMBER,30,EIRP (EIRP) - the maximum level permitted of radiated power from the antenna referenced to an isotropic (point source) radiator
+DEVICE_DETAILS,EIRP_UNIT,VARCHAR2,31,EIRP Unit (W)
+DEVICE_DETAILS,SV_ID,NUMBER,10,Licence Service ID (SV_ID) - the key to the SPECTRA Licence Service table
+DEVICE_DETAILS,SS_ID,NUMBER,10,Licence Subservice ID (SS_ID) - the key to the SPECTRA Licence Subservice table
+DEVICE_DETAILS,EFL_ID,NUMBER,10,EFL_ID.  Main primary key for Apparatus licence assignments.  Is unique where LICENCE_TYPE_NAME != 'Spectrum'.  Not populated for Spectrum Licence device registrations.  
+DEVICE_DETAILS,EFL_FREQ_IDENT,VARCHAR2,31,Frequency Assignment ID
+DEVICE_DETAILS,EFL_SYSTEM,VARCHAR2,63,EFL_SYSTEM.  Indicates a system for linked assignments.  Linked assignments will have the same EFL_SYSTEM value.
+DEVICE_DETAILS,LEQD_MODE,VARCHAR2,1,"LEQD_MODE. Duplex/Simplex indicator.  'S' Simplex, 'D' Duplex."
+DEVICE_DETAILS,RECEIVER_THRESHOLD,NUMBER,10,Receiver Threshold
+DEVICE_DETAILS,AREA_AREA_ID,NUMBER,10,"Area ID (AREA_AREA_ID) - the key to the SPECTRA Access_Area table for Apparatus Licences.  Populated for area wide assignments.  For Broadcast Service Licences (SV_ID:90,93) this is the Broadcast Licensing Area ID (refer to the www.acma.gov.au for full list of Broadcast Licensing Areas)."
+DEVICE_DETAILS,CALL_SIGN,VARCHAR2,255,Callsign (callsign) - the callsign allocated by ACMA. May be common to a number of licences but is unique to a Client.
+DEVICE_DETAILS,AREA_DESCRIPTION,VARCHAR2,255,"Assignment Coverage literal; Sub-Local, Australia Wide, Regional, Local."
+DEVICE_DETAILS,AP_ID,NUMBER,10,Application Id
+DEVICE_DETAILS,CLASS_OF_STATION_CODE,VARCHAR2,3,Station Class (CLASS_OF_STATION_CODE) - a string of IFRB codes used to describe the type of operation of the station
+DEVICE_DETAILS,SUPPLIMENTAL FLAG,VARCHAR2,1,"Supplimentary Device Flag ( Values 'S', NULL)"
+DEVICE_DETAILS,EQ_FREQ_RANGE_MIN,NUMBER,15,Lower frequency
+DEVICE_DETAILS,EQ_FREQ_RANGE_MAX,NUMBER,15,Upper frequency
+DEVICE_DETAILS,NATURE_OF_SERVICE_ID,VARCHAR2,3,NATURE_OF_SERVICE_ID.  Main primary key for Apparatus licence assignments.  Is unique where LICENCE_TYPE_NAME != 'Spectrum'.  Not populated for Spectrum Licence device registrations.  Links to NATURE_OF_SERVICE table.
+DEVICE_DETAILS,HOURS_OF_OPERATION,VARCHAR2,11,Hours of Operation
+DEVICE_DETAILS,SA_ID,NUMBER,10,Satellite ID (SA_ID) - the key to the SPECTRA SATELLITE table.  
+DEVICE_DETAILS,RELATED_EFL_ID,NUMBER,10,This is used to link to the EFL_ID to relate a transmitter to its receiver in a point to point link
+DEVICE_DETAILS,EQP_ID,NUMBER,10,Links common Tx/Rx on a base station. Records having the same EQP_ID are on the same base station
+DEVICE_DETAILS,ANTENNA_MULTI_MODE,VARCHAR2,3,The multimode field is used to denote the case where multiple identical directional antennas are employed to produce an effectively omni-directional radiation pattern. Where multimode is employed an azimuth value is not required as an omni-directional pattern is assumed
+DEVICE_DETAILS,POWER_IND ,VARCHAR2,14,"Peak envelope power (pX), mean power (pY) or carrier power (pZ)"
+DEVICE_DETAILS,LPON_CENTER_LONGITUDE ,NUMBER,15,The GDA94 longitude (degrees decimal) of the original location of the LPON service 
+DEVICE_DETAILS,LPON_CENTER_LATITUDE ,NUMBER,15,The GDA94 latitude (degrees decimal) of the original location of the LPON service 
+DEVICE_DETAILS,TCS_ID,NUMBER,10,Linking Identifier for Station Level Advisory Notes and Special Condition
+DEVICE_DETAILS,TECH_SPEC_ID,VARCHAR2,31,Broadcast licence Tech Spec ID
+DEVICE_DETAILS,DROPTHROUGH_ID,VARCHAR2,31,Broadcast licence Drop Through ID
+DEVICE_DETAILS,STATION_TYPE,VARCHAR2,511,"Some broadcasting apparatus licences may have multiple entries with similar technical details. This field shows these entries are not operating at the same time, but are used as main or standby transmitters, or for day or night switching, or another alternative use. "
+DEVICE_DETAILS,STATION_NAME,VARCHAR2,63,This field is used to describe the general area served by a broacasting apparatus licence.
+,,,,
+LICENCE_HRP,SDD_ID,NUMBER,10,Non persistent key.
+LICENCE_HRP,DEVICE_REGISTRATION_IDENTIFIER,VARCHAR2,63,Device Registration Identifier (DEVICE_REGISTRATION_IDENTIFIER) - as in the Spectra Device Details information
+LICENCE_HRP,START_ANGLE,NUMBER,10,Start azimuth angle in degrees
+LICENCE_HRP,STOP_ANGLE,NUMBER,10,Stop azimuth angle in degrees
+LICENCE_HRP,POWER,NUMBER,10,Power level
+,,,,
+LICENCE_SERVICE,SV_ID,NUMBER,10,Licence Service ID
+LICENCE_SERVICE,SV_NAME,VARCHAR2,63,Licence Service Name
+,,,,
+LICENCE_SUBSERVICE,SS_ID,NUMBER,10,Licence Subservice ID
+LICENCE_SUBSERVICE,SV_SV_ID,NUMBER,10,Licence Service ID (SV_SV_ID) - the key to the SPECTRA Licence Service table
+LICENCE_SUBSERVICE,SS_NAME,VARCHAR2,95,Licence Subservice Name
+,,,,
+LICENCE,LICENCE_NO,VARCHAR2,63,Licence Number (licence_no) - as in SPECTRA Licence Table.
+LICENCE,CLIENT_NO,NUMBER,15,Client Number (client_no) - as in the Client information
+LICENCE,SV_ID,NUMBER,10,Licence Service ID (SV_ID) - the key to the SPECTRA Licence Service table
+LICENCE,SS_ID,NUMBER,10,Licence Subservice ID (SS_ID) - the key to the SPECTRA Licence Subservice table
+LICENCE,LICENCE_TYPE_NAME ,VARCHAR2,63,Full Text description of SV_ID (LICENCE_SERVICE.SV_NAME)
+LICENCE,LICENCE_CATEGORY_NAME,VARCHAR2,95,Full Text description of SS_ID (LICENCE_SUBSERVICE.SS_NAME)
+LICENCE,DATE_ISSUED,DATE,,Date of Issue (Date_Issued) - the date that the licence has been issued - ISO FORMAT yyyy-mm-dd
+LICENCE,DATE_OF_EFFECT,DATE,,Date of Effect (date_effect) - the date that the most recent Licence period commenced - ISO FORMAT yyyy-mm-dd
+LICENCE,DATE_OF_EXPIRY,DATE,,Date of Expiry (date_of_expiry) - the date that the Licence is due to Expire - ISO FORMAT yyyy-mm-dd
+LICENCE,STATUS,VARCHAR2,10,Licence Status ID
+LICENCE,STATUS_TEXT,VARCHAR2,256,Licence Status Literal - 'Granted'
+LICENCE,AP_ID,NUMBER,10,Application Id
+LICENCE,AP_PRJ_IDENT,VARCHAR2,511,Project Id
+LICENCE,SHIP_NAME,VARCHAR2,255,Ship Name (shipname) - name of marine vessel as supplied by Client
+LICENCE,BSL_NO,VARCHAR2,31,Broadcast service licence number.  Use this field to relate the LICENCE table to the BSL table however licences should be filtered for SV_ID = 90 or SV_ID = 93 so that only BSL records are selected.
+LICENCE,AWL_TYPE,VARCHAR2,511,"For area-wide licences, the type/band of the licence. Values are ""AWL_3.4_GHz"", ""AWL_26/28_GHz"" or ""AWL_Receive"". "
+,,,,
+SATELLITE,SA_ID,NUMBER,10,Satellite ID
+SATELLITE,SA_SAT_NAME,VARCHAR2,31,Satellite Name
+SATELLITE,SA_SAT_LONG_NOM,NUMBER,15,"Nominal longitude of Geostationary satellite (-for West, + for East)"
+SATELLITE,SA_SAT_INCEXC,NUMBER,15,Inclination angle of satellite
+SATELLITE,SA_SAT_GEO_POS,VARCHAR2,1,Satellite geostationary (1 = Yes 0 = No)
+SATELLITE,SA_SAT_MERIT_G_T,NUMBER,15,G/T  [dbk] - Not currently used
+,,,,
+ANTENNA_PATTERN,ANTENNA_ID,VARCHAR2,31,Antenna ID (ANTENNA_ID) - the key to the SPECTRA Antenna table
+ANTENNA_PATTERN,AZ_TYPE,VARCHAR2,15,"Azimuth Type [Values  AZHH, AZHV, AZVV, AZVH)"
+ANTENNA_PATTERN,ANGLE_REF,NUMBER,5,Not currently used
+ANTENNA_PATTERN,ANGLE,NUMBER,10,Azimuth Angle
+ANTENNA_PATTERN,ATTENUATION,NUMBER,15,Attenuation Value
+,,,,
+INDUSTRY_CAT,CAT_ID,INTEGER,,Client Industry Category ID
+INDUSTRY_CAT,DESCRIPTION,VARCHAR2,240,Industry Category Long Description
+INDUSTRY_CAT,NAME,VARCHAR2,120,Industry Category Short Description
+,,,,
+CLIENT_TYPE,TYPE_ID,INTEGER,,Client type ID
+CLIENT_TYPE,NAME,VARCHAR2,240,Client Type Name
+,,,,
+LICENCE_STATUS,STATUS,VARCHAR2,10,Licence Status ID
+LICENCE_STATUS,STATUS_TEXT,VARCHAR2,511,Licence Status Description
+,,,,
+REPORTS_TEXT_BLOCK,RTB_ITEM,VARCHAR2,15,Primary Key 
+REPORTS_TEXT_BLOCK,RTB_CATEGORY,VARCHAR2,255,Text category.  Either 'Advisory Note' (ADVNOTE) or 'Special Condition' (SPCOND)
+REPORTS_TEXT_BLOCK,RTB_DESCRIPTION,VARCHAR2,255,Pre Define TEXT description
+REPORTS_TEXT_BLOCK,RTB_START_DATE,DATE,,Pre Define Text Start date. ISO FORMAT yyyy-mm-dd
+REPORTS_TEXT_BLOCK,RTB_END_DATE,DATE,,Pre Define Text End Date. ISO FORMAT yyyy-mm-dd
+REPORTS_TEXT_BLOCK,RTB_TEXT,VARCHAR2,4000,Text of Advisory Note or Special Condition.
+,,,,
+ANTENNA_POLARITY,POLARISATION_CODE,VARCHAR2,3,Antenna Polarisation Code ( Primary Key )
+ANTENNA_POLARITY,POLARISATION_TEXT,VARCHAR2,50,Antenna Polarisation Description
+,,,,
+FEE_STATUS,FEE_STATUS_ID,INTEGER,,"Client Fee Status ID, primary key"
+FEE_STATUS,FEE_STATUS_TEXT,VARCHAR2,100,Client Fee Status Description
+,,,,
+BSL,BSL_NO,VARCHAR2,31,Broadcasting Service Licence number.  Use this field to relate the BSL table to the LICENCE table however licences should be filtered for SV_ID = 90 or SV_ID = 93 so that only BSL records are selected.
+BSL,MEDIUM_CATEGORY,VARCHAR2,4000,TV or Radio.
+BSL,REGION_CATEGORY,VARCHAR2,4000,"Metropolitan, Regional, Remote or Undefined."
+BSL,COMMUNITY_INTEREST,VARCHAR2,4000,"For community radio, an indication of the community interest targeted by the licence.  Aboriginal, Aboriginal & Torres Strait Islander, Arts & Music, Community Access, Country and Sport, Country music, Educational, Educational / Specialised Music, Ethnic - General, Gay, Lesbian, Bisexual, Transgender and Intersex (GLBTI), General Geographic Area, General Geographic Area with a Focus on Sport, Indigenous, Mature Age, Music - Fine Music, Music -
+ Progressive, Nostalgia music (1930s-1960s), Organisations serving 50+ yrs, Print Handicapped, Religious - Christian, Religious - Islamic, Senior Citizens, Sports, Sports with a Focus on Local Sports, Torres Strait Islanders, Youth, Youth and Students"
+BSL,BSL_STATE,VARCHAR2,100,State where the Broadcasting Service Licence provides this service.
+BSL,DATE_COMMENCED,DATE,,Date licence first issued.
+BSL,ON_AIR_ID,VARCHAR2,511,On-air identification.
+BSL,CALL_SIGN,VARCHAR2,256,Station call-sign.
+BSL,IBL_TARGET_AREA,VARCHAR2,511,Target broadcast area for an International Broadcasting Licence.
+BSL,AREA_CODE,VARCHAR2,256,ID of associated broadcasting licence area.  Relate to the BSL_AREA table on this field to get the licence area name.
+BSL,REFERENCE,VARCHAR2,63,
+,,,,
+BSL_AREA,AREA_CODE,VARCHAR2,256,ID of broadcasting licence area.
+BSL_AREA,AREA_NAME,VARCHAR2,256,Licence area name.
