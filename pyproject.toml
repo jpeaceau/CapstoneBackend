@@ -1,13 +1,12 @@
 [tool.poetry]
 name = "cbf-master-db"
 version = "0.1.0"
-description = "Community Broadcasting Foundation analytical master database — ACMA / ABS / ACNC integration with applicant validator"
+description = "Community Broadcasting Foundation analytical master database — ACMA / ABS / ACNC integration"
 authors = ["CBF Capstone Project"]
 readme = "README.md"
 license = "Proprietary"
 packages = [
   { include = "cbf_etl", from = "src" },
-  { include = "cbf_validator", from = "src" },
   { include = "cbf_common", from = "src" },
 ]
 
@@ -18,11 +17,15 @@ geopandas = "^1.0"
 pandas = "^2.0"
 pyarrow = "^15.0"
 requests = "^2.31"
-typer = "^0.12"
+typer = "0.12.3"
+click = "8.1.7"
 rich = "^13.0"
 pydantic = "^2.0"
+pydantic-settings = "^2.0"
 python-dotenv = "^1.0"
 openpyxl = "^3.1"
+beautifulsoup4 = "^4.12"
+PyYAML = "^6.0"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.0"
@@ -31,10 +34,10 @@ ruff = "^0.4"
 mypy = "^1.0"
 
 [tool.poetry.scripts]
-cbf-etl = "cbf_etl.cli:main"
-cbf-validate = "cbf_validator.cli:main"
+etl = "cbf_etl.cli:main"
 
 [build-system]
+
 requires = ["poetry-core>=1.0.0"]
 build-backend = "poetry.core.masonry.api"
 
