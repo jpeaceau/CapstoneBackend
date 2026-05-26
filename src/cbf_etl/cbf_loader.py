@@ -78,5 +78,5 @@ def load_cbf_applications(con):
         log.info("Successfully loaded conform.cbf_application.")
     except Exception as e:
         log.error("Failed to load CBF Application data.")
-        log.error(f"DuckDB Error: {e}")
-        log.error("ACTION REQUIRED: Please verify that your CSV files contain the exact column headers defined in field_mapping.yml.")
+        log.error("ACTION REQUIRED: Ensure your CSV files contain the exact column headers defined in field_mapping.yml.")
+        log.error(f"DuckDB Error detail: {e}")
