@@ -2,4 +2,6 @@
 # Use 'etl update-abs-catalogue' to generate a full list of available IDs in docs/abs_catalogue.csv
 selected_dataflows:
   - id: "C21_G01_LGA"  # Census 2021 General Community Profile (LGA)
+  - id: "C21_G02_LGA"  # Medians and Averages (LGA)
   - id: "C21_G01_SAL"  # Census 2021 General Community Profile (SAL)
+  - id: "C21_G02_SAL"  # Medians and Averages (SAL)

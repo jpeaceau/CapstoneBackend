@@ -90,7 +90,8 @@ def download_file(url: str, dest_path: Path, setting_name: str, force: bool = Fa
     # 1. Check metadata via HEAD request
     try:
         log.info(f"Checking for updates from {setting_name}...")
-        with requests.head(url, timeout=30, allow_redirects=True) as h:
+        headers = {"Accept": "text/csv"}
+        with requests.head(url, headers=headers, timeout=30, allow_redirects=True) as h:
             h.raise_for_status()
             
             remote_size = int(h.headers.get("Content-Length", 0))

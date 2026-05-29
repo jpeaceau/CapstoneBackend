@@ -104,22 +104,35 @@ def sync_abs_population_data(con):
             target_file = output_dir / f"{df_id}_{year}.csv"
             table_name = f"staging.abs_data_{df_id.lower()}_{year}"
             
-            url = f"{ABS_API_BASE}/data/{df_id}/all?startPeriod={year}&endPeriod={year}"
+            # format=csvfilewithlabels is the most reliable way to get CSV from ABS API
+            url = f"{ABS_API_BASE}/data/{df_id}/all?startPeriod={year}&endPeriod={year}&format=csvfilewithlabels"
             
             try:
+                # Pre-check: If file exists, ensure it's not XML
+                if target_file.exists():
+                    with open(target_file, 'rb') as f:
+                        if b"<?xml" in f.read(100):
+                            log.warning(f"Purging invalid XML file: {target_file}")
+                            target_file.unlink()
+
                 # Use smart fetcher
                 success, changed = fetchers.download_file(url, target_file, f"ABS_{df_id}", force=False)
                 
                 if not success:
-                    # fetchers.download_file already logs detailed errors (like 404 for unrelated years)
                     continue
-                
-                # Load if changed OR if table doesn't exist
+
+                # Content safety check
+                with open(target_file, 'rb') as f:
+                    if b"<?xml" in f.read(100):
+                        log.warning(f"ABS API returned XML for {df_id}/{year}. Skipping.")
+                        if target_file.exists(): target_file.unlink()
+                        continue
                 table_exists = con.execute(f"SELECT count(*) FROM information_schema.tables WHERE table_schema = 'staging' AND table_name = 'abs_data_{df_id.lower()}_{year}'").fetchone()[0] > 0
                 
                 if changed or not table_exists:
                     log.info(f"Loading {table_name} into DuckDB...")
-                    con.execute(f"CREATE OR REPLACE TABLE {table_name} AS SELECT * FROM read_csv_auto('{target_file}', sample_size=-1);")
+                    # ABS CSVs can have very long lines in their metadata/header sections
+                    con.execute(f"CREATE OR REPLACE TABLE {table_name} AS SELECT * FROM read_csv_auto('{target_file}', sample_size=-1, max_line_size=32000002);")
                 else:
                     log.info(f"Table {table_name} is already up to date. Skipping load.")
                 
