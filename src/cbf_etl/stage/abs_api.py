@@ -55,8 +55,14 @@ def get_available_geo_years():
                 years.add(match.group(1))
     return sorted(list(years))
 
+from cbf_etl.stage import fetchers
+
 def sync_abs_population_data(con):
-    """Fetch and load population data for selected ABS Dataflows and available years."""
+    """Fetch and load population data for selected ABS Dataflows.
+    
+    Checks years from geo data, but also attempts to fetch surrounding years 
+    (up to the current year) to ensure comprehensive coverage.
+    """
     config_path = Path("abs_sources.yml")
     if not config_path.exists():
         log.info("No abs_sources.yml found. Skipping ABS population sync.")
@@ -73,10 +79,18 @@ def sync_abs_population_data(con):
         log.error(f"Failed to read {config_path}: {e}")
         return
 
-    years = get_available_geo_years()
-    if not years:
-        log.warning("No geographical data years detected in data/geo/. Cannot match population data.")
-        return
+    geo_years = get_available_geo_years()
+    if not geo_years:
+        log.warning("No geographical data years detected. Using current year as baseline.")
+        geo_years = [str(pd.Timestamp.now().year)]
+
+    # Expand years to include everything from the earliest geo year to the present year
+    # to catch updates that might be newer than our boundaries.
+    current_year = pd.Timestamp.now().year
+    start_year = int(min(geo_years))
+    target_years = [str(y) for y in range(start_year, current_year + 1)]
+    
+    log.info(f"Syncing ABS data for years: {target_years}")
 
     output_dir = settings.source_dir / "abs_population"
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -86,32 +100,28 @@ def sync_abs_population_data(con):
         if not df_id:
             continue
 
-        for year in years:
+        for year in target_years:
             target_file = output_dir / f"{df_id}_{year}.csv"
+            table_name = f"staging.abs_data_{df_id.lower()}_{year}"
             
-            # API URL for CSV data
-            # Simplified format: rest/data/dataflowID/all?startPeriod=YYYY&endPeriod=YYYY
             url = f"{ABS_API_BASE}/data/{df_id}/all?startPeriod={year}&endPeriod={year}"
-            headers = {"Accept": "text/csv"}
             
-            log.info(f"Syncing ABS data: {df_id} for year {year} from {url}...")
             try:
-                response = requests.get(url, headers=headers, timeout=60)
+                # Use smart fetcher
+                success, changed = fetchers.download_file(url, target_file, f"ABS_{df_id}", force=False)
                 
-                # ABS API returns 404 or 400 if the dataflow doesn't support the requested year/period
-                if response.status_code in [400, 404]:
-                    log.warning(f"ABS data {df_id} is not available for year {year} (API returned {response.status_code}). Skipping.")
+                if not success:
+                    # fetchers.download_file already logs detailed errors (like 404 for unrelated years)
                     continue
-                    
-                response.raise_for_status()
                 
-                with open(target_file, "wb") as f:
-                    f.write(response.content)
+                # Load if changed OR if table doesn't exist
+                table_exists = con.execute(f"SELECT count(*) FROM information_schema.tables WHERE table_schema = 'staging' AND table_name = 'abs_data_{df_id.lower()}_{year}'").fetchone()[0] > 0
                 
-                # Load into DuckDB staging
-                table_name = f"staging.abs_data_{df_id.lower()}_{year}"
-                con.execute(f"CREATE OR REPLACE TABLE {table_name} AS SELECT * FROM read_csv_auto('{target_file}', sample_size=-1);")
-                log.info(f"Successfully loaded {table_name}")
+                if changed or not table_exists:
+                    log.info(f"Loading {table_name} into DuckDB...")
+                    con.execute(f"CREATE OR REPLACE TABLE {table_name} AS SELECT * FROM read_csv_auto('{target_file}', sample_size=-1);")
+                else:
+                    log.info(f"Table {table_name} is already up to date. Skipping load.")
                 
             except Exception as e:
                 log.warning(f"Skipping {df_id} for {year} due to unexpected issue: {e}")

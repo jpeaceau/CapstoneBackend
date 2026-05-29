@@ -83,8 +83,8 @@ class ABSScraper:
             log.error(f"ABS Scraping error: {e}")
             return None
 
-def download_file(url: str, dest_path: Path, setting_name: str, force: bool = False) -> bool:
-    """Download a file only if it has changed or force is True."""
+def download_file(url: str, dest_path: Path, setting_name: str, force: bool = False) -> Tuple[bool, bool]:
+    """Download a file only if it has changed or force is True. Returns (success, changed)."""
     dest_path.parent.mkdir(parents=True, exist_ok=True)
     
     # 1. Check metadata via HEAD request
@@ -107,7 +107,7 @@ def download_file(url: str, dest_path: Path, setting_name: str, force: bool = Fa
                 
                 if size_match and time_match:
                     log.info(f"Local file is up to date: {dest_path}")
-                    return True
+                    return True, False
                 
                 log.info(f"Update detected for {setting_name}. Size: {local_size}->{remote_size}, Time: {local_time}->{remote_time}")
 
@@ -115,7 +115,7 @@ def download_file(url: str, dest_path: Path, setting_name: str, force: bool = Fa
         log.warning(f"Could not verify remote metadata for {setting_name}: {e}. Proceeding with cautious fetch.")
         if dest_path.exists() and not force:
             log.info(f"Using existing file {dest_path}")
-            return True
+            return True, False
 
     # 2. Download if needed
     log.info(f"Downloading from {setting_name}: {url}")
@@ -131,32 +131,29 @@ def download_file(url: str, dest_path: Path, setting_name: str, force: bool = Fa
             os.utime(dest_path, (time.time(), remote_time))
             
         log.info(f"Successfully downloaded to {dest_path}")
-        return True
+        return True, True
     except Exception as e:
         log.error(f"CRITICAL: Failed to download from {setting_name} ({url}).")
         log.error(f"Error detail: {e}")
-        return False
+        return False, False
 
 def fetch_acma_broadcast(force: bool = False) -> Optional[Path]:
     """Fetch the ACMA Broadcast Transmitter Access ZIP."""
     dest = settings.source_dir / "acma" / "BroadcastTransmitterAccess.zip"
-    if download_file(settings.acma_broadcast_url, dest, "ACMA_BROADCAST_URL", force):
-        return dest
-    return None
+    success, changed = download_file(settings.acma_broadcast_url, dest, "ACMA_BROADCAST_URL", force)
+    return dest if success else None
 
 def fetch_acnc_register(force: bool = False) -> Optional[Path]:
     """Fetch the ACNC Charity Register CSV."""
     dest = settings.source_dir / "acnc" / "charity_register.csv"
-    if download_file(settings.acnc_register_url, dest, "ACNC_REGISTER_URL", force):
-        return dest
-    return None
+    success, changed = download_file(settings.acnc_register_url, dest, "ACNC_REGISTER_URL", force)
+    return dest if success else None
 
 def fetch_acma_spectra(force: bool = False) -> Optional[Path]:
     """Fetch the ACMA Spectra RRL ZIP."""
     dest = settings.source_dir / "acma" / "spectra_rrl.zip"
-    if download_file(settings.acma_spectra_url, dest, "ACMA_SPECTRA_URL", force):
-        return dest
-    return None
+    success, changed = download_file(settings.acma_spectra_url, dest, "ACMA_SPECTRA_URL", force)
+    return dest if success else None
 
 def fetch_abs_structure(structure: str, force: bool = False) -> Optional[Tuple[Path, str]]:
     """Fetch an ABS structure and return (path, lga_start_date)."""
@@ -174,9 +171,8 @@ def fetch_abs_structure(structure: str, force: bool = False) -> Optional[Tuple[P
         
     url, edition_year, start_date = result
     dest = settings.source_dir / "abs" / f"{structure}_latest.zip"
-    if download_file(url, dest, f"ABS_{structure.upper()}_AUTO", force):
-        return dest, start_date
-    return None
+    success, changed = download_file(url, dest, f"ABS_{structure.upper()}_AUTO", force)
+    return (dest, start_date) if success else None
 
 def fetch_all(force: bool = False, update_lga: bool = False, update_sal: bool = False):
     """Orchestrate all downloads."""
