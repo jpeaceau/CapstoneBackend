@@ -65,6 +65,13 @@ dmypy.json
 *~
 .DS_Store
 
+# External Libraries (Mounted in Docker)
+libs/
+
+# Model Build Artifacts
+**/build/
+**/_coopboost_cpp*.so
+
 # Environment
 .env
 .env.local
