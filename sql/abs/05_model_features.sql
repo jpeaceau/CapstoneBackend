@@ -3,12 +3,9 @@ CREATE SCHEMA IF NOT EXISTS mart;
 
 CREATE OR REPLACE VIEW mart.vw_license_prediction_training AS
 WITH yearly_intervals AS (
-    -- Get all LGA/Year combinations we have population data for
     SELECT DISTINCT lga_code, year FROM conform.abs_lga_population
 ),
 acma_stock AS (
-    -- For every LGA/Year, calculate the state of play at the START of that year
-    -- (i.e. everything issued BEFORE Jan 1st of that year)
     SELECT 
         y.lga_code,
         y.year,
@@ -21,12 +18,25 @@ acma_stock AS (
     WHERE t.primary_lga_code = y.lga_code
     GROUP BY 1, 2
 ),
-license_counts AS (
-    -- The target: New licenses issued DURING the year
+license_activity AS (
+    -- Distinguish between New and Renewal
+    -- A 'New' license is the first time a base license number appears in the database
+    -- A 'Renewal' is a re-issue (suffix > 1) or an update to an existing base number
     SELECT 
         t.primary_lga_code AS lga_code,
         EXTRACT(YEAR FROM l.date_issued) AS issued_year,
-        COUNT(DISTINCT l.licence_no) AS licenses_issued
+        
+        -- New Entry: Base number is seen for the first time
+        -- (In our data, we check if it's the very first version ever issued)
+        COUNT(DISTINCT CASE 
+            WHEN NOT CONTAINS(l.licence_no, '/') OR SPLIT_PART(l.licence_no, '/', 2) = '1' 
+            THEN l.licence_no END) AS new_licenses_issued,
+            
+        -- Renewal: Any version > 1
+        COUNT(DISTINCT CASE 
+            WHEN CONTAINS(l.licence_no, '/') AND SPLIT_PART(l.licence_no, '/', 2) != '1' 
+            THEN l.licence_no END) AS renewals_issued
+            
     FROM conform.dim_licence l
     JOIN conform.dim_transmitter t ON l.client_no = t.client_no
     WHERE l.is_broadcasting = true
@@ -48,7 +58,9 @@ lga_features AS (
 )
 SELECT 
     f.*,
-    COALESCE(l.licenses_issued, 0) AS target_licenses_issued,
-    CASE WHEN COALESCE(l.licenses_issued, 0) > 0 THEN 1 ELSE 0 END AS target_has_new_license
+    COALESCE(l.new_licenses_issued, 0) AS target_new_licenses,
+    COALESCE(l.renewals_issued, 0) AS target_renewals,
+    CASE WHEN COALESCE(l.new_licenses_issued, 0) > 0 THEN 1 ELSE 0 END AS target_has_new_entry,
+    CASE WHEN COALESCE(l.renewals_issued, 0) > 0 THEN 1 ELSE 0 END AS target_has_renewal
 FROM lga_features f
-LEFT JOIN license_counts l ON f.lga_code = l.lga_code AND f.year = l.issued_year;
+LEFT JOIN license_activity l ON f.lga_code = l.lga_code AND f.year = l.issued_year;
