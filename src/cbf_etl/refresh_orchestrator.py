@@ -87,7 +87,8 @@ def run_refresh() -> bool:
     # --- Phase: 8-Step Data Pipeline (Incremental) ---
     try:
         with db.connect() as con:
-            con.execute("INSTALL spatial; LOAD spatial;")
+            con.execute("INSTALL spatial;")
+            con.execute("LOAD spatial;")
             
             # Update Staging
             acnc_csv = settings.source_dir / "acnc" / "charity_register.csv"

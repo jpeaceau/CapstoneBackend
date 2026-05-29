@@ -74,7 +74,8 @@ def run_reset() -> bool:
     # --- Phase: 8-Step Data Pipeline ---
     try:
         with db.connect() as con:
-            con.execute("INSTALL spatial; LOAD spatial;")
+            con.execute("INSTALL spatial;")
+            con.execute("LOAD spatial;")
             
             # Helper for staging
             con.execute("CREATE SCHEMA IF NOT EXISTS staging;")

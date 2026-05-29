@@ -83,6 +83,8 @@ def run_generate_concordance(con):
     """Generate SAL to LGA concordance table and load into DuckDB."""
     log.info("Generating SAL to LGA Concordance")
 
+    con.execute("CREATE SCHEMA IF NOT EXISTS conform;")
+
     try:
         sal_shapes_file = get_latest_parquet("sal")
         lga_shapes_file = get_latest_parquet("lga")
@@ -210,13 +212,12 @@ def run_process_devices(con):
 
     log.info("Updating conform.dim_transmitter with primary codes...")
     # Load the mapping back into DuckDB as a temp table, then update dim_transmitter
-    con.execute("CREATE OR REPLACE TEMP TABLE temp_device_mapping AS SELECT * FROM final_table")
+    con.execute("CREATE OR REPLACE TEMP TABLE temp_device_mapping AS SELECT * FROM final_table;")
+    
+    con.execute("ALTER TABLE conform.dim_transmitter ADD COLUMN IF NOT EXISTS primary_sal_code TEXT;")
+    con.execute("ALTER TABLE conform.dim_transmitter ADD COLUMN IF NOT EXISTS primary_lga_code BIGINT;")
     
     con.execute("""
-        -- Add the columns if they don't exist
-        ALTER TABLE conform.dim_transmitter ADD COLUMN IF NOT EXISTS primary_sal_code TEXT;
-        ALTER TABLE conform.dim_transmitter ADD COLUMN IF NOT EXISTS primary_lga_code BIGINT;
-        
         UPDATE conform.dim_transmitter t
         SET primary_sal_code = m.primary_sal_code,
             primary_lga_code = m.primary_lga_code
@@ -229,11 +230,27 @@ def run_calculate_coverage(con):
     """Calculate high-precision spatial coverage (radial reach) for devices."""
     log.info("Calculating high-precision device coverage (reach)...")
 
+    # Ensure tables exist even if we return early (prevent Catalog Errors)
+    con.execute("CREATE SCHEMA IF NOT EXISTS conform;")
+    con.execute("CREATE TABLE IF NOT EXISTS conform.est_abs_suburbs_in_range (sdd_id BIGINT, sal_code TEXT, area_coverage_pct DOUBLE);")
+    con.execute("CREATE TABLE IF NOT EXISTS conform.est_lga_in_range (sdd_id BIGINT, lga_code BIGINT, area_coverage_pct DOUBLE);")
+    
+    # Debug: Check if they actually exist in the catalog
+    tables = con.execute("SELECT table_name FROM information_schema.tables WHERE table_schema = 'conform'").fetchall()
+    log.info(f"Verified tables in conform schema: {tables}")
+
+    try:
+        # Check if dim_transmitter exists and has columns
+        cols = con.execute("DESCRIBE conform.dim_transmitter").fetchall()
+        log.info(f"dim_transmitter columns: {[c[0] for c in cols]}")
+    except Exception as e:
+        log.error(f"Debug check failed: {e}")
+
     try:
         sal_shapes_file = get_latest_parquet("sal")
         lga_shapes_file = get_latest_parquet("lga")
     except FileNotFoundError as e:
-        log.error(e)
+        log.error(f"Coverage calculation skipped: {e}")
         return
 
     # 1. Fetch active devices from DuckDB
