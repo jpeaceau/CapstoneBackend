@@ -1,0 +1,17 @@
+{
+  "formula": "0.83518701340431023\u00b7pow\u00b2(-0.14675293876168005\u00b71{x_2 >= 0.625} + -0.20480577818724899\u00b7x_0/x_1 + -7.3151710634696823\u00b7lgamma(1+|x_2|) + -0.27004750830664226\u00b71{x_4 >= 1886} + 0.00014188899691764805\u00b7x_3*x_6 + 0.10029591513458025) + 0.25504336020896795  [bottom-up, k=5]",
+  "feature_names": [
+    "total_population",
+    "working_age_population",
+    "working_age_pct",
+    "median_age",
+    "median_household_income",
+    "unemployment_rate",
+    "avg_cpi"
+  ],
+  "performance": {
+    "val_mae": 0.3306190003339416,
+    "best_trees": 100
+  },
+  "interpretation": "CoopBoost Predictive Mode - Unified BU + Trees"
+}

@@ -1,0 +1,21 @@
+{
+  "pipeline": "First-Time Entry",
+  "formula": "1.0000017616487991\u00b7identity(-7.1190683856632475\u00b7lgamma(1+|x_2|) + -0.15839047928900318\u00b71{x_2 >= 0.625} + -0.22640510098514227\u00b71{x_4 >= 1866} + -0.00046211751775402429\u00b7x_8/x_7 + 0.00044841837157149505\u00b7x_2\u00b7x_6\u00b7x_7 + -0.00023931445034029172\u00b7x_6*x_7 + 0.054021280952821105) + -1.1865284605949711e-06  [bottom-up, k=6]",
+  "feature_names": [
+    "total_population",
+    "working_age_population",
+    "working_age_pct",
+    "median_age",
+    "median_household_income",
+    "unemployment_rate",
+    "avg_cpi",
+    "existing_license_count",
+    "existing_transmitter_count",
+    "existing_client_count"
+  ],
+  "metadata": {
+    "val_mae": 0.38775311967105225,
+    "trees_admitted": 100,
+    "drift_invariance_guaranteed": true
+  }
+}

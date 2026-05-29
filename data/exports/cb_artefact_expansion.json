@@ -1,0 +1,21 @@
+{
+  "pipeline": "Expansion",
+  "formula": "1.0043969890366427\u00b7identity(0.50506928427277975\u00b71{x_7 >= 3.5} + 302.56080407410121\u00b7x_9/x_4 + 1.1820401912407901\u00b71/(1+|x_7|) + -0.00018390833255261049\u00b7x_3\u00b7x_6\u00b7x_9 + 0.18757653792038542\u00b7x_9/x_2 + -1.1036742881703479\u00b7sqrt(|x_9|) + 0.0088828882208529733\u00b7x_2\u00b7x_3\u00b7x_9 + 0.091502334874575736\u00b7log(|x_7|) + -0.0031403452536174136\u00b7x_6*x_9 + 0.076310153978802725\u00b7sin(x_8) + -0.073482908709886996\u00b7cos(x_5) + -159.70525940528927\u00b7x_9/x_1 + 171.55700154257573\u00b7x_9/x_0 + -0.043379989740566928\u00b7sin(x_0) + -1.8541518873957622e-07\u00b7x_3\u00b7x_4\u00b7x_5 + -0.00087291614418923309\u00b7x_2\u00b7x_5\u00b7x_6 + 0.00045942106387782664\u00b7x_5*x_6 + 0.97357405381197903) + -0.0021025083171572478  [bottom-up, k=17]",
+  "accuracy": 0.7823008849557522,
+  "feature_names": [
+    "total_population",
+    "working_age_population",
+    "working_age_pct",
+    "median_age",
+    "median_household_income",
+    "unemployment_rate",
+    "avg_cpi",
+    "existing_license_count",
+    "existing_transmitter_count",
+    "existing_client_count"
+  ],
+  "metadata": {
+    "val_mae": 0.39656805015069885,
+    "trees_admitted": 100
+  }
+}

@@ -9,6 +9,8 @@ data/source/**
 data/geo/**.gpkg
 data/geo/*.parquet
 data/exports/**
+!data/exports/.gitkeep
+!data/exports/cb_*.json
 !data/source/.gitkeep
 !data/geo/.gitkeep
 !data/exports/.gitkeep
