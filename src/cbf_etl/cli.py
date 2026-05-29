@@ -7,6 +7,7 @@ import typer
 from cbf_common.logging_setup import setup_logging
 from cbf_etl.reset_orchestrator import run_reset
 from cbf_etl.refresh_orchestrator import run_refresh
+from cbf_etl.stage.abs_api import update_abs_catalogue
 
 app = typer.Typer(
     help="ETL Orchestrator - Refresh and Reset Manager",
@@ -35,6 +36,13 @@ def refresh() -> None:
     """Incremental update: Only download new data and perform joins where updates exist."""
     initialize()
     if not run_refresh():
+        raise typer.Exit(1)
+
+@app.command("update-abs-catalogue")
+def update_catalogue() -> None:
+    """Fetch all available ABS Dataflows and update docs/abs_catalogue.csv."""
+    initialize()
+    if not update_abs_catalogue():
         raise typer.Exit(1)
 
 def main() -> None:

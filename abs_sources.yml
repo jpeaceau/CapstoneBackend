@@ -1,0 +1,5 @@
+# CBF-defined ABS datasets to track
+# Use 'etl update-abs-catalogue' to generate a full list of available IDs in docs/abs_catalogue.csv
+selected_dataflows:
+  - id: "C21_G01_LGA"  # Census 2021 General Community Profile (LGA)
+  - id: "C21_G01_SAL"  # Census 2021 General Community Profile (SAL)

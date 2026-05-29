@@ -7,6 +7,7 @@ from cbf_common.config import settings
 from cbf_etl.stage import fetchers, extractors
 from cbf_etl.cbf_loader import load_cbf_applications
 from cbf_etl.spatial import process_spatial
+from cbf_etl.stage import abs_api
 
 log = logging.getLogger(__name__)
 
@@ -133,6 +134,9 @@ def run_refresh() -> bool:
 
             log.info("Executing ABS queries...")
             db.execute_sql_dir(con, "sql/abs")
+            
+            # Final Step: Sync ABS Population Data (if configured)
+            abs_api.sync_abs_population_data(con)
             
         log.info("REFRESH pipeline completed successfully.")
         return True
