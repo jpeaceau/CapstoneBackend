@@ -38,27 +38,27 @@ def fetch_dual_pipeline_data(db_path: str = "data/master.duckdb"):
         df = con.execute("SELECT * FROM mart.vw_license_prediction_training").df()
     
     df = df.fillna(0)
-    drop_cols = ['lga_code', 'year', 'target_new_licenses', 'target_renewals', 
-                 'target_has_new_entry', 'target_has_renewal']
+    drop_cols = ['lga_code', 'year', 'target_new_entries', 'target_expansions', 
+                 'target_has_new_entry', 'target_has_expansion']
     feature_cols = [c for c in df.columns if c not in drop_cols and df[c].std() > 0]
     
     X = df[feature_cols].values.astype(np.float64)
     y_new = df['target_has_new_entry'].values.astype(np.float64)
-    y_renewal = df['target_has_renewal'].values.astype(np.float64)
+    y_exp = df['target_has_expansion'].values.astype(np.float64)
     
-    return X, y_new, y_renewal, feature_cols
+    return X, y_new, y_exp, feature_cols
 
 def run_dual_pipeline():
     print("\n--- [CoopBoost Dual Pipeline Scrutiny] ---")
-    X, y_new, y_renewal, features = fetch_dual_pipeline_data()
+    X, y_new, y_exp, features = fetch_dual_pipeline_data()
     cb = load_coopboost_framework()
     if not cb:
         print("CoopBoost missing. Aborting.")
         return
 
     pipelines = [
-        ("New Entry", y_new, "data/exports/cb_artefact_new_entry.json"),
-        ("Renewal", y_renewal, "data/exports/cb_artefact_renewal.json")
+        ("First-Time Entry", y_new, "data/exports/cb_artefact_first_entry.json"),
+        ("Expansion", y_exp, "data/exports/cb_artefact_expansion.json")
     ]
 
     for name, y, out_path in pipelines:

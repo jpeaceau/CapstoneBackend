@@ -19,29 +19,34 @@ acma_stock AS (
     GROUP BY 1, 2
 ),
 license_activity AS (
-    -- Distinguish between New and Renewal
-    -- A 'New' license is the first time a base license number appears in the database
-    -- A 'Renewal' is a re-issue (suffix > 1) or an update to an existing base number
+    -- Differentiate between growth mechanisms in Reality:
+    -- 1. 'First-Time Entry': The first ever broadcasting license for a client in this LGA.
+    -- 2. 'Expansion/Multi-License': Subsequent distinct licenses issued in the same LGA.
+    WITH lga_client_history AS (
+        SELECT 
+            t.primary_lga_code AS lga_code,
+            l.client_no,
+            SPLIT_PART(l.licence_no, '/', 1) AS base_licence_no,
+            l.date_issued,
+            -- Determine if this is the first base license this client ever received in this LGA
+            ROW_NUMBER() OVER(PARTITION BY t.primary_lga_code, l.client_no ORDER BY l.date_issued ASC) as client_lga_rank
+        FROM conform.dim_licence l
+        JOIN conform.dim_transmitter t ON l.client_no = t.client_no
+        WHERE l.is_broadcasting = true
+          AND t.primary_lga_code IS NOT NULL
+          AND l.date_issued IS NOT NULL
+    )
     SELECT 
-        t.primary_lga_code AS lga_code,
-        EXTRACT(YEAR FROM l.date_issued) AS issued_year,
+        lga_code,
+        EXTRACT(YEAR FROM date_issued) AS issued_year,
         
-        -- New Entry: Base number is seen for the first time
-        -- (In our data, we check if it's the very first version ever issued)
-        COUNT(DISTINCT CASE 
-            WHEN NOT CONTAINS(l.licence_no, '/') OR SPLIT_PART(l.licence_no, '/', 2) = '1' 
-            THEN l.licence_no END) AS new_licenses_issued,
+        -- Target 1: New Client Presence (First time this client enters this LGA)
+        COUNT(DISTINCT CASE WHEN client_lga_rank = 1 THEN client_no END) AS new_client_entries,
             
-        -- Renewal: Any version > 1
-        COUNT(DISTINCT CASE 
-            WHEN CONTAINS(l.licence_no, '/') AND SPLIT_PART(l.licence_no, '/', 2) != '1' 
-            THEN l.licence_no END) AS renewals_issued
+        -- Target 2: Expansion (Client already has 1+ licenses here, but gets a new base license number)
+        COUNT(DISTINCT CASE WHEN client_lga_rank > 1 THEN base_licence_no END) AS client_expansions
             
-    FROM conform.dim_licence l
-    JOIN conform.dim_transmitter t ON l.client_no = t.client_no
-    WHERE l.is_broadcasting = true
-      AND t.primary_lga_code IS NOT NULL
-      AND l.date_issued IS NOT NULL
+    FROM lga_client_history
     GROUP BY 1, 2
 ),
 lga_features AS (
@@ -58,9 +63,9 @@ lga_features AS (
 )
 SELECT 
     f.*,
-    COALESCE(l.new_licenses_issued, 0) AS target_new_licenses,
-    COALESCE(l.renewals_issued, 0) AS target_renewals,
-    CASE WHEN COALESCE(l.new_licenses_issued, 0) > 0 THEN 1 ELSE 0 END AS target_has_new_entry,
-    CASE WHEN COALESCE(l.renewals_issued, 0) > 0 THEN 1 ELSE 0 END AS target_has_renewal
+    COALESCE(l.new_client_entries, 0) AS target_new_entries,
+    COALESCE(l.client_expansions, 0) AS target_expansions,
+    CASE WHEN COALESCE(l.new_client_entries, 0) > 0 THEN 1 ELSE 0 END AS target_has_new_entry,
+    CASE WHEN COALESCE(l.client_expansions, 0) > 0 THEN 1 ELSE 0 END AS target_has_expansion
 FROM lga_features f
 LEFT JOIN license_activity l ON f.lga_code = l.lga_code AND f.year = l.issued_year;
