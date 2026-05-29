@@ -8,6 +8,7 @@ CREATE OR REPLACE TABLE conform.dim_transmitter AS
 SELECT
     d.sdd_id AS device_id,
     d.site_id,
+    CAST(sl.client_no AS BIGINT) AS client_no,
     
     -- Prefer Broadcast specs if available, fallback to Spectra
     CAST(COALESCE(ts.Carrier_Frequency, ts.Assign_Frequency, d.frequency) AS BIGINT) AS frequency,
@@ -50,6 +51,8 @@ SELECT
     END AS estimated_range_km
 
 FROM staging.acma_spectra_device_details d
+LEFT JOIN staging.acma_spectra_licence sl
+    ON d.licence_no = sl.licence_no
 -- Join to Broadcast Tech_spec using tech_spec_id
 -- Deduplicate Tech_spec to prevent fan-out joins on duplicate IDs
 LEFT JOIN (

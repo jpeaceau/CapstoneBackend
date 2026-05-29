@@ -5,3 +5,6 @@ selected_dataflows:
   - id: "C21_G02_LGA"  # Medians and Averages (LGA)
   - id: "C21_G01_SAL"  # Census 2021 General Community Profile (SAL)
   - id: "C21_G02_SAL"  # Medians and Averages (SAL)
+  - id: "C21_G46_LGA"  # Labour Force Status (LGA) - for Unemployment
+  - id: "CPI"          # Consumer Price Index (Macro)
+  - id: "ANA_EXP"      # GDP (Macro)

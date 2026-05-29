@@ -17,6 +17,9 @@ services:
       - ../../logs:/var/log/cbf
       - ../../docs:/app/docs
       - ../../abs_sources.yml:/app/abs_sources.yml
+      - ../../cbmodel:/app/cbmodel
+      - /home/hotprotato/PycharmProjects/SysKonos:/app/libs/SysKonos
+      - /home/hotprotato/PycharmProjects/CoopBoostCPP2:/app/libs/CoopBoostCPP2
     healthcheck:
       test: ["CMD", "test", "-f", "/var/log/cbf-etl.log"]
       interval: 1h
