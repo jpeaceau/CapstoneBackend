@@ -2,9 +2,13 @@
 
 import logging
 import re
+import os
+import time
 from pathlib import Path
-import requests
 from typing import Optional, Tuple
+from email.utils import parsedate_to_datetime
+
+import requests
 from bs4 import BeautifulSoup
 from cbf_common.config import settings
 
@@ -80,20 +84,52 @@ class ABSScraper:
             return None
 
 def download_file(url: str, dest_path: Path, setting_name: str, force: bool = False) -> bool:
-    """Download a file with explicit error reporting."""
-    if dest_path.exists() and not force:
-        log.info(f"Skipping download, file already exists: {dest_path}")
-        return True
-
-    log.info(f"Downloading from {setting_name}: {url}")
+    """Download a file only if it has changed or force is True."""
     dest_path.parent.mkdir(parents=True, exist_ok=True)
     
+    # 1. Check metadata via HEAD request
     try:
-        with requests.get(url, stream=True, timeout=30) as r:
+        log.info(f"Checking for updates from {setting_name}...")
+        with requests.head(url, timeout=30, allow_redirects=True) as h:
+            h.raise_for_status()
+            
+            remote_size = int(h.headers.get("Content-Length", 0))
+            remote_time_str = h.headers.get("Last-Modified")
+            remote_time = parsedate_to_datetime(remote_time_str).timestamp() if remote_time_str else None
+            
+            if dest_path.exists() and not force:
+                local_size = dest_path.stat().st_size
+                local_time = dest_path.stat().st_mtime
+                
+                # Compare size and last-modified (if available)
+                size_match = (remote_size == local_size) if remote_size > 0 else True
+                time_match = (remote_time <= local_time) if (remote_time and local_time) else True
+                
+                if size_match and time_match:
+                    log.info(f"Local file is up to date: {dest_path}")
+                    return True
+                
+                log.info(f"Update detected for {setting_name}. Size: {local_size}->{remote_size}, Time: {local_time}->{remote_time}")
+
+    except Exception as e:
+        log.warning(f"Could not verify remote metadata for {setting_name}: {e}. Proceeding with cautious fetch.")
+        if dest_path.exists() and not force:
+            log.info(f"Using existing file {dest_path}")
+            return True
+
+    # 2. Download if needed
+    log.info(f"Downloading from {setting_name}: {url}")
+    try:
+        with requests.get(url, stream=True, timeout=60) as r:
             r.raise_for_status()
             with open(dest_path, 'wb') as f:
                 for chunk in r.iter_content(chunk_size=8192):
                     f.write(chunk)
+        
+        # Sync local mtime with remote last-modified if available
+        if 'remote_time' in locals() and remote_time:
+            os.utime(dest_path, (time.time(), remote_time))
+            
         log.info(f"Successfully downloaded to {dest_path}")
         return True
     except Exception as e:
