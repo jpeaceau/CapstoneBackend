@@ -128,6 +128,7 @@ def run_refresh() -> bool:
             if update_geo:
                 process_spatial.run_generate_concordance(con)
             process_spatial.run_process_devices(con)
+            process_spatial.run_calculate_coverage(con)
 
             log.info("Executing ABS queries...")
             db.execute_sql_dir(con, "sql/abs")

@@ -119,6 +119,7 @@ def run_reset() -> bool:
             # Step 3b: Run spatial processing to generate concordance and map devices
             process_spatial.run_generate_concordance(con)
             process_spatial.run_process_devices(con)
+            process_spatial.run_calculate_coverage(con)
             
             # Steps 4, 5, 7, 8: ABS population, spatial junctions, and weighted population
             log.info("Executing ABS queries (Spatial junctions, population weights)...")

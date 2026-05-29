@@ -224,3 +224,76 @@ def run_process_devices(con):
         WHERE t.device_id = m.device_id;
     """)
     log.info("Device mapping complete.")
+
+def run_calculate_coverage(con):
+    """Calculate high-precision spatial coverage (radial reach) for devices."""
+    log.info("Calculating high-precision device coverage (reach)...")
+
+    try:
+        sal_shapes_file = get_latest_parquet("sal")
+        lga_shapes_file = get_latest_parquet("lga")
+    except FileNotFoundError as e:
+        log.error(e)
+        return
+
+    # 1. Fetch active devices from DuckDB
+    df_active = con.execute("""
+        SELECT 
+            t.device_id as sdd_id, 
+            s.latitude, 
+            s.longitude, 
+            t.estimated_range_km
+        FROM conform.dim_transmitter t
+        JOIN conform.dim_site s ON t.site_id = s.site_id
+        WHERE t.estimated_range_km IS NOT NULL 
+          AND t.estimated_range_km > 0
+          AND s.latitude IS NOT NULL 
+          AND s.longitude IS NOT NULL
+    """).df()
+
+    if df_active.empty:
+        log.info("No active devices with estimated range found.")
+        return
+
+    # 2. Convert to GeoDataFrame and project to Australian Albers (EPSG:3577) for accurate area
+    log.info(f"Projecting {len(df_active)} devices for radial buffering...")
+    gdf_points = gpd.GeoDataFrame(
+        df_active,
+        geometry=gpd.points_from_xy(df_active['longitude'], df_active['latitude']),
+        crs="EPSG:4326"
+    ).to_crs("EPSG:3577")
+
+    # 3. Buffer by estimated_range_km (converted to meters)
+    gdf_points['geometry'] = gdf_points.buffer(gdf_points['estimated_range_km'] * 1000)
+
+    # 4. Load boundaries and project
+    log.info("Loading map boundaries for intersection...")
+    gdf_sal = gpd.read_parquet(sal_shapes_file).to_crs("EPSG:3577")
+    gdf_lga = gpd.read_parquet(lga_shapes_file).to_crs("EPSG:3577")
+    
+    # Pre-calculate areas for coverage percentage
+    gdf_sal['sal_total_area'] = gdf_sal.geometry.area
+    gdf_lga['lga_total_area'] = gdf_lga.geometry.area
+
+    # 5. Run Intersections
+    log.info("Calculating SAL intersections...")
+    sal_overlap = gpd.overlay(gdf_points, gdf_sal, how="intersection")
+    sal_overlap['area_coverage_pct'] = sal_overlap.geometry.area / sal_overlap['sal_total_area']
+    
+    log.info("Calculating LGA intersections...")
+    lga_overlap = gpd.overlay(gdf_points, gdf_lga, how="intersection")
+    lga_overlap['area_coverage_pct'] = lga_overlap.geometry.area / lga_overlap['lga_total_area']
+
+    # 6. Format and export to DuckDB
+    # Extract code columns - handle potential naming variations
+    sal_code_col = next((c for c in sal_overlap.columns if 'sal_code' in c.lower()), 'sal_code')
+    lga_code_col = next((c for c in lga_overlap.columns if 'lga_code' in c.lower()), 'lga_code')
+
+    res_sal = sal_overlap[['sdd_id', sal_code_col, 'area_coverage_pct']].rename(columns={sal_code_col: 'sal_code'})
+    res_lga = lga_overlap[['sdd_id', lga_code_col, 'area_coverage_pct']].rename(columns={lga_code_col: 'lga_code'})
+
+    log.info("Updating conform.est_abs_suburbs_in_range and conform.est_lga_in_range...")
+    con.execute("CREATE OR REPLACE TABLE conform.est_abs_suburbs_in_range AS SELECT * FROM res_sal")
+    con.execute("CREATE OR REPLACE TABLE conform.est_lga_in_range AS SELECT * FROM res_lga")
+    
+    log.info("Coverage calculation complete.")
