@@ -97,9 +97,12 @@ def sync_abs_population_data(con):
             log.info(f"Syncing ABS data: {df_id} for year {year} from {url}...")
             try:
                 response = requests.get(url, headers=headers, timeout=60)
-                if response.status_code == 404:
-                    log.warning(f"Dataset {df_id} not available for year {year}. Skipping.")
+                
+                # ABS API returns 404 or 400 if the dataflow doesn't support the requested year/period
+                if response.status_code in [400, 404]:
+                    log.warning(f"ABS data {df_id} is not available for year {year} (API returned {response.status_code}). Skipping.")
                     continue
+                    
                 response.raise_for_status()
                 
                 with open(target_file, "wb") as f:
@@ -111,6 +114,6 @@ def sync_abs_population_data(con):
                 log.info(f"Successfully loaded {table_name}")
                 
             except Exception as e:
-                log.error(f"Failed to fetch {df_id} for {year}: {e}")
+                log.warning(f"Skipping {df_id} for {year} due to unexpected issue: {e}")
 
     log.info("ABS Population sync complete.")
