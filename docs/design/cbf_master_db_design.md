@@ -265,11 +265,11 @@ Conservative rule-of-thumb formula for tooltip display:
 ```
 estimated_range_km =
   CASE
-    WHEN frequency_hz BETWEEN 87.5e6 AND 108e6   -- FM
+    WHEN Mode = 'FM Radio'
       THEN 13 × (eirp_kw)^0.4 × √(antenna_height_m / 100)
-    WHEN frequency_hz BETWEEN 174e6 AND 230e6   -- DAB+/DTV-VHF
+    WHEN Mode IN ('Digital Radio', 'Digital TV') AND frequency_hz < 300e6   -- DAB+/DTV-VHF
       THEN 11 × (eirp_kw)^0.4 × √(antenna_height_m / 100)
-    WHEN frequency_hz BETWEEN 526e6 AND 820e6   -- DTV-UHF
+    WHEN Mode = 'Digital TV' AND frequency_hz >= 300e6   -- DTV-UHF
       THEN  9 × (eirp_kw)^0.4 × √(antenna_height_m / 100)
     ELSE NULL                                    -- AM excluded
   END

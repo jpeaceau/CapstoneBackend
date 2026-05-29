@@ -62,7 +62,7 @@ What did we decide?
 | [0013](ADRs/0013-weekly-acnc-bulk-daily-rematching.md) | Weekly ACNC bulk + daily re-matching | Accepted |
 | [0014](ADRs/0014-conservative-buffer-with-pop-weighted-reach.md) | Conservative buffer with population-weighted suburb reach | Accepted |
 | [0015](ADRs/0015-merge-licence-device-classes.md) | Merge cross-source Licence and DeviceDetails classes | Accepted |
-| [0016](ADRs/0016-use-frequency-for-type-discrimination.md) | Use frequency value to discriminate broadcasting type | Accepted |
+| [0016](ADRs/0016-use-frequency-for-type-discrimination.md) | Use source declarations to discriminate broadcasting type | Accepted |
 | [0017](ADRs/0017-er-style-uml-conventions.md) | ER-style UML conventions for the schema diagram | Accepted |
 | [0018](ADRs/0018-dual-sal-lga-demographic-views.md) | Provide dual SAL and LGA demographic views | Accepted |
 | [0019](ADRs/0019-materialised-reach-pattern.md) | Materialised reach pattern for per-device demographic aggregates | Accepted |

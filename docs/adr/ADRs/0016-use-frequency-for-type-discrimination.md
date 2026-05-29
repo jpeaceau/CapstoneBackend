@@ -1,4 +1,4 @@
-# ADR-0016: Use frequency value to discriminate broadcasting type
+# ADR-0016: Use source declarations to discriminate broadcasting type
 
 ## Status
 
@@ -6,67 +6,57 @@ Accepted
 
 ## Date
 
-Decided: 2026-05-09
+Decided: 2026-05-28
 
 ## Context
 
 Each broadcasting transmitter has a band type (AM, FM, DAB+, DTV-VHF,
 DTV-UHF, etc.) that downstream analysis needs to discriminate cleanly.
-Two source signals could provide this information:
+Originally, we planned to use the transmitter's frequency value to map this
+deterministically based on Australian RF band allocations.
 
-- `CLASS_OF_STATION_CODE` (per ACMA's schema) — categorical, but sparsely
-  populated and inconsistently coded across licence types (see ADR-0010
-  for the decision to drop it).
-- The transmitter's `frequency` value, which is always populated for any
-  operational transmitter and which uniquely identifies the band via
-  standard Australian RF allocations.
+However, during data validation, it was discovered that relying solely on 
+frequency logic is insufficient or problematic because some bands are shared 
+and interpretation of the data fields (or the required metadata for range 
+formulas) often depends on the source's intended Mode (e.g. FM, AM, DTV). 
 
-The frequency-derived path is more reliable and avoids depending on an
-imperfect source classification.
+Using the explicit `Mode` declaration from the broadcast `Tech_spec` 
+database, and falling back to `CLASS_OF_STATION_CODE` from the Spectra 
+`device_details` dataset, provides a much more robust baseline that accurately 
+reflects the license type and intent of the transmitter.
 
 ## Decision
 
-Derive a `frequency_type` literal field on DeviceDetails from the
-`frequency` value via deterministic mapping based on Australian RF band
-allocations:
+Derive a `frequency_type` literal field on DeviceDetails primarily using the
+`Mode` field from the broadcast `Tech_spec` data:
 
-- AM: 526.5 kHz – 1606.5 kHz
-- FM: 87.5 MHz – 108 MHz
-- DAB+: 174 MHz – 230 MHz (Band III, narrow bandwidth)
-- DTV-VHF: 174 MHz – 230 MHz (Band III, wide bandwidth)
-- DTV-UHF: 526 MHz – 820 MHz
+- 'AM Radio' -> AM
+- 'FM Radio' -> FM
+- 'Digital Radio' -> DAB+
+- 'Digital TV' -> DTV-VHF (if frequency < 300MHz) or DTV-UHF (if >= 300MHz)
 
-Use `bandwidth` as a secondary discriminator to separate DAB+ from
-DTV-VHF in the shared Band III range.
+Fallback to `CLASS_OF_STATION_CODE` from Spectra `device_details` if the `Mode` 
+is unavailable. Use `frequency` only to discriminate sub-bands (like VHF vs UHF)
+once the main type is known.
 
 Alternatives considered:
 
-- Use ACMA's `CLASS_OF_STATION_CODE`: rejected per ADR-0010 — sparsely
-  populated and unreliable.
-- Combine both fields with priority logic: introduces conditional
-  complexity without consistent benefit.
-- Leave the field uncomputed and let consumers derive on demand: forces
-  every query to re-implement the band mapping.
+- Use only frequency values: rejected due to ambiguous allocations and 
+  data quality concerns requiring context from the actual service type.
+- Drop `CLASS_OF_STATION_CODE` entirely: reverted partially. While sparse 
+  for community broadcasters (which are covered by `Mode`), it serves as a 
+  useful fallback for non-broadcast entries in Spectra.
 
 ## Consequences
 
 - **Positive**:
-  - 100% coverage — frequency is always populated on operational
-    transmitters.
-  - Deterministic and reproducible — same input always produces the
-    same band classification.
-  - No reliance on imperfect source-coded classification fields.
-  - Computed once at ETL; downstream consumers query a literal field.
+  - Eliminates ambiguity in shared frequency bands (e.g., VHF Band III).
+  - Explicitly leverages ACMA's own classification when available.
+  - Aligns with the logic needed for the estimated effect range calculation,
+    which relies on knowing the intended broadcasting mode.
 - **Negative**:
-  - Band boundaries are hard-coded into the ETL — Australian regulatory
-    changes to spectrum allocation would require corresponding ETL
-    updates.
-  - Bandwidth is sometimes ambiguous in the source data; DAB+ vs
-    DTV-VHF disambiguation may need manual review for edge cases.
+  - Relies on string fields (`Mode` and `CLASS_OF_STATION_CODE`) which may 
+    be sparsely populated or have inconsistent values requiring cleanup.
 - **Trigger to revisit**:
-  - If Australian regulators significantly restructure spectrum
-    allocations.
-  - If the bandwidth-based DAB+/DTV-VHF disambiguation becomes
-    unreliable.
-  - If new band types are introduced (e.g., new digital radio
-    standards) that don't fit the current mapping.
+  - If new Digital Radio or Digital TV modes are introduced to `Tech_spec` 
+    that require additional string parsing.

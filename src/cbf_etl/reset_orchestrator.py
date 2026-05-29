@@ -8,6 +8,7 @@ from cbf_common import db
 from cbf_common.config import settings
 from cbf_etl.stage import fetchers, extractors
 from cbf_etl.cbf_loader import load_cbf_applications
+from cbf_etl.spatial import process_spatial
 
 log = logging.getLogger(__name__)
 
@@ -60,6 +61,16 @@ def run_reset() -> bool:
     if mdb_file.exists():
         extractors.extract_mdb_tables(mdb_file, mdb_csv_dir)
 
+    # Extract ABS
+    log.info("Phase: Extracting ABS spatial data...")
+    for struct in ["lga", "sal"]:
+        abs_zip = settings.source_dir / "abs" / f"{struct}_latest.zip"
+        if abs_zip.exists():
+            abs_extract_dir = settings.source_dir / "abs" / f"{struct}_extract"
+            if abs_extract_dir.exists():
+                shutil.rmtree(abs_extract_dir)
+            extractors.unzip_file(abs_zip, abs_extract_dir)
+
     # --- Phase: 8-Step Data Pipeline ---
     try:
         with db.connect() as con:
@@ -68,10 +79,25 @@ def run_reset() -> bool:
             # Helper for staging
             con.execute("CREATE SCHEMA IF NOT EXISTS staging;")
             con.execute(f"CREATE OR REPLACE TABLE staging.acnc_raw AS SELECT * FROM read_csv_auto('{acnc_csv}');")
+            
+            # ABS metadata
+            # We don't have the returned tuple from fetch_all, but we can look it up or set a placeholder
+            # For a true full reset, the metadata is best tracked via the scraper or we can parse the filenames
+            # For now, let's assume '3' and '2025-07-01' or parse from the zip filename if needed.
+            # In process_spatial we can also parse the filename directly.
+            
             if spectra_extract_dir.exists():
                 for csv_path in spectra_extract_dir.glob("**/*.csv"):
                     table_name = f"acma_spectra_{csv_path.stem.lower()}"
-                    con.execute(f"CREATE OR REPLACE TABLE staging.{table_name} AS SELECT * FROM read_csv_auto('{csv_path}', ignore_errors=true);")
+                    con.execute(f"CREATE OR REPLACE TABLE staging.{table_name} AS SELECT * FROM read_csv_auto('{csv_path}', ignore_errors=true, sample_size=-1);")
+
+            if mdb_csv_dir.exists():
+                broadcast_files = list(mdb_csv_dir.rglob("*.[cC][sS][vV]")) + list(mdb_csv_dir.rglob("*.csv")) + list(mdb_csv_dir.rglob("*.CSV"))
+                broadcast_files = list(set(broadcast_files)) # deduplicate
+                log.info(f"Loading {len(broadcast_files)} broadcast CSVs into DuckDB...")
+                for csv_path in broadcast_files:
+                    table_name = f"acma_broadcast_{csv_path.stem.lower()}"
+                    con.execute(f"CREATE OR REPLACE TABLE staging.{table_name} AS SELECT * FROM read_csv_auto('{csv_path}', ignore_errors=true, sample_size=-1);")
 
             # Step 1: Create ACMA classes
             # Step 6: Create estimatedEffectRangeKm for DeviceDetails
@@ -86,7 +112,13 @@ def run_reset() -> bool:
             load_cbf_applications(con)
 
             # Step 3: Create GeoParquet files
-            log.info("Step 3: Creating GeoParquet files... (Handled by spatial updater script / manual load)")
+            log.info("Step 3: Creating GeoParquet files from raw spatial data...")
+            process_spatial.convert_shapefiles_to_parquet(con)
+            
+            # Note: We expect the GeoParquet files to be present in data/geo/ now.
+            # Step 3b: Run spatial processing to generate concordance and map devices
+            process_spatial.run_generate_concordance(con)
+            process_spatial.run_process_devices(con)
             
             # Steps 4, 5, 7, 8: ABS population, spatial junctions, and weighted population
             log.info("Executing ABS queries (Spatial junctions, population weights)...")

@@ -6,6 +6,7 @@ from cbf_common import db
 from cbf_common.config import settings
 from cbf_etl.stage import fetchers, extractors
 from cbf_etl.cbf_loader import load_cbf_applications
+from cbf_etl.spatial import process_spatial
 
 log = logging.getLogger(__name__)
 
@@ -27,7 +28,7 @@ def run_refresh() -> bool:
 
     # Check for geographic updates first
     scraper = fetchers.ABSScraper()
-    lga_info = scraper.get_latest_structure_link("local-government-areas")
+    lga_info = scraper.get_latest_structure_link("lga")
     
     update_geo = False
     latest_start_date = "Unknown"
@@ -96,7 +97,14 @@ def run_refresh() -> bool:
             if spectra_extract_dir.exists():
                 for csv_path in spectra_extract_dir.glob("**/*.csv"):
                     table_name = f"acma_spectra_{csv_path.stem.lower()}"
-                    con.execute(f"CREATE OR REPLACE TABLE staging.{table_name} AS SELECT * FROM read_csv_auto('{csv_path}', ignore_errors=true);")
+                    con.execute(f"CREATE OR REPLACE TABLE staging.{table_name} AS SELECT * FROM read_csv_auto('{csv_path}', ignore_errors=true, sample_size=-1);")
+
+            if mdb_csv_dir.exists():
+                broadcast_files = list(mdb_csv_dir.rglob("*.[cC][sS][vV]")) + list(mdb_csv_dir.rglob("*.csv")) + list(mdb_csv_dir.rglob("*.CSV"))
+                broadcast_files = list(set(broadcast_files)) # deduplicate
+                for csv_path in broadcast_files:
+                    table_name = f"acma_broadcast_{csv_path.stem.lower()}"
+                    con.execute(f"CREATE OR REPLACE TABLE staging.{table_name} AS SELECT * FROM read_csv_auto('{csv_path}', ignore_errors=true, sample_size=-1);")
 
             # If we updated geo, update the metadata table so the conform layer uses the new vintage
             if update_geo:
@@ -115,6 +123,11 @@ def run_refresh() -> bool:
             
             # Reload CBF Applications
             load_cbf_applications(con)
+            
+            # Map devices to Primary SAL/LGA and generate concordance if geo updated
+            if update_geo:
+                process_spatial.run_generate_concordance(con)
+            process_spatial.run_process_devices(con)
 
             log.info("Executing ABS queries...")
             db.execute_sql_dir(con, "sql/abs")

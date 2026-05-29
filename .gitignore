@@ -5,6 +5,7 @@ data/master.duckdb.tmp/
 data/master.backup.duckdb
 data/source/**
 data/geo/**.gpkg
+data/geo/*.parquet
 data/exports/**
 !data/source/.gitkeep
 !data/geo/.gitkeep

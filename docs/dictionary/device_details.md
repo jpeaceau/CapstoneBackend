@@ -25,6 +25,6 @@ Technical specifications for a single transmitter device associated with a licen
 - **Primary key**: `sdd_id`
 - **Foreign keys**: `site_id` -> `Site.site_id`, `licence_no` -> `Licence.licence_no`, `primary_sal_code` -> `ABSSuburb.sal_code`, `primary_lga_code` -> `LGARegion.lga_code`
 - **Derived fields**:
-  - `frequency_type`: Based on frequency band (ADR-0016).
+  - `frequency_type`: Based on source declarations (ADR-0016).
   - `estimated_effect_range_km`: Formula based on EIRP and height.
 - **Refresh cadence**: Daily (incremental)
