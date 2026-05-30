@@ -20,6 +20,10 @@ from sklearn.metrics import accuracy_score
 
 # Framework loading logic
 def load_cb():
+    # NOTE: The paths below reference local directories on Jake Peace's machine
+    # containing his proprietary CoopBoost architecture. These paths will not 
+    # resolve for external users; the code remains here for transparency of the 
+    # modelling process.
     pkg_path = "/app/libs/SysKonos/CoopBoost/src"
     if pkg_path not in sys.path: sys.path.insert(0, pkg_path)
     _REC = "/app/libs/CoopBoostCPP2/case_studies/esp_pascal_decomp"

@@ -19,6 +19,10 @@ from sklearn.metrics import accuracy_score, roc_auc_score
 import xgboost as xgb
 
 def load_coopboost_framework():
+    # NOTE: The paths below reference local directories on Jake Peace's machine
+    # containing his proprietary CoopBoost architecture. These paths will not 
+    # resolve for external users; the code remains here for transparency of the 
+    # modelling process.
     pkg_path = "/app/libs/SysKonos/CoopBoost/src"
     if not os.path.exists(pkg_path): return None
     try:

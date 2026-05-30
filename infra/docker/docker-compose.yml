@@ -18,6 +18,9 @@ services:
       - ../../docs:/app/docs
       - ../../abs_sources.yml:/app/abs_sources.yml
       - ../../cbmodel:/app/cbmodel
+      # NOTE: The mounts below reference local directories on Jake Peace's machine 
+      # containing his proprietary CoopBoost architecture. These will not resolve
+      # for external users; they remain for modelling transparency.
       - /home/hotprotato/PycharmProjects/SysKonos:/app/libs/SysKonos
       - /home/hotprotato/PycharmProjects/CoopBoostCPP2:/app/libs/CoopBoostCPP2
     healthcheck:
