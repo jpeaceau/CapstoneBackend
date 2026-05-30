@@ -30,5 +30,5 @@ To interpret these results effectively, use **EBM-style (Explainable Boosting Ma
 3.  **Local Attribution**: For any specific LGA, sum the coefficients of the closed-form formula and the corrective tree residuals to see exactly *which* mechanism interaction is driving that specific prediction.
 
 ## 4. Usage
-- **Re-train/Refresh**: `python3 cbmodel/bridge.py` (requires Docker volume mounts to `SysKonos`).
-- **Scrutiny**: Load JSON artefacts directly into analytical tools; no C++ binaries are required for formula inspection.
+- **Re-train/Refresh**: Retraining via `cbmodel/bridge.py` is infeasible for external users as the **CoopBoost** framework is proprietary by Jake Peace and is not public.
+- **Scrutiny & Application**: For the purposes of this repository, the exported JSON artefacts may be used without restriction. They can be loaded into any standard JSON/analytical tool; no proprietary binaries are required for formula inspection or predictive application.
