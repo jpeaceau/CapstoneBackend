@@ -30,6 +30,15 @@ g46_base AS (
     FROM staging.abs_data_c21_g46_lga_2021
     WHERE SEXP = 3
     GROUP BY REGION
+),
+seifa_base AS (
+    -- Socio-economic indices (Census 2021)
+    SELECT
+        LGA_2021 AS lga_code,
+        MAX(CASE WHEN "Index Type" = 'Index of Relative Socio-economic Disadvantage' AND "Measure" = 'Score' THEN OBS_VALUE ELSE NULL END) AS seifa_irsd_score,
+        MAX(CASE WHEN "Index Type" = 'Index of Relative Socio-economic Disadvantage' AND "Measure" = 'Rank within Australia - Decile' THEN OBS_VALUE ELSE NULL END) AS seifa_irsd_decile
+    FROM staging.abs_data_abs_seifa2021_lga_2021
+    GROUP BY 1
 )
 SELECT 
     g1.lga_code,
@@ -40,11 +49,14 @@ SELECT
     g2.median_age,
     g2.median_household_income,
     g4.unemployment_rate,
+    s.seifa_irsd_score,
+    s.seifa_irsd_decile,
     NULL AS population_density,
     NULL AS area_sqkm
 FROM g01_base g1
 LEFT JOIN g02_base g2 ON g1.lga_code = g2.lga_code
-LEFT JOIN g46_base g4 ON g1.lga_code = g4.lga_code;
+LEFT JOIN g46_base g4 ON g1.lga_code = g4.lga_code
+LEFT JOIN seifa_base s ON g1.lga_code = s.lga_code;
 
 
 -- Macroeconomic Indicators (Annual)

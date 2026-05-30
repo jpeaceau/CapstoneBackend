@@ -8,3 +8,6 @@ selected_dataflows:
   - id: "C21_G46_LGA"  # Labour Force Status (LGA) - for Unemployment
   - id: "CPI"          # Consumer Price Index (Macro)
   - id: "ANA_EXP"      # GDP (Macro)
+  - id: "ABS_REGIONAL_LGA2021" # Data by Region (LGA)
+  - id: "ABS_SEIFA2021_LGA"    # Socio-economic Advantage/Disadvantage indices
+  - id: "BA_LGA2021"           # Building Approvals (LGA) - Growth Lead Indicator

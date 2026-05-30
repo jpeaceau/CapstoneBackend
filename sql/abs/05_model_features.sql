@@ -11,7 +11,8 @@ acma_stock AS (
         y.year,
         COUNT(DISTINCT CASE WHEN l.date_issued < CAST(y.year || '-01-01' AS DATE) THEN l.licence_no END) AS existing_license_count,
         COUNT(DISTINCT CASE WHEN l.date_issued < CAST(y.year || '-01-01' AS DATE) THEN t.device_id END) AS existing_transmitter_count,
-        COUNT(DISTINCT CASE WHEN l.date_issued < CAST(y.year || '-01-01' AS DATE) THEN l.client_no END) AS existing_client_count
+        COUNT(DISTINCT CASE WHEN l.date_issued < CAST(y.year || '-01-01' AS DATE) THEN l.client_no END) AS existing_client_count,
+        COUNT(DISTINCT CASE WHEN l.date_issued < CAST(y.year || '-01-01' AS DATE) AND t.site_id IS NOT NULL THEN t.site_id END) AS existing_site_count
     FROM yearly_intervals y
     CROSS JOIN conform.dim_transmitter t
     JOIN conform.dim_licence l ON t.client_no = l.client_no
@@ -51,15 +52,42 @@ license_activity AS (
 ),
 lga_features AS (
     SELECT 
-        p.*,
+        p.lga_code,
+        p.year,
+        p.total_population,
+        p.working_age_population,
+        p.working_age_pct,
+        p.median_age,
+        p.median_household_income,
+        p.seifa_irsd_score,
+        p.seifa_irsd_decile,
+        
         m.avg_cpi,
         m.total_gdp_m,
+        
         COALESCE(s.existing_license_count, 0) AS existing_license_count,
-        COALESCE(s.existing_transmitter_count, 0) AS existing_transmitter_count,
-        COALESCE(s.existing_client_count, 0) AS existing_client_count
+        COALESCE(s.existing_client_count, 0) AS existing_client_count,
+        COALESCE(s.existing_site_count, 0) AS existing_site_count,
+        
+        -- New Exotic Features
+        asx.avg_asx_200,
+        gold.avg_gold_price,
+        btc.avg_bitcoin_price, -- New crypto dimension
+        steam.est_steam_users_aus,
+        COALESCE(ba.total_building_approvals, 0) AS total_building_approvals
+
     FROM conform.abs_lga_population p
     LEFT JOIN conform.abs_macro_indicators m ON p.year = m.year
     LEFT JOIN acma_stock s ON p.lga_code = s.lga_code AND p.year = s.year
+    
+    -- Joins for exotic data
+    LEFT JOIN staging.exotic_asx asx ON p.year = asx.year
+    LEFT JOIN staging.exotic_gold gold ON p.year = gold.year
+    LEFT JOIN staging.exotic_btc btc ON p.year = btc.year
+    LEFT JOIN staging.exotic_steam steam ON p.year = steam.year
+    LEFT JOIN staging.exotic_building_approvals ba 
+        ON CAST(p.lga_code AS VARCHAR) = CAST(ba.lga_code AS VARCHAR) 
+        AND p.year = ba.year
 )
 SELECT 
     f.*,
@@ -68,4 +96,5 @@ SELECT
     CASE WHEN COALESCE(l.new_client_entries, 0) > 0 THEN 1 ELSE 0 END AS target_has_new_entry,
     CASE WHEN COALESCE(l.client_expansions, 0) > 0 THEN 1 ELSE 0 END AS target_has_expansion
 FROM lga_features f
-LEFT JOIN license_activity l ON f.lga_code = l.lga_code AND f.year = l.issued_year;
+LEFT JOIN license_activity l ON f.lga_code = l.lga_code AND f.year = l.issued_year
+WHERE TRY_CAST(f.lga_code AS BIGINT) IS NOT NULL;
