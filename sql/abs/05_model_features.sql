@@ -9,13 +9,28 @@ acma_stock AS (
     SELECT 
         y.lga_code,
         y.year,
-        COUNT(DISTINCT CASE WHEN l.date_issued < CAST(y.year || '-01-01' AS DATE) THEN l.licence_no END) AS existing_license_count,
+        -- Scrutiny: Broadcasting-exclusive stock (Superior for first-time entry)
+        COUNT(DISTINCT CASE WHEN l.date_issued < CAST(y.year || '-01-01' AS DATE) AND l.is_broadcasting = true THEN l.licence_no END) AS existing_bc_license_count,
+        COUNT(DISTINCT CASE WHEN l.date_issued < CAST(y.year || '-01-01' AS DATE) AND l.is_broadcasting = true THEN l.client_no END) AS existing_bc_client_count,
+        
+        -- Scrutiny: Total license stock (Contextual signal for expansion stability)
+        COUNT(DISTINCT CASE WHEN l.date_issued < CAST(y.year || '-01-01' AS DATE) THEN l.licence_no END) AS total_existing_license_count,
+        COUNT(DISTINCT CASE WHEN l.date_issued < CAST(y.year || '-01-01' AS DATE) THEN l.client_no END) AS total_existing_client_count,
+        
         COUNT(DISTINCT CASE WHEN l.date_issued < CAST(y.year || '-01-01' AS DATE) THEN t.device_id END) AS existing_transmitter_count,
-        COUNT(DISTINCT CASE WHEN l.date_issued < CAST(y.year || '-01-01' AS DATE) THEN l.client_no END) AS existing_client_count,
-        COUNT(DISTINCT CASE WHEN l.date_issued < CAST(y.year || '-01-01' AS DATE) AND t.site_id IS NOT NULL THEN t.site_id END) AS existing_site_count
+        COUNT(DISTINCT CASE WHEN l.date_issued < CAST(y.year || '-01-01' AS DATE) AND t.site_id IS NOT NULL THEN t.site_id END) AS existing_site_count,
+
+        -- Scrutiny: Social/Governance stock (ACNC/BSL Flags as binary predictors)
+        MAX(CASE WHEN l.date_issued < CAST(y.year || '-01-01' AS DATE) AND a.abn IS NOT NULL THEN 1 ELSE 0 END) AS has_acnc_registered_client,
+        MAX(CASE WHEN l.date_issued < CAST(y.year || '-01-01' AS DATE) AND b.is_community = true THEN 1 ELSE 0 END) AS has_community_bsl_presence,
+        MAX(CASE WHEN l.date_issued < CAST(y.year || '-01-01' AS DATE) AND b.is_commercial = true THEN 1 ELSE 0 END) AS has_commercial_bsl_presence
+
     FROM yearly_intervals y
     CROSS JOIN conform.dim_transmitter t
     JOIN conform.dim_licence l ON t.client_no = l.client_no
+    JOIN conform.dim_client c ON l.client_no = c.client_no
+    LEFT JOIN conform.acnc_entity a ON c.abn = a.abn
+    LEFT JOIN conform.client_bsl_flags b ON l.client_no = b.client_no
     WHERE t.primary_lga_code = y.lga_code
     GROUP BY 1, 2
 ),
@@ -59,15 +74,24 @@ lga_features AS (
         p.working_age_pct,
         p.median_age,
         p.median_household_income,
+        p.unemployment_rate,
         p.seifa_irsd_score,
         p.seifa_irsd_decile,
         
         m.avg_cpi,
         m.total_gdp_m,
         
-        COALESCE(s.existing_license_count, 0) AS existing_license_count,
-        COALESCE(s.existing_client_count, 0) AS existing_client_count,
+        COALESCE(s.existing_bc_license_count, 0) AS existing_bc_license_count,
+        COALESCE(s.existing_bc_client_count, 0) AS existing_bc_client_count,
+        COALESCE(s.total_existing_license_count, 0) AS total_existing_license_count,
+        COALESCE(s.total_existing_client_count, 0) AS total_existing_client_count,
+        COALESCE(s.existing_transmitter_count, 0) AS existing_transmitter_count,
         COALESCE(s.existing_site_count, 0) AS existing_site_count,
+        
+        -- New Qualitative Flags
+        COALESCE(s.has_acnc_registered_client, 0) AS has_acnc_registered_client,
+        COALESCE(s.has_community_bsl_presence, 0) AS has_community_bsl_presence,
+        COALESCE(s.has_commercial_bsl_presence, 0) AS has_commercial_bsl_presence,
         
         -- New Exotic Features
         asx.avg_asx_200,

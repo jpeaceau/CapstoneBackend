@@ -1,6 +1,6 @@
 {
   "pipeline": "First-Time Entry",
-  "formula": "1.0000376944814575\u00b7identity(0.59718087531824082\u00b7x_6/x_4 + -0.21907723520788849\u00b71{x_2 >= 0.625} + -3.3549759135765274\u00b7lgamma(1+|x_2|) + -0.048861789072666993\u00b7cos(x_9) + -1.3508944818013997e-05\u00b7exp(x_7) + -0.0055408209508740671\u00b7x_5*x_7 + 10.036914097093602\u00b7x_11/x_3 + 0.0046015871409727238\u00b7x_4/x_3 + 0.00095161491341443777\u00b7x_7*x_9 + -5.0037449766209968e-06\u00b7x_4*x_9 + -0.3670733494918047\u00b7x_9/x_3 + 1.2345484556862782e-05\u00b7x_4*x_11 + 0.09171301608168031\u00b7sqrt(|x_9|) + 0.039121643134545955\u00b7x_2*x_9 + 7.0519207798683636\u00b7x_9/x_6 + -0.36707474766591164\u00b7x_2*x_11 + -33.637456890387114\u00b7x_11/x_6 + -0.00058598191177148238\u00b7x_8*x_9 + -0.012438606704746424\u00b7x_10/x_12 + -6.5317716301043027e-11\u00b7x_10/x_5 + 0.010966348172199658) + -2.5312487617168422e-05  [bottom-up, k=20]",
+  "formula": "1.0000000242211307\u00b7identity(0.9023476293419862\u00b7x_6/x_4 + 0.096645734538544262\u00b7sin(x_11) + -4.768597707479196e-10\u00b7x_2/x_17 + 0.25326512517723387) + -1.5839089928526562e-08  [bottom-up, k=3]",
   "feature_names": [
     "total_population",
     "working_age_population",
@@ -11,15 +11,20 @@
     "seifa_irsd_score",
     "seifa_irsd_decile",
     "avg_cpi",
-    "existing_license_count",
+    "existing_bc_license_count",
+    "existing_bc_client_count",
+    "total_existing_license_count",
+    "total_existing_client_count",
     "existing_transmitter_count",
-    "existing_client_count",
     "existing_site_count",
+    "has_acnc_registered_client",
+    "has_community_bsl_presence",
+    "has_commercial_bsl_presence",
     "avg_asx_200",
     "avg_gold_price"
   ],
   "metadata": {
-    "val_mae": 0.28842116310123084,
+    "val_mae": 0.3661961042069224,
     "trees_admitted": 100,
     "drift_invariance_guaranteed": true
   }

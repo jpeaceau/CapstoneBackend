@@ -1,6 +1,6 @@
 {
   "pipeline": "Client Expansion",
-  "formula": "1.0020888339845664\u00b7identity(0.34921858973799752\u00b71{x_9 >= 3.5} + 0.52263669881489305\u00b71/(1+|x_9|) + 0.0035761672899647617\u00b7x_3*x_11 + -0.095118316758689703\u00b7x_11/x_2 + 0.012647655330143767\u00b7sqrt(|x_9|) + -2.9499352972866806\u00b7sqrt(|x_11|) + 0.80699015264397511\u00b7x_6/x_4 + 197.1586293787453\u00b7x_11/x_6 + 0.054010632867238575\u00b7log(|x_9|) + -3.4571703465764045\u00b71/(1+|x_11|) + 5.7501743794811018e-05\u00b7x_11*x_13 + -0.0075852106614927835\u00b7x_5*x_7 + 20.601075013794013\u00b7x_9/x_1 + -4.5140944894589226e-05\u00b7x_5*x_6 + -57.694672331963787\u00b7x_9/x_0 + -133.32895529219755\u00b7x_11/x_1 + -0.00064825267845798444\u00b7x_3*x_5 + 0.89044251431750898\u00b7x_12/x_10 + 114.32231731149872\u00b7x_11/x_0 + -0.13389302998135499\u00b7sqrt(|x_5|) + 0.016074976160942375\u00b7x_5/x_2 + -0.053051631412828454\u00b7sin(x_1) + 2.9867207059978796e-05\u00b7x_4*x_5 + 4.1413566462507454) + -0.00098578204673854808  [bottom-up, k=23]",
+  "formula": "1.00149923903357\u00b7identity(0.25428690925362429\u00b7x_10/x_12 + 3.5195719671270207e-05\u00b7x_2/x_10 + -3.5196396965873997e-05\u00b7x_2/x_9 + 3.6952130624329496e-10\u00b7x_2/x_17 + 0.0099047544323505841\u00b7log(|x_9|) + -0.52270463460642913\u00b71/(1+|x_10|) + 222.89841754548905\u00b7x_17/x_6 + -0.030033013941132058\u00b7log(|x_10|) + -0.086359958370235135\u00b7cos(x_11) + 0.046279954363730835\u00b7sin(x_11) + -0.0076047270149398648\u00b7x_5*x_7 + 0.36290569403400141\u00b7x_6/x_4 + 0.47450725212926148) + -0.00070754009560491937  [bottom-up, k=12]",
   "feature_names": [
     "total_population",
     "working_age_population",
@@ -11,15 +11,20 @@
     "seifa_irsd_score",
     "seifa_irsd_decile",
     "avg_cpi",
-    "existing_license_count",
+    "existing_bc_license_count",
+    "existing_bc_client_count",
+    "total_existing_license_count",
+    "total_existing_client_count",
     "existing_transmitter_count",
-    "existing_client_count",
     "existing_site_count",
+    "has_acnc_registered_client",
+    "has_community_bsl_presence",
+    "has_commercial_bsl_presence",
     "avg_asx_200",
     "avg_gold_price"
   ],
   "metadata": {
-    "val_mae": 0.33384415956595553,
+    "val_mae": 0.36112025067970893,
     "trees_admitted": 100,
     "drift_invariance_guaranteed": true
   }

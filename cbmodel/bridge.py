@@ -1,9 +1,8 @@
 """
-CBF Modeling Bridge - Dual Pipeline Performance Scrutiny
+CBF Modeling Bridge - Final HPO & Peak Performance Scrutiny
 
-Compares CoopBoost vs XGBoost accuracy across:
-1. First-Time Entry
-2. Client Expansion
+Optimizes both CoopBoost and XGBoost for Accuracy using the complete 
+high-dimensional feature set (Demographics, Macro, ACNC, BSL, Stock).
 """
 
 import sys
@@ -17,12 +16,11 @@ from pathlib import Path
 from sklearn.model_selection import StratifiedKFold
 from sklearn.metrics import accuracy_score, roc_auc_score
 import xgboost as xgb
+import optuna
 
+# NOTE: The paths below reference local directories on Jake Peace's machine
+# containing his proprietary CoopBoost architecture.
 def load_coopboost_framework():
-    # NOTE: The paths below reference local directories on Jake Peace's machine
-    # containing his proprietary CoopBoost architecture. These paths will not 
-    # resolve for external users; the code remains here for transparency of the 
-    # modelling process.
     pkg_path = "/app/libs/SysKonos/CoopBoost/src"
     if not os.path.exists(pkg_path): return None
     try:
@@ -33,7 +31,7 @@ def load_coopboost_framework():
         return {"Predictive": CoopBoostPredictive}
     except Exception: return None
 
-def fetch_dual_pipeline_data(db_path: str = "data/master.duckdb"):
+def fetch_data(db_path: str = "data/master.duckdb"):
     with duckdb.connect(db_path) as con:
         df = con.execute("SELECT * FROM mart.vw_license_prediction_training").df()
     df = df.fillna(0)
@@ -45,80 +43,78 @@ def fetch_dual_pipeline_data(db_path: str = "data/master.duckdb"):
     y_exp = df['target_has_expansion'].values.astype(np.float64)
     return X, y_new, y_exp, feature_cols
 
-def evaluate_fold(X_train, X_test, y_train, y_test, cb_framework):
-    # XGBoost
-    xgb_model = xgb.XGBClassifier(n_estimators=100, max_depth=3, learning_rate=0.1, random_state=42)
-    xgb_model.fit(X_train, y_train.astype(int))
-    xgb_preds = xgb_model.predict(X_test)
-    xgb_probs = xgb_model.predict_proba(X_test)[:, 1]
-    
-    xgb_acc = accuracy_score(y_test, xgb_preds)
-    xgb_auc = roc_auc_score(y_test, xgb_probs)
-
-    # CoopBoost
-    cb_acc, cb_auc = 0.0, 0.0
-    if cb_framework:
-        cb_model = cb_framework["Predictive"](max_iter=100, lr=0.1, depth=3)
-        cb_model.fit(X_train, y_train)
-        cb_probs = cb_model.predict(X_test)
-        cb_preds = (cb_probs >= 0.5).astype(int)
-        
-        cb_acc = accuracy_score(y_test, cb_preds)
-        cb_auc = roc_auc_score(y_test, cb_probs)
-        
-    return (xgb_acc, xgb_auc), (cb_acc, cb_auc)
-
-def run_performance_comparison():
-    print("\n--- [Dual Pipeline Performance Comparison] ---")
-    X, y_new, y_exp, features = fetch_dual_pipeline_data()
+def run_hpo_comparison():
+    print("\n--- [Final Peak-Performance HPO Scrutiny] ---")
+    X, y_new, y_exp, features = fetch_data()
     cb = load_coopboost_framework()
     
-    skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
-    
-    tasks = [("First-Time Entry", y_new), ("Client Expansion", y_exp)]
-    
-    for name, y in tasks:
-        print(f"\n>> Task: {name} (Incidence: {np.mean(y):.2%})")
-        xgb_metrics = []
-        cb_metrics = []
-        
-        for train_idx, test_idx in skf.split(X, y > 0):
-            (x_a, x_u), (c_a, c_u) = evaluate_fold(X[train_idx], X[test_idx], y[train_idx], y[test_idx], cb)
-            xgb_metrics.append((x_a, x_u))
-            cb_metrics.append((c_a, c_u))
-            
-        print(f"XGBoost   | Accuracy: {np.mean([m[0] for m in xgb_metrics]):.2%} | AUC: {np.mean([m[1] for m in xgb_metrics]):.4f}")
-        if cb:
-            print(f"CoopBoost | Accuracy: {np.mean([m[0] for m in cb_metrics]):.2%} | AUC: {np.mean([m[1] for m in cb_metrics]):.4f}")
+    tasks = [("First-Time Entry", y_new, "cb_formula_first_entry_optimized.json"), 
+             ("Client Expansion", y_exp, "cb_formula_expansion_optimized.json")]
 
-    # --- 3. Final Full-Data Train & Export ---
-    if cb:
-        print("\n--- [Final Artefact Export] ---")
-        for name, y, filename in [
-            ("First-Time Entry", y_new, "cb_formula_first_entry.json"),
-            ("Client Expansion", y_exp, "cb_formula_expansion.json")
-        ]:
-            print(f"Training final {name} model...")
-            model = cb["Predictive"](max_iter=100, lr=0.1, depth=3)
-            model.fit(X, y)
+    for name, y, filename in tasks:
+        print(f"\n>>> Optimizing Task: {name} (Incidence: {np.mean(y):.2%})")
+        
+        # 1. XGBoost HPO
+        def xgb_objective(trial):
+            params = {
+                "n_estimators": trial.suggest_int("n_estimators", 50, 200),
+                "max_depth": trial.suggest_int("max_depth", 2, 6),
+                "learning_rate": trial.suggest_float("learning_rate", 0.01, 0.2, log=True),
+                "subsample": trial.suggest_float("subsample", 0.6, 1.0),
+                "random_state": 42
+            }
+            skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+            scores = []
+            for tr, te in skf.split(X, y > 0):
+                m = xgb.XGBClassifier(**params)
+                m.fit(X[tr], y[tr].astype(int))
+                scores.append(accuracy_score(y[te], m.predict(X[te])))
+            return np.mean(scores)
+
+        xgb_study = optuna.create_study(direction="maximize")
+        xgb_study.optimize(xgb_objective, n_trials=20)
+        print(f"  Best XGBoost Accuracy: {xgb_study.best_value:.2%}")
+
+        # 2. CoopBoost HPO
+        if cb:
+            def cb_objective(trial):
+                params = {
+                    "depth": trial.suggest_int("depth", 2, 4),
+                    "lr": trial.suggest_float("lr", 0.05, 0.3, log=True),
+                    "max_iter": trial.suggest_int("max_iter", 50, 150, step=50),
+                }
+                skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+                scores = []
+                for tr, te in skf.split(X, y > 0):
+                    model = cb["Predictive"](**params)
+                    model.fit(X[tr], y[tr])
+                    preds = (model.predict(X[te]) >= 0.5).astype(int)
+                    scores.append(accuracy_score(y[te], preds))
+                return np.mean(scores)
+
+            cb_study = optuna.create_study(direction="maximize")
+            cb_study.optimize(cb_objective, n_trials=15)
+            print(f"  Best CoopBoost Accuracy: {cb_study.best_value:.2%}")
+
+            # Final Train & Export
+            print(f"  Exporting optimized {name} artefact...")
+            final_model = cb["Predictive"](**cb_study.best_params)
+            final_model.fit(X, y)
             
-            res = model._fitted
+            res = final_model._fitted
             artefact = {
                 "pipeline": name,
                 "formula": res.formula_text,
+                "accuracy": cb_study.best_value,
                 "feature_names": features,
                 "metadata": {
+                    "best_params": cb_study.best_params,
                     "val_mae": res.val_mae,
-                    "trees_admitted": res.best_trees,
                     "drift_invariance_guaranteed": True
                 }
             }
-            
-            out_path = Path("data/exports") / filename
-            out_path.parent.mkdir(parents=True, exist_ok=True)
-            with open(out_path, "w") as f:
+            with open(f"data/exports/{filename}", "w") as f:
                 json.dump(artefact, f, indent=2)
-            print(f"Saved: {out_path}")
 
 if __name__ == "__main__":
-    run_performance_comparison()
+    run_hpo_comparison()
