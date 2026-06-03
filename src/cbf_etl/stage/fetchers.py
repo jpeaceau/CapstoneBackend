@@ -83,6 +83,35 @@ class ABSScraper:
             log.error(f"ABS Scraping error: {e}")
             return None
 
+class ACMAScraper:
+    """Scraper for discovering latest ACMA broadcast download links."""
+    
+    BASE_URL = "https://www.acma.gov.au/list-transmitters-licence-broadcast"
+
+    def get_latest_broadcast_zip(self) -> Optional[str]:
+        """Find the latest BroadcastingTransmitterAccess.zip link."""
+        try:
+            r = requests.get(self.BASE_URL, timeout=30)
+            r.raise_for_status()
+            soup = BeautifulSoup(r.text, 'html.parser')
+            
+            for a in soup.find_all('a', href=True):
+                if 'BroadcastingTransmitterAccess.zip' in a['href']:
+                    href = a['href']
+                    if not href.startswith('http'):
+                        if href.startswith('/'):
+                            href = f"https://www.acma.gov.au{href}"
+                        else:
+                            href = f"https://www.acma.gov.au/{href}"
+                    log.info(f"Discovered ACMA Broadcast ZIP: {href}")
+                    return href
+            
+            log.warning("Could not find BroadcastingTransmitterAccess.zip link on ACMA page.")
+            return None
+        except Exception as e:
+            log.error(f"Failed to scrape ACMA page: {e}")
+            return None
+
 def download_file(url: str, dest_path: Path, setting_name: str, force: bool = False) -> Tuple[bool, bool]:
     """Download a file only if it has changed or force is True. Returns (success, changed)."""
     dest_path.parent.mkdir(parents=True, exist_ok=True)
@@ -140,8 +169,16 @@ def download_file(url: str, dest_path: Path, setting_name: str, force: bool = Fa
 
 def fetch_acma_broadcast(force: bool = False) -> Optional[Path]:
     """Fetch the ACMA Broadcast Transmitter Access ZIP."""
+    log.info("Discovering latest ACMA Broadcast link...")
+    scraper = ACMAScraper()
+    url = scraper.get_latest_broadcast_zip()
+    
+    if not url:
+        # Fallback to config if scraper fails
+        url = settings.acma_broadcast_url
+        
     dest = settings.source_dir / "acma" / "BroadcastTransmitterAccess.zip"
-    success, changed = download_file(settings.acma_broadcast_url, dest, "ACMA_BROADCAST_URL", force)
+    success, changed = download_file(url, dest, "ACMA_BROADCAST_URL", force)
     return dest if success else None
 
 def fetch_acnc_register(force: bool = False) -> Optional[Path]:

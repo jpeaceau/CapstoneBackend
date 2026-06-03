@@ -1,17 +1,15 @@
 FROM python:3.12-slim
 
-# System dependencies — GDAL is required by GeoPandas, build-essential/cmake for CoopBoost
+# System dependencies — GDAL is required by GeoPandas
 RUN apt-get update && apt-get install -y --no-install-recommends \
         gdal-bin \
         libgdal-dev \
         mdbtools \
         curl \
         unzip \
-        build-essential \
-        cmake \
-        libpython3-dev \
         tzdata \
         ca-certificates \
+        cron \
     && rm -rf /var/lib/apt/lists/*
 
 ENV TZ=Australia/Melbourne
