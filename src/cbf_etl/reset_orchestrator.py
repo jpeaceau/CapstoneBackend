@@ -101,6 +101,13 @@ def run_reset() -> bool:
                     table_name = f"acma_broadcast_{csv_path.stem.lower()}"
                     con.execute(f"CREATE OR REPLACE TABLE staging.{table_name} AS SELECT * FROM read_csv_auto('{csv_path}', ignore_errors=true, sample_size=-1);")
 
+            # Load all downloaded ABS population data into staging
+            abs_pop_dir = settings.source_dir / "abs_population"
+            if abs_pop_dir.exists():
+                for csv_path in abs_pop_dir.glob("*.csv"):
+                    table_name = f"abs_data_{csv_path.stem.lower()}"
+                    con.execute(f"CREATE OR REPLACE TABLE staging.{table_name} AS SELECT * FROM read_csv_auto('{csv_path}', sample_size=-1, max_line_size=32000002);")
+
             # Step 1: Create ACMA classes
             # Step 6: Create estimatedEffectRangeKm for DeviceDetails
             log.info("Executing ACMA queries (Client, Licence, Site, Transmitter)...")
@@ -124,11 +131,11 @@ def run_reset() -> bool:
             process_spatial.run_calculate_coverage(con)
             
             # Steps 4, 5, 7, 8: ABS population, spatial junctions, and weighted population
+            # Sync ABS Population Data FIRST (creates staging tables)
+            abs_api.sync_abs_population_data(con)
+            
             log.info("Executing ABS queries (Spatial junctions, population weights)...")
             db.execute_sql_dir(con, "sql/abs")
-            
-            # Final Step: Sync ABS Population Data (if configured)
-            abs_api.sync_abs_population_data(con)
             
         log.info("RESET pipeline completed successfully.")
         return True

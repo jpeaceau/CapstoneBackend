@@ -14,7 +14,7 @@ log = logging.getLogger(__name__)
 ABS_API_BASE = "https://data.api.abs.gov.au/rest"
 
 def update_abs_catalogue():
-    """Fetch all available ABS Dataflows and create a searchable CSV catalogue."""
+    """Fetch all available ABS Dataflows and create a searchable CSV catalogue with year metadata."""
     url = f"{ABS_API_BASE}/dataflow/ABS?detail=allstubs"
     headers = {"Accept": "application/vnd.sdmx.structure+json"}
     
@@ -31,13 +31,33 @@ def update_abs_catalogue():
         
         with open(output_file, "w", newline="", encoding="utf-8") as f:
             writer = csv.writer(f)
-            writer.writerow(["ID", "Name", "Description"])
+            writer.writerow(["ID", "Name", "Years", "Description"])
             
             for df in dataflows:
                 df_id = df.get("id")
                 name = df.get("name")
                 description = df.get("description", "")
-                writer.writerow([df_id, name, description])
+                
+                # Heuristic: Extract year ranges from name/description
+                years_found = []
+                # Match "YYYY to YYYY" or "YYYY-YY" or "YYYY onwards"
+                range_match = re.search(r"\b(20\d{2})\s+to\s+(20\d{2})\b", name + " " + description)
+                onwards_match = re.search(r"\b(20\d{2})\s+onwards\b", name + " " + description)
+                
+                if range_match:
+                    start, end = int(range_match.group(1)), int(range_match.group(2))
+                    years_found = [str(y) for y in range(start, end + 1)]
+                elif onwards_match:
+                    start = int(onwards_match.group(1))
+                    # Cap at current year + 1 for safety
+                    years_found = [str(y) for y in range(start, pd.Timestamp.now().year + 2)]
+                else:
+                    # Fallback to finding all individual 4-digit years starting with 20
+                    matches = re.findall(r"\b(20\d{2})\b", name + " " + description)
+                    if matches:
+                        years_found = sorted(list(set(matches)))
+                
+                writer.writerow([df_id, name, ",".join(years_found), description])
                 
         log.info(f"Successfully updated {output_file} with {len(dataflows)} datasets.")
         return True
@@ -45,23 +65,43 @@ def update_abs_catalogue():
         log.error(f"Failed to update ABS catalogue: {e}")
         return False
 
-def get_available_geo_years():
-    """Scan data/geo/ for parquet files and extract unique years."""
-    years = set()
+def get_abs_dataflow_years(df_id):
+    """Attempt to find available years for a dataflow from the catalogue."""
+    catalogue_path = Path("docs/abs_catalogue.csv")
+    if not catalogue_path.exists():
+        return None
+        
+    try:
+        df = pd.read_csv(catalogue_path)
+        row = df[df['ID'] == df_id]
+        if not row.empty:
+            years_str = str(row.iloc[0]['Years'])
+            if years_str and years_str != 'nan':
+                return years_str.split(',')
+    except Exception:
+        pass
+    return None
+
+def get_geo_years_by_type():
+    """Scan data/geo/ for parquet files and extract unique years per boundary type."""
+    data = {"lga": [], "sal": []}
     if settings.geo_dir.exists():
         for f in settings.geo_dir.glob("*.parquet"):
-            match = re.search(r"_(\d{4})\.parquet$", f.name)
+            match = re.search(r"(lga|sal)_(\d{4})\.parquet$", f.name.lower())
             if match:
-                years.add(match.group(1))
-    return sorted(list(years))
+                t, y = match.groups()
+                data[t].append(y)
+    return {k: sorted(list(set(v))) for k, v in data.items()}
 
 from cbf_etl.stage import fetchers
 
 def sync_abs_population_data(con):
     """Fetch and load population data for selected ABS Dataflows.
     
-    Checks years from geo data, but also attempts to fetch surrounding years 
-    (up to the current year) to ensure comprehensive coverage.
+    Targets years based on available geographical boundaries on file:
+    - LGA datasets use years since earliest LGA geo file.
+    - SAL datasets use years since earliest SAL geo file.
+    - Macro datasets use the union of both.
     """
     config_path = Path("abs_sources.yml")
     if not config_path.exists():
@@ -79,18 +119,24 @@ def sync_abs_population_data(con):
         log.error(f"Failed to read {config_path}: {e}")
         return
 
-    geo_years = get_available_geo_years()
-    if not geo_years:
-        log.warning("No geographical data years detected. Using current year as baseline.")
-        geo_years = [str(pd.Timestamp.now().year)]
-
-    # Expand years to include everything from the earliest geo year to the present year
-    # to catch updates that might be newer than our boundaries.
+    geo_data = get_geo_years_by_type()
     current_year = pd.Timestamp.now().year
-    start_year = int(min(geo_years))
-    target_years = [str(y) for y in range(start_year, current_year + 1)]
     
-    log.info(f"Syncing ABS data for years: {target_years}")
+    def get_range(years):
+        if not years: return []
+        return [str(y) for y in range(int(min(years)), current_year + 1)]
+
+    lga_range = get_range(geo_data['lga'])
+    sal_range = get_range(geo_data['sal'])
+    
+    # Macro range covers all years we have any geography for
+    all_geo_years = sorted(list(set(geo_data['lga'] + geo_data['sal'])))
+    macro_range = get_range(all_geo_years)
+    
+    if not macro_range:
+        log.warning("No geographical data years detected. Using current year as baseline.")
+        macro_range = [str(current_year)]
+        lga_range, sal_range = macro_range, macro_range
 
     output_dir = settings.source_dir / "abs_population"
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -99,6 +145,39 @@ def sync_abs_population_data(con):
         df_id = df_item if isinstance(df_item, str) else df_item.get("id")
         if not df_id:
             continue
+            
+        # Determine target geo range based on dataset type
+        if "LGA" in df_id:
+            geo_range = lga_range
+            type_label = "LGA"
+        elif "SAL" in df_id:
+            geo_range = sal_range
+            type_label = "SAL"
+        else:
+            geo_range = macro_range
+            type_label = "Macro"
+
+        # Cross-reference with available years in catalogue
+        available_years = get_abs_dataflow_years(df_id)
+        
+        if df_id.startswith("C21_") or "SEIFA" in df_id:
+            # Baseline data needed by SQL scripts regardless of current geo vintage
+            target_years = ["2021"]
+            if "2021" not in geo_range:
+                log.info(f"Including 2021 baseline for {df_id} despite {type_label} geo range {min(geo_range, default='?')}-{max(geo_range, default='?')}")
+        elif available_years:
+            target_years = [y for y in geo_range if y in available_years]
+            # Fallback for annual series that might have newer data than catalogue
+            if not target_years and any(kw in df_id for kw in ["ANNUAL", "CPI", "ANA_EXP"]):
+                target_years = [y for y in geo_range if int(y) >= int(min(available_years, default=0))]
+        else:
+            target_years = geo_range
+            
+        if not target_years:
+            log.info(f"Skipping {df_id}: No overlapping years found for {type_label} geo range.")
+            continue
+
+        log.info(f"Syncing ABS {df_id} for years: {target_years}")
 
         for year in target_years:
             target_file = output_dir / f"{df_id}_{year}.csv"
@@ -116,9 +195,16 @@ def sync_abs_population_data(con):
                             target_file.unlink()
 
                 # Use smart fetcher
-                success, changed = fetchers.download_file(url, target_file, f"ABS_{df_id}", force=False)
+                success, changed = fetchers.download_file(
+                    url, 
+                    target_file, 
+                    f"ABS_{df_id}", 
+                    force=False,
+                    accept_header="text/csv"
+                )
                 
                 if not success:
+                    # If it's a 404 for a specific year, it might just not be available yet.
                     continue
 
                 # Content safety check

@@ -28,7 +28,8 @@ class ABSScraper:
             soup = BeautifulSoup(r.text, 'html.parser')
             
             # Find the latest ASGS Edition
-            edition_pattern = re.compile(r"australian-statistical-geography-standard-asgs-edition-(\d+)")
+            # Standard updated: can be hyphenated or use slashes
+            edition_pattern = re.compile(r"australian-statistical-geography-standard-asgs[/-]edition-(\d+)")
             edition_links = []
             for a in soup.find_all('a', href=True):
                 match = edition_pattern.search(a['href'])
@@ -96,8 +97,9 @@ class ACMAScraper:
             soup = BeautifulSoup(r.text, 'html.parser')
             
             for a in soup.find_all('a', href=True):
-                if 'BroadcastingTransmitterAccess.zip' in a['href']:
-                    href = a['href']
+                href = a['href']
+                # Search for either Broadcasting... or Broadcast... for robustness
+                if 'Broadcast' in href and 'TransmitterAccess.zip' in href:
                     if not href.startswith('http'):
                         if href.startswith('/'):
                             href = f"https://www.acma.gov.au{href}"
@@ -112,15 +114,20 @@ class ACMAScraper:
             log.error(f"Failed to scrape ACMA page: {e}")
             return None
 
-def download_file(url: str, dest_path: Path, setting_name: str, force: bool = False) -> Tuple[bool, bool]:
+def download_file(url: str, dest_path: Path, setting_name: str, force: bool = False, accept_header: str = "*/*") -> Tuple[bool, bool]:
     """Download a file only if it has changed or force is True. Returns (success, changed)."""
     dest_path.parent.mkdir(parents=True, exist_ok=True)
     
     # 1. Check metadata via HEAD request
     try:
         log.info(f"Checking for updates from {setting_name}...")
-        headers = {"Accept": "text/csv"}
+        headers = {"Accept": accept_header}
         with requests.head(url, headers=headers, timeout=30, allow_redirects=True) as h:
+            # If HEAD is not allowed, we'll fall through to the except block and proceed with GET
+            if h.status_code in (405, 406):
+                log.debug(f"HEAD request returned {h.status_code} for {setting_name}, will attempt GET.")
+                raise requests.exceptions.HTTPError(response=h)
+            
             h.raise_for_status()
             
             remote_size = int(h.headers.get("Content-Length", 0))
@@ -142,15 +149,25 @@ def download_file(url: str, dest_path: Path, setting_name: str, force: bool = Fa
                 log.info(f"Update detected for {setting_name}. Size: {local_size}->{remote_size}, Time: {local_time}->{remote_time}")
 
     except Exception as e:
-        log.warning(f"Could not verify remote metadata for {setting_name}: {e}. Proceeding with cautious fetch.")
+        # Don't log 405/406 as warnings, as many APIs (like ABS) don't support HEAD on data queries
+        if isinstance(e, requests.exceptions.HTTPError) and e.response is not None and e.response.status_code in (405, 406):
+            log.debug(f"Metadata check skipped for {setting_name} ({e.response.status_code})")
+        else:
+            log.warning(f"Could not verify remote metadata for {setting_name}: {e}. Proceeding with cautious fetch.")
+            
         if dest_path.exists() and not force:
-            log.info(f"Using existing file {dest_path}")
-            return True, False
+            # We don't know if it's changed, but we have a file. 
+            # For most sources, we should probably still try to GET if we're here, 
+            # but to save bandwidth we'll use the existing one if it's not a "force" and it's a known non-HEAD source.
+            if "ABS_" in setting_name:
+                log.info(f"Using existing file {dest_path}")
+                return True, False
 
     # 2. Download if needed
     log.info(f"Downloading from {setting_name}: {url}")
     try:
-        with requests.get(url, stream=True, timeout=60) as r:
+        headers = {"Accept": accept_header}
+        with requests.get(url, headers=headers, stream=True, timeout=60) as r:
             r.raise_for_status()
             with open(dest_path, 'wb') as f:
                 for chunk in r.iter_content(chunk_size=8192):
@@ -163,8 +180,11 @@ def download_file(url: str, dest_path: Path, setting_name: str, force: bool = Fa
         log.info(f"Successfully downloaded to {dest_path}")
         return True, True
     except Exception as e:
-        log.error(f"CRITICAL: Failed to download from {setting_name} ({url}).")
-        log.error(f"Error detail: {e}")
+        if isinstance(e, requests.exceptions.HTTPError) and e.response is not None and e.response.status_code == 404:
+            log.info(f"Resource not found (404) for {setting_name} at {url}. This may be expected for recent years.")
+        else:
+            log.error(f"CRITICAL: Failed to download from {setting_name} ({url}).")
+            log.error(f"Error detail: {e}")
         return False, False
 
 def fetch_acma_broadcast(force: bool = False) -> Optional[Path]:

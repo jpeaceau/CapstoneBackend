@@ -106,28 +106,13 @@ lga_features AS (
         COALESCE(wp.total_weighted_working_age_population, 0) AS total_weighted_working_age_population,
         COALESCE(wp.avg_weighted_median_age, 0) AS avg_weighted_median_age,
         COALESCE(wp.avg_weighted_median_hh_income, 0) AS avg_weighted_median_hh_income,
-        COALESCE(wp.has_site_id_no_pop, 0) AS hasSiteId,
-        asx.avg_asx_200_price,
-        asx.avg_asx_200_volume,
-        gold.avg_gold_price_price,
-        gold.avg_gold_price_volume,
-        btc.avg_bitcoin_price_price,
-        btc.avg_bitcoin_price_volume,
-        steam.est_steam_users_aus,
-        COALESCE(ba.total_building_approvals, 0) AS total_building_approvals
+        COALESCE(wp.has_site_id_no_pop, 0) AS hasSiteId
     FROM yearly_intervals y
     -- Population proxy: Use 2021 for all years since it is our only snapshot
     JOIN conform.abs_lga_population p ON y.lga_code = p.lga_code
     LEFT JOIN conform.abs_macro_indicators m ON y.year = m.year
     LEFT JOIN acma_stock s ON y.lga_code = s.lga_code AND y.year = s.year
     LEFT JOIN weighted_pop_features wp ON y.lga_code = wp.lga_code AND y.year = wp.year
-    LEFT JOIN staging.exotic_asx asx ON y.year = asx.year
-    LEFT JOIN staging.exotic_gold gold ON y.year = gold.year
-    LEFT JOIN staging.exotic_btc btc ON y.year = btc.year
-    LEFT JOIN staging.exotic_steam steam ON y.year = steam.year
-    LEFT JOIN staging.exotic_building_approvals ba 
-        ON CAST(y.lga_code AS VARCHAR) = CAST(ba.lga_code AS VARCHAR) 
-        AND y.year = ba.year
 )
 SELECT 
     f.*,

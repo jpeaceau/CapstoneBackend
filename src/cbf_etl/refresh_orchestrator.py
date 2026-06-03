@@ -108,6 +108,14 @@ def run_refresh() -> bool:
                     table_name = f"acma_broadcast_{csv_path.stem.lower()}"
                     con.execute(f"CREATE OR REPLACE TABLE staging.{table_name} AS SELECT * FROM read_csv_auto('{csv_path}', ignore_errors=true, sample_size=-1);")
 
+            # Load all existing ABS population data from disk into staging
+            abs_pop_dir = settings.source_dir / "abs_population"
+            if abs_pop_dir.exists():
+                for csv_path in abs_pop_dir.glob("*.csv"):
+                    table_name = f"abs_data_{csv_path.stem.lower()}"
+                    log.debug(f"Pre-loading {table_name} from disk...")
+                    con.execute(f"CREATE OR REPLACE TABLE staging.{table_name} AS SELECT * FROM read_csv_auto('{csv_path}', sample_size=-1, max_line_size=32000002);")
+
             # If we updated geo, update the metadata table so the conform layer uses the new vintage
             if update_geo:
                 con.execute("CREATE OR REPLACE TABLE staging.abs_metadata (key TEXT, value TEXT);")
