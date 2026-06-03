@@ -9,8 +9,8 @@ services:
     environment:
       - TZ=Australia/Melbourne
       - LOG_LEVEL=INFO
-    env_file:
-      - ../../.env
+    # env_file:
+    #   - ../../.env
     volumes:
       - ../../data:/app/data
       - ../../sql:/app/sql:ro
