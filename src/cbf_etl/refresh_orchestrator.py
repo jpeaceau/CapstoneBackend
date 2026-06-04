@@ -2,6 +2,7 @@
 
 import logging
 import typer
+import shutil
 from cbf_common import db
 from cbf_common.config import settings
 from cbf_etl.stage import fetchers, extractors
@@ -107,6 +108,10 @@ def run_refresh() -> bool:
                 for csv_path in broadcast_files:
                     table_name = f"acma_broadcast_{csv_path.stem.lower()}"
                     con.execute(f"CREATE OR REPLACE TABLE staging.{table_name} AS SELECT * FROM read_csv_auto('{csv_path}', ignore_errors=true, sample_size=-1);")
+                
+                # Cleanup temporary CSVs after loading
+                log.info("Cleaning up temporary broadcast CSVs...")
+                shutil.rmtree(mdb_csv_dir)
 
             # Load all existing ABS population data from disk into staging
             abs_pop_dir = settings.source_dir / "abs_population"
