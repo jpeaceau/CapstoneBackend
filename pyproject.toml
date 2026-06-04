@@ -55,6 +55,5 @@ strict_optional = true
 warn_unused_ignores = true
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
 python_files = ["test_*.py"]
 addopts = "-ra -q"

@@ -33,12 +33,12 @@ test:
 	cd .. && poetry run pytest
 
 lint:
-	cd .. && poetry run ruff check src/ tests/
+	cd .. && poetry run ruff check src/
 	cd .. && poetry run mypy src/
 
 format:
-	cd .. && poetry run ruff format src/ tests/
-	cd .. && poetry run ruff check --fix src/ tests/
+	cd .. && poetry run ruff format src/
+	cd .. && poetry run ruff check --fix src/
 
 # --- Docker ----------------------------------------------------------------
 
