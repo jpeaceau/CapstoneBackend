@@ -32,10 +32,12 @@ def reset() -> None:
         raise typer.Exit(1)
 
 @app.command()
-def refresh() -> None:
+def refresh(
+    force_geo: bool = typer.Option(False, "--force-geo", help="Auto-accept geographical updates without prompting.")
+) -> None:
     """Incremental update: Only download new data and perform joins where updates exist."""
     initialize()
-    if not run_refresh():
+    if not run_refresh(force_geo=force_geo):
         raise typer.Exit(1)
 
 @app.command("update-abs-catalogue")

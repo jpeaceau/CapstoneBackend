@@ -20,7 +20,7 @@ def convert_shapefiles_to_parquet(con):
     asgs_edition = "3"
     
     for struct in ["lga", "sal"]:
-        extract_dir = settings.source_dir / "abs" / f"{struct}_extract"
+        extract_dir = settings.source_dir / "abs_geo_raw" / f"{struct}_extract"
         if not extract_dir.exists():
             log.warning(f"No extraction directory found for {struct.upper()}.")
             continue
