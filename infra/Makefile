@@ -4,7 +4,7 @@
 
 setup:
 	cd .. && poetry install
-	mkdir -p ../data/source/acma ../data/source/acnc ../data/source/abs ../data/geo ../data/source/cbf_application
+	mkdir -p ../data/source/acma ../data/source/acnc ../data/source/abs_geo_raw ../data/geo ../data/source/cbf_application
 	@if [ ! -f ../data/source/cbf_application/field_mapping.yml ]; then \
 		echo "abn: 'abn'" > ../data/source/cbf_application/field_mapping.yml; \
 		echo "fundingApproved: 'fundingApproved'" >> ../data/source/cbf_application/field_mapping.yml; \
@@ -16,7 +16,7 @@ setup:
 	@echo "1. ABS GeoParquet (data/geo/):"
 	@echo "   - SAL Boundaries: Update every 5 years (Next: ~2026/27)"
 	@echo "   - LGA Boundaries: Update annually every July (Next: July 2025)"
-	@echo "2. ABS CSVs (data/source/abs/):"
+	@echo "2. ABS Geography Source (data/source/abs_geo_raw/):"
 	@echo "   - Place Mesh Block Concordance and Population (ERP) files here."
 	@echo "3. CBF Applications (data/source/cbf_application/):"
 	@echo "   - Place applicant CSVs here. Adjust field_mapping.yml if your headers differ."

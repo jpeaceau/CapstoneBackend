@@ -228,7 +228,7 @@ def fetch_abs_structure(structure: str, force: bool = False) -> Optional[Tuple[P
         return None
         
     url, edition_year, start_date = result
-    dest = settings.source_dir / "abs" / f"{structure}_latest.zip"
+    dest = settings.source_dir / "abs_geo_raw" / f"{structure}_latest.zip"
     success, changed = download_file(url, dest, f"ABS_{structure.upper()}_AUTO", force)
     return (dest, start_date) if success else None
 

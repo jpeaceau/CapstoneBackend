@@ -31,7 +31,7 @@ def cleanup_all():
             if path.exists():
                 shutil.rmtree(path)
     
-    abs_dir = settings.source_dir / "abs"
+    abs_dir = settings.source_dir / "abs_geo_raw"
     if abs_dir.exists():
         shutil.rmtree(abs_dir)
 
@@ -65,12 +65,15 @@ def run_reset() -> bool:
     # Extract ABS
     log.info("Phase: Extracting ABS spatial data...")
     for struct in ["lga", "sal"]:
-        abs_zip = settings.source_dir / "abs" / f"{struct}_latest.zip"
+        abs_zip = settings.source_dir / "abs_geo_raw" / f"{struct}_latest.zip"
         if abs_zip.exists():
-            abs_extract_dir = settings.source_dir / "abs" / f"{struct}_extract"
+            abs_extract_dir = settings.source_dir / "abs_geo_raw" / f"{struct}_extract"
             if abs_extract_dir.exists():
                 shutil.rmtree(abs_extract_dir)
             extractors.unzip_file(abs_zip, abs_extract_dir)
+            # Remove zip after extraction to save space
+            log.info(f"Removing {abs_zip} after extraction...")
+            abs_zip.unlink()
 
     # --- Phase: 8-Step Data Pipeline ---
     try:
