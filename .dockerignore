@@ -1,0 +1,11 @@
+# Ignore large data and virtual environment directories
+data/
+.venv/
+.idea/
+.git/
+logs/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
