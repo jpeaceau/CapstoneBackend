@@ -21,11 +21,16 @@ SELECT
     -- If it exists in the broadcast table, it is a broadcasting licence
     CASE WHEN BL.Licence_No IS NOT NULL THEN true ELSE false END AS is_broadcasting,
     
-    BL.Callsign AS call_sign
+    BL.Callsign AS call_sign,
+    B.ON_AIR_ID AS on_air_id,
+    B.REGION_CATEGORY AS region_category,
+    B.COMMUNITY_INTEREST AS community_interest
 
 FROM staging.acma_spectra_licence L
 LEFT JOIN staging.acma_spectra_licence_status LS 
     ON L.STATUS = LS.STATUS
+LEFT JOIN staging.acma_spectra_bsl B
+    ON CAST(L.BSL_NO AS VARCHAR) = CAST(B.BSL_NO AS VARCHAR)
 -- Strip the suffix from the Spectra Licence_No (e.g. '12345/1' -> '12345') to match Broadcast DB
 LEFT JOIN staging.acma_broadcast_licence BL 
     ON SPLIT_PART(CAST(L.LICENCE_NO AS VARCHAR), '/', 1) = CAST(BL.Licence_No AS VARCHAR);
