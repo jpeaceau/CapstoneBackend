@@ -144,6 +144,9 @@ def run_reset() -> bool:
             log.info("Executing ABS queries (Spatial junctions, population weights)...")
             db.execute_sql_dir(con, "sql/abs")
             
+            # Update Audit Metadata
+            db.update_audit_timestamp(con)
+            
         log.info("RESET pipeline completed successfully.")
         return True
     except Exception as e:

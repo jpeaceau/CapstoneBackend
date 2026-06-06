@@ -160,6 +160,9 @@ def run_refresh(force_geo: bool = False) -> bool:
             # Final Step: Sync ABS Population Data (if configured)
             abs_api.sync_abs_population_data(con)
             
+            # Update Audit Metadata
+            db.update_audit_timestamp(con)
+            
         log.info("REFRESH pipeline completed successfully.")
         return True
     except Exception as e:

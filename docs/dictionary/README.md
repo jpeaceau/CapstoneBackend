@@ -37,6 +37,7 @@ Plus sections for:
 | `LGARegion` | [lga_region.md](lga_region.md) | ABS |
 | `AbsLgaPopulation` | [abs_lga_population.md](abs_lga_population.md) | ABS Data by Region |
 | `AbsLgaSubpopulation` | [abs_lga_subpopulation.md](abs_lga_subpopulation.md) | ABS Data by Region |
+| `AuditMetadata` | [audit_metadata.md](audit_metadata.md) | Derived (ETL Audit) |
 
 ## Conventions
 

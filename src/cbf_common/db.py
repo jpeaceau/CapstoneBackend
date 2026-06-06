@@ -40,3 +40,26 @@ def execute_sql_dir(con: duckdb.DuckDBPyConnection, directory: Path | str) -> No
     files = sorted(Path(directory).glob("*.sql"))
     for f in files:
         execute_sql_file(con, f)
+
+
+def update_audit_timestamp(con: duckdb.DuckDBPyConnection, key: str = "last_etl_run") -> None:
+    """Update a timestamp in the conform.audit_metadata table."""
+    con.execute("CREATE SCHEMA IF NOT EXISTS conform;")
+    con.execute("""
+        CREATE TABLE IF NOT EXISTS conform.audit_metadata (
+            key TEXT PRIMARY KEY,
+            value TIMESTAMP,
+            description TEXT
+        );
+    """)
+    
+    descriptions = {
+        "last_etl_run": "The date and time when the ETL pipeline last completed successfully."
+    }
+    desc = descriptions.get(key, "")
+    
+    con.execute(f"""
+        INSERT OR REPLACE INTO conform.audit_metadata (key, value, description)
+        VALUES ('{key}', now(), '{desc}');
+    """)
+
