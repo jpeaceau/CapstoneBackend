@@ -6,7 +6,7 @@ CREATE SCHEMA IF NOT EXISTS conform;
 
 CREATE OR REPLACE TABLE conform.dim_licence AS
 SELECT 
-    CAST(L.LICENCE_NO AS TEXT) AS licence_no,
+    SPLIT_PART(CAST(L.LICENCE_NO AS VARCHAR), '/', 1) AS licence_no,
     CAST(L.CLIENT_NO AS BIGINT) AS client_no,
     
     COALESCE(BL.Licence_Type, 'UNKNOWN') AS licence_category_name,

@@ -51,7 +51,7 @@ license_activity AS (
         SELECT 
             t.primary_lga_code AS lga_code,
             l.client_no,
-            SPLIT_PART(l.licence_no, '/', 1) AS base_licence_no,
+            l.licence_no AS base_licence_no,
             l.date_issued,
             MAX(t.eirp_w) as max_eirp,
             MIN(l.date_issued) OVER(PARTITION BY t.primary_lga_code, l.client_no) as entry_date

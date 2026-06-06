@@ -9,10 +9,10 @@ SELECT
     d.sdd_id AS device_id,
     d.site_id,
     CAST(sl.client_no AS BIGINT) AS client_no,
-    d.licence_no, -- ADDED: Essential for correct join in training views
+    SPLIT_PART(CAST(d.licence_no AS VARCHAR), '/', 1) AS licence_no, -- ADDED: Essential for correct join in training views
     
     -- Prefer Broadcast specs if available, fallback to Spectra
-    CAST(COALESCE(ts.Carrier_Frequency, ts.Assign_Frequency, d.frequency) AS BIGINT) AS frequency,
+    CAST(COALESCE(ts.Carrier_Frequency, ts.Assign_Frequency, CAST(d.frequency AS BIGINT)) AS BIGINT) AS frequency,
     
     -- Frequency Type Classification
     CASE
@@ -23,7 +23,7 @@ SELECT
                 WHEN ts.Mode = 'Digital Radio' THEN 'DAB+'
                 WHEN ts.Mode = 'Digital TV' THEN 
                     CASE 
-                        WHEN CAST(COALESCE(ts.Carrier_Frequency, ts.Assign_Frequency, d.frequency) AS BIGINT) < 300000000 THEN 'DTV-VHF'
+                        WHEN CAST(COALESCE(ts.Carrier_Frequency, ts.Assign_Frequency, CAST(d.frequency AS BIGINT)) AS BIGINT) < 300000000 THEN 'DTV-VHF'
                         ELSE 'DTV-UHF'
                     END
                 ELSE ts.Mode
@@ -37,23 +37,23 @@ SELECT
         ELSE 'Other'
     END AS frequency_type,
     
-    CAST(COALESCE(ts.Max_ERP, d.eirp) AS DOUBLE) AS eirp_w,
-    CAST(d.height AS DOUBLE) AS height_m,
+    CAST(COALESCE(ts.Max_ERP, CAST(d.eirp AS DOUBLE)) AS DOUBLE) AS eirp_w,
+    CAST(TRY_CAST(d.height AS DOUBLE) AS DOUBLE) AS height_m,
     
     -- Rule-of-thumb estimated range
     CASE
         WHEN ts.Mode = 'FM Radio' THEN 
-            13 * pow(CAST(COALESCE(ts.Max_ERP, d.eirp) AS DOUBLE) / 1000.0, 0.4) * sqrt(CASE WHEN d.height > 0 THEN d.height ELSE 0 END / 100.0)
-        WHEN ts.Mode IN ('Digital Radio', 'Digital TV') AND CAST(COALESCE(ts.Carrier_Frequency, ts.Assign_Frequency, d.frequency) AS BIGINT) < 300000000 THEN 
-            11 * pow(CAST(COALESCE(ts.Max_ERP, d.eirp) AS DOUBLE) / 1000.0, 0.4) * sqrt(CASE WHEN d.height > 0 THEN d.height ELSE 0 END / 100.0)
-        WHEN ts.Mode = 'Digital TV' AND CAST(COALESCE(ts.Carrier_Frequency, ts.Assign_Frequency, d.frequency) AS BIGINT) >= 300000000 THEN 
-            9 * pow(CAST(COALESCE(ts.Max_ERP, d.eirp) AS DOUBLE) / 1000.0, 0.4) * sqrt(CASE WHEN d.height > 0 THEN d.height ELSE 0 END / 100.0)
+            13 * pow(CAST(COALESCE(ts.Max_ERP, CAST(d.eirp AS DOUBLE)) AS DOUBLE) / 1000.0, 0.4) * sqrt(CASE WHEN TRY_CAST(d.height AS DOUBLE) > 0 THEN TRY_CAST(d.height AS DOUBLE) ELSE 0 END / 100.0)
+        WHEN ts.Mode IN ('Digital Radio', 'Digital TV') AND CAST(COALESCE(ts.Carrier_Frequency, ts.Assign_Frequency, CAST(d.frequency AS BIGINT)) AS BIGINT) < 300000000 THEN 
+            11 * pow(CAST(COALESCE(ts.Max_ERP, CAST(d.eirp AS DOUBLE)) AS DOUBLE) / 1000.0, 0.4) * sqrt(CASE WHEN TRY_CAST(d.height AS DOUBLE) > 0 THEN TRY_CAST(d.height AS DOUBLE) ELSE 0 END / 100.0)
+        WHEN ts.Mode = 'Digital TV' AND CAST(COALESCE(ts.Carrier_Frequency, ts.Assign_Frequency, CAST(d.frequency AS BIGINT)) AS BIGINT) >= 300000000 THEN 
+            9 * pow(CAST(COALESCE(ts.Max_ERP, CAST(d.eirp AS DOUBLE)) AS DOUBLE) / 1000.0, 0.4) * sqrt(CASE WHEN TRY_CAST(d.height AS DOUBLE) > 0 THEN TRY_CAST(d.height AS DOUBLE) ELSE 0 END / 100.0)
         ELSE NULL
     END AS estimated_range_km
 
 FROM staging.acma_spectra_device_details d
 LEFT JOIN staging.acma_spectra_licence sl
-    ON d.licence_no = sl.licence_no
+    ON SPLIT_PART(CAST(d.licence_no AS VARCHAR), '/', 1) = SPLIT_PART(CAST(sl.licence_no AS VARCHAR), '/', 1)
 -- Join to Broadcast Tech_spec using tech_spec_id
 LEFT JOIN (
     SELECT * FROM (
