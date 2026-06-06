@@ -40,9 +40,8 @@ def load_cbf_applications(con):
             with open(mapping_file, "r") as f:
                 user_mapping = yaml.safe_load(f)
                 if user_mapping and isinstance(user_mapping, dict):
-                    # Filter user mapping to only allow the specified keys
-                    allowed_keys = ["applicationId", "abn", "applicationApproved", "fundingAmount"]
-                    mapping = {k: v for k, v in user_mapping.items() if k in allowed_keys}
+                    # Merge user mapping into defaults
+                    mapping.update(user_mapping)
         except Exception as e:
             log.error(f"Failed to read {mapping_file}: {e}")
             log.warning("Falling back to default field mapping.")
@@ -53,7 +52,7 @@ def load_cbf_applications(con):
     for yaml_key, csv_col in mapping.items():
         safe_csv_col = f'"{csv_col}"'
         
-        # Explicit casting for known core fields
+        # Explicit casting for known core fields to ensure schema stability
         if yaml_key == "applicationId":
             select_clauses.append(f"CAST({safe_csv_col} AS BIGINT) AS application_id")
         elif yaml_key == "abn":
