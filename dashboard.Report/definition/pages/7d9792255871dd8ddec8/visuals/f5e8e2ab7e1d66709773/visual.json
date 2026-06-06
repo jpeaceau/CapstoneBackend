@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "f5e8e2ab7e1d66709773",
+  "position": {
+    "x": 279.28532755820248,
+    "y": 94.250135354629137,
+    "z": 4000,
+    "height": 103.95235517054684,
+    "width": 318.78722252301031,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard 3"
+                    }
+                  },
+                  "Property": "Working Age Population Reached"
+                }
+              },
+              "queryRef": "Dashboard 3.Working Age Population Reached",
+              "nativeQueryRef": "Working Age Population Reached"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dashboard 3"
+                  }
+                },
+                "Property": "Working Age Population Reached"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "0b4cfc56cde04a55a3cc",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dashboard 3"
+              }
+            },
+            "Property": "Working Age Population Reached"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

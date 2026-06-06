@@ -1,0 +1,58 @@
+table 'Global Measures'
+	lineageTag: 1aeb748f-9356-43ed-b72b-14773d88b442
+
+	measure 'Total Allocated' = SUM(cbf_application[funding_amount])
+		lineageTag: ca54fa61-115f-4e0a-8d8f-89ffd433056f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Applications' = COUNTROWS(cbf_application)
+		formatString: 0
+		lineageTag: bf4ec265-e097-4f77-b975-518adbb9e623
+
+	measure 'Approved Applications' =
+			
+			CALCULATE(
+			    [Total Applications],
+			    cbf_application[application_approved] = "true"
+			)
+		formatString: 0
+		lineageTag: 08be62e6-590c-4c2d-9b56-c7f209800554
+
+	measure 'Average Grant Size' = AVERAGE(cbf_application[funding_amount])
+		lineageTag: ad8ddcf6-3eaa-48cb-aa96-876f6efa01e5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Measure
+		lineageTag: 025b6721-709c-475c-8abf-58948bffb74a
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	measure 'Declined Applications' =
+			
+			CALCULATE(
+			    [Total Applications],
+			    cbf_application[application_approved] = FALSE()
+			)
+		formatString: 0
+		lineageTag: 049e84c1-ea5b-45cb-bdaa-72595f383af7
+
+	measure 'Approval Rate' =
+			
+			DIVIDE([Approved Applications], [Total Applications])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 53416fd9-49f8-4663-b453-42832b9fdfdb
+
+	partition 'Global Measures' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

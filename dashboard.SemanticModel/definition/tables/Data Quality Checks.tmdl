@@ -1,0 +1,37 @@
+table 'Data Quality Checks'
+	lineageTag: 723a582e-69ea-43d4-abfd-e3c68ed1ec8b
+
+	column Check
+		lineageTag: 238c1bac-375b-4f78-b29c-609cb5c010b7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Check]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Severity
+		lineageTag: 226cec84-a31b-45ee-866c-73a85a0507c6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Severity]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Data Quality Checks' = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Check", STRING,
+				    "Severity", STRING,
+				    {
+				        {"Applications Without Client Match", "Warning"},
+				        {"Duplicate ABNs", "Warning"},
+				        {"Invalid / Missing ABNs", "Warning"},
+				        {"Missing Site Coordinates", "Warning"},
+				        {"Inactive / Not Broadcasting Licences", "Info"}
+				    }
+				)
+
+	annotation PBI_Id = 36a97e1624264af5bac0fe3e9acecf30
+

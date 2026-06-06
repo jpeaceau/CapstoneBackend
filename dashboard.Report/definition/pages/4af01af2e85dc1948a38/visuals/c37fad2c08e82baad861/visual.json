@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "c37fad2c08e82baad861",
+  "position": {
+    "x": 88.343558282208591,
+    "y": 94.233128834355824,
+    "z": 1000,
+    "height": 149.85685071574642,
+    "width": 238.85480572597137,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard 5"
+                    }
+                  },
+                  "Property": "ABN Match Rate"
+                }
+              },
+              "queryRef": "Dashboard 5.ABN Match Rate",
+              "nativeQueryRef": "ABN Match Rate"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dashboard 5"
+                  }
+                },
+                "Property": "ABN Match Rate"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "4bf977b2010561c82418",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dashboard 5"
+              }
+            },
+            "Property": "ABN Match Rate"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

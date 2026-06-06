@@ -1,0 +1,79 @@
+table RefreshMetadata
+	lineageTag: a738054c-4ddc-4977-9151-9cf591f5070b
+
+	column RefreshDateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3b34f455-b44d-4c91-aa91-87aa10894db7
+		summarizeBy: none
+		sourceColumn: RefreshDateTime
+
+		variation Variation
+			isDefault
+			relationship: 6e7303a8-6826-4ac6-87a4-3bf8b7b96a43
+			defaultHierarchy: LocalDateTable_8542d742-fa2c-479b-b7f7-27f586797bb0.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column RefreshDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 533490ef-e23a-4178-8a63-fbf531f5b757
+		summarizeBy: none
+		sourceColumn: RefreshDate
+
+		variation Variation
+			isDefault
+			relationship: 6be5c973-288d-4ef9-8e84-45d950b255f9
+			defaultHierarchy: LocalDateTable_fdf0c3a6-1019-4eeb-bf2b-305460658d24.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column RefreshTime
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: e9072b2e-8365-41da-9df6-547bb1a883ac
+		summarizeBy: none
+		sourceColumn: RefreshTime
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column RefreshLabel
+		dataType: string
+		lineageTag: 6930e51a-c3d5-4780-bc94-a53341ecd5fe
+		summarizeBy: none
+		sourceColumn: RefreshLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RefreshMetadata = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [
+				            RefreshDateTime = datetime,
+				            RefreshDate = date,
+				            RefreshTime = time,
+				            RefreshLabel = text
+				        ],
+				        {
+				            {
+				                DateTime.LocalNow(),
+				                Date.From(DateTime.LocalNow()),
+				                Time.From(DateTime.LocalNow()),
+				                "Dataset last refreshed"
+				            }
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

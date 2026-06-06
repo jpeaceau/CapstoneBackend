@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "d82ace93d45e187bc2a1",
+  "position": {
+    "x": 917.55278830536008,
+    "y": 94.943151055766108,
+    "z": 5000,
+    "height": 103.95235517054684,
+    "width": 362.44721169464,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard 3"
+                    }
+                  },
+                  "Property": "Average Median Household Income"
+                }
+              },
+              "queryRef": "Dashboard 3.Average Median Household Income",
+              "nativeQueryRef": "Average Median Household Income"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dashboard 3"
+                  }
+                },
+                "Property": "Average Median Household Income"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "21f4b6cd136875a5cbd1",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dashboard 3"
+              }
+            },
+            "Property": "Average Median Household Income"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

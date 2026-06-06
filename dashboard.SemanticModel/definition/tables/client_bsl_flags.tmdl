@@ -1,0 +1,109 @@
+table client_bsl_flags
+	lineageTag: 957560f5-97ff-4448-8c9c-d492ecd09fe3
+
+	column CLIENT_NO
+		dataType: int64
+		formatString: 0
+		lineageTag: aa06117e-89f8-4f8d-8b00-ba774b4defda
+		summarizeBy: none
+		sourceColumn: CLIENT_NO
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_community
+		dataType: string
+		lineageTag: 5edf7ece-c4aa-4adb-a2ed-874b812f7128
+		summarizeBy: none
+		sourceColumn: is_community
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_commercial
+		dataType: string
+		lineageTag: f3934457-6502-49f1-b3eb-1353d67522a2
+		summarizeBy: none
+		sourceColumn: is_commercial
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_christian
+		dataType: string
+		lineageTag: 9a435933-3536-4661-b7ee-b127b902000a
+		summarizeBy: none
+		sourceColumn: is_christian
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_muslim
+		dataType: string
+		lineageTag: 3415e476-fbf0-4308-92b1-088991233c71
+		summarizeBy: none
+		sourceColumn: is_muslim
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_metro
+		dataType: string
+		lineageTag: 73d1e24c-5908-4b97-b80a-c5a0b8c9987a
+		summarizeBy: none
+		sourceColumn: is_metro
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_suburban
+		dataType: string
+		lineageTag: 2f198c97-e202-4d93-b29a-90ce18a9c1da
+		summarizeBy: none
+		sourceColumn: is_suburban
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_regional
+		dataType: string
+		lineageTag: 2b92527b-7b83-4323-a6a9-e92401acaded
+		summarizeBy: none
+		sourceColumn: is_regional
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_remote
+		dataType: string
+		lineageTag: 3057b267-d69b-4d1a-bf95-3c7a9227475f
+		summarizeBy: none
+		sourceColumn: is_remote
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Location Focus' =
+			
+			SWITCH(
+			    TRUE(),
+			    client_bsl_flags[is_metro] = "true", "Metropolitan",
+			    client_bsl_flags[is_regional] = "true", "Regional",
+			    client_bsl_flags[is_suburban] = "true", "Suburban",
+			    client_bsl_flags[is_remote] = "true", "Remote",
+			    "Not Applicable"
+			)
+		lineageTag: 4c675260-9dcc-4844-a912-a50057a008e2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition client_bsl_flags = m
+		mode: import
+		source =
+				let
+				    DBSource = let
+				    Source = DuckDbSource,
+				    Tables = Table.SelectRows(Source, each [Kind] = "Table")
+				in
+				    Source,
+				    #"Filtered Rows" = Table.SelectRows(DBSource, each ([Name] = """master"".""conform"".""acnc_entity""" or [Name] = """master"".""conform"".""client_bsl_flags""" or [Name] = """master"".""conform"".""dim_client""" or [Name] = """master"".""conform"".""dim_licence""" or [Name] = """master"".""conform"".""dim_site""" or [Name] = """master"".""conform"".""dim_transmitter""" or [Name] = """master"".""conform"".""lga_region""" or [Name] = """master"".""mart"".""device_reach_lga_population""" or [Name] = """master"".""mart"".""device_reach_sal_population""")),
+				    client_bsl_flags_conform_master1 = #"Filtered Rows"{[Item="client_bsl_flags",Schema="conform",Catalog="master"]}[Data]
+				in
+				    client_bsl_flags_conform_master1
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

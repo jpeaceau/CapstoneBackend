@@ -1,0 +1,26 @@
+table ABN_Client
+	lineageTag: f71427ac-707b-4d27-bbc3-36846c886a0b
+
+	column abn
+		dataType: string
+		lineageTag: 513cfa60-2742-4eea-b2c3-710befd5e137
+		summarizeBy: none
+		sourceColumn: abn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ABN_Client = m
+		mode: import
+		source =
+				let
+				    Source = dim_client,
+				    KeepABN = Table.SelectColumns(Source, {"abn"}),
+				    RemoveNulls = Table.SelectRows(KeepABN, each [abn] <> null and [abn] <> ""),
+				    RemoveDuplicates = Table.Distinct(RemoveNulls)
+				in
+				    RemoveDuplicates
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

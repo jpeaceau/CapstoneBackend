@@ -1,0 +1,137 @@
+table dim_transmitter
+	lineageTag: f11ebe50-d14f-4d7d-b2f9-ab1f21163373
+
+	column device_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b5f0f89-7b5d-4652-8861-16ea0d60ffa0
+		summarizeBy: sum
+		sourceColumn: device_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column SITE_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 217f931b-7077-4540-9c99-20f4ccd579a9
+		summarizeBy: none
+		sourceColumn: SITE_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_no
+		dataType: int64
+		formatString: 0
+		lineageTag: 879e6b33-6a97-46c8-b8b3-ba8b3fdce77d
+		summarizeBy: sum
+		sourceColumn: client_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column frequency
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f6eb7d9-fe8a-47a5-880b-3c2a3ee03161
+		summarizeBy: sum
+		sourceColumn: frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column frequency_type
+		dataType: string
+		lineageTag: a76e352c-defd-4f2c-8140-700b2a1871cc
+		summarizeBy: none
+		sourceColumn: frequency_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column eirp_w
+		dataType: double
+		lineageTag: 3fe56958-a6c0-434e-95c8-b614ddc48b6e
+		summarizeBy: sum
+		sourceColumn: eirp_w
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column height_m
+		dataType: double
+		lineageTag: d70c8eba-b13d-46e7-aa25-1455b7d804f7
+		summarizeBy: sum
+		sourceColumn: height_m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column estimated_range_km
+		dataType: double
+		lineageTag: 1dbac1f5-de56-4acd-9aba-d0533021a7a1
+		summarizeBy: sum
+		sourceColumn: estimated_range_km
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column primary_sal_code
+		dataType: string
+		lineageTag: 1a614a40-b825-4b20-97f4-2c5a5dbead81
+		summarizeBy: none
+		sourceColumn: primary_sal_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column primary_lga_code
+		dataType: int64
+		formatString: 0
+		lineageTag: 4239ab29-c840-435e-b379-f7402c802efd
+		summarizeBy: sum
+		sourceColumn: primary_lga_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column licence_no
+		dataType: string
+		lineageTag: 84dca239-5fe8-451d-8e41-e585492ad27c
+		summarizeBy: none
+		sourceColumn: licence_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column base_licence_no
+		dataType: string
+		lineageTag: e98107ef-fd87-4a66-93e2-7f760cf0cc8f
+		summarizeBy: none
+		sourceColumn: base_licence_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column sublicense_index
+		dataType: int64
+		formatString: 0
+		lineageTag: 98088214-106b-41b0-8d70-48781e17d0eb
+		summarizeBy: sum
+		sourceColumn: sublicense_index
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_transmitter = m
+		mode: import
+		source =
+				let
+				    DBSource = let
+				    Source = DuckDbSource,
+				    Tables = Table.SelectRows(Source, each [Kind] = "Table")
+				in
+				    Source,
+				    #"Filtered Rows" = Table.SelectRows(DBSource, each ([Name] = """master"".""conform"".""acnc_entity""" or [Name] = """master"".""conform"".""client_bsl_flags""" or [Name] = """master"".""conform"".""dim_client""" or [Name] = """master"".""conform"".""dim_licence""" or [Name] = """master"".""conform"".""dim_site""" or [Name] = """master"".""conform"".""dim_transmitter""" or [Name] = """master"".""conform"".""lga_region""" or [Name] = """master"".""mart"".""device_reach_lga_population""" or [Name] = """master"".""mart"".""device_reach_sal_population""")),
+				    dim_transmitter_conform_master1 = #"Filtered Rows"{[Item="dim_transmitter",Schema="conform",Catalog="master"]}[Data]
+				in
+				    dim_transmitter_conform_master1
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

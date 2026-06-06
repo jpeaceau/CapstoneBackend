@@ -1,0 +1,135 @@
+table 'Dashboard 5'
+	lineageTag: 61837df2-8ee2-4093-8e01-b1e8c71bea2a
+
+	measure 'Matched Client ABNs' =
+			
+			VAR AppABNs =
+			    VALUES(cbf_application[abn])
+			VAR ClientABNs =
+			    VALUES(dim_client[abn])
+			RETURN
+			    COUNTROWS(
+			        INTERSECT(AppABNs, ClientABNs)
+			    )
+		formatString: 0
+		lineageTag: 40f596fc-4dc8-4a53-8daa-e2b82a7a7638
+
+	measure 'Total Application ABNs' =
+			
+			COUNTROWS(
+			    VALUES(cbf_application[abn])
+			)
+		formatString: 0
+		lineageTag: 18027e45-c665-4a8b-a019-7416a249394b
+
+	measure 'ABN Match Rate' =
+			
+			DIVIDE(
+			    [Matched Client ABNs],
+			    [Total Application ABNs]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0ce1c9f9-f7ac-4f18-ba5a-40bac2e200c3
+
+	measure 'Unmatched Client ABNs' =
+			
+			[Total Application ABNs] - [Matched Client ABNs]
+		formatString: 0
+		lineageTag: ea72518d-b954-4f5a-b09c-2b9477b2c862
+
+	measure 'Missing Coordinates' =
+			
+			COUNTROWS(
+			    FILTER(
+			        dim_site,
+			        ISBLANK(dim_site[latitude])
+			            || ISBLANK(dim_site[longitude])
+			    )
+			)
+		formatString: 0
+		lineageTag: eaf33958-c855-4600-b14c-b865d0eed044
+
+	measure 'Last Refresh' = MAX(RefreshMetadata[RefreshDate])
+		formatString: Short Date
+		lineageTag: 1eae61c3-7620-4de7-b78e-d4621a6beca9
+
+	measure 'Duplicate ABNs' =
+			
+			VAR ABNCounts =
+			    SUMMARIZE(
+			        cbf_application,
+			        cbf_application[abn],
+			        "ABN Count", COUNTROWS(cbf_application)
+			    )
+			RETURN
+			    COUNTROWS(
+			        FILTER(ABNCounts, [ABN Count] > 1)
+			    )
+		formatString: 0
+		lineageTag: 71508160-ca81-43af-9f1c-6c686d7fb5d4
+
+	measure 'Invalid / Missing ABNs' =
+			
+			COUNTROWS(
+			    FILTER(
+			        cbf_application,
+			        ISBLANK(cbf_application[abn])
+			            || LEN(cbf_application[abn]) <> 11
+			    )
+			)
+		formatString: 0
+		lineageTag: 88675f26-7af5-40b6-8d74-5205b2db4350
+
+	measure 'Missing Site Coordinates' =
+			
+			COUNTROWS(
+			    FILTER(
+			        dim_site,
+			        ISBLANK(dim_site[latitude])
+			            || ISBLANK(dim_site[longitude])
+			    )
+			)
+		formatString: 0
+		lineageTag: 57bdc903-3ccd-42d5-875d-3fc8c6f0aa97
+
+	measure 'Inactive / Not Broadcasting Licences' =
+			
+			COUNTROWS(
+			    FILTER(
+			        dim_licence,
+			        dim_licence[is_active] = "false"
+			            || dim_licence[is_broadcasting] = "false"
+			    )
+			)
+		formatString: 0
+		lineageTag: 324be722-0434-4b9d-8e3b-473bf4e122dc
+
+	measure 'Data Quality Check Count' =
+			
+			COALESCE(
+			    SWITCH(
+			        SELECTEDVALUE('Data Quality Checks'[Check]),
+			        "Applications Without Client Match", [Unmatched Client ABNs],
+			        "Duplicate ABNs", [Duplicate ABNs],
+			        "Invalid / Missing ABNs", [Invalid / Missing ABNs],
+			        "Missing Site Coordinates", [Missing Site Coordinates],
+			        "Inactive / Not Broadcasting Licences", [Inactive / Not Broadcasting Licences],
+			        0
+			    ),
+			    0
+			)
+		formatString: 0
+		lineageTag: 343e702b-3621-4f86-a626-060611574f04
+
+	partition 'Dashboard 5' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

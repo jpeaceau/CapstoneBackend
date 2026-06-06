@@ -1,0 +1,77 @@
+table 'Dashboard 1'
+	lineageTag: 9a8b1be0-d70a-416a-affc-3601f2e4c0bb
+
+	measure 'Total Funding by Location' = CALCULATE(SUM(cbf_application[funding_amount]),CROSSFILTER(abn_client[ABN], dim_client[abn], BOTH))
+		formatString: 0
+		lineageTag: 7039eaf4-1f5c-4d30-8e41-2e837ca39129
+
+	measure 'Total Allocated by Location' =
+			
+			VAR SelectedClientNos =
+			    VALUES(client_bsl_flags[CLIENT_NO])
+			
+			VAR SelectedABNs =
+			    CALCULATETABLE(
+			        VALUES(dim_client[abn]),
+			        TREATAS(SelectedClientNos, dim_client[client_no]),
+			        NOT(ISBLANK(dim_client[abn]))
+			    )
+			
+			RETURN
+			    CALCULATE(
+			        [Total Allocated],
+			        TREATAS(SelectedABNs, cbf_application[abn])
+			    )
+		lineageTag: 4176161d-976c-48da-85b2-0be1a7e4728f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Allocated by Organisation' =
+			
+			VAR CurrentOrgABN =
+			    SELECTEDVALUE(dim_client[abn])
+			RETURN
+			    CALCULATE(
+			        [Total Allocated],
+			        FILTER(
+			            ALL(cbf_application),
+			            cbf_application[abn] = CurrentOrgABN
+			        )
+			    )
+		lineageTag: 0d2d647c-1810-4c42-88c5-9f503e6f4dc3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Allocated by Community' =
+			
+			VAR SelectedClientNos =
+			    VALUES(dim_licence[client_no])
+			
+			VAR SelectedABNs =
+			    CALCULATETABLE(
+			        VALUES(dim_client[abn]),
+			        TREATAS(SelectedClientNos, dim_client[client_no]),
+			        NOT(ISBLANK(dim_client[abn]))
+			    )
+			
+			RETURN
+			    CALCULATE(
+			        [Total Allocated],
+			        TREATAS(SelectedABNs, cbf_application[abn])
+			    )
+		lineageTag: 6c1c2023-4aa1-46bf-96b1-6d0dc0316337
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Dashboard 1' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,175 @@
+table dim_licence
+	lineageTag: 2b1eb076-ac38-4c37-b9be-2c6be3ab415f
+
+	column licence_no
+		dataType: string
+		lineageTag: b02650ab-5bc2-436a-979a-400aa361ddd8
+		summarizeBy: none
+		sourceColumn: licence_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_no
+		dataType: int64
+		formatString: 0
+		lineageTag: cb921e8a-0a18-435b-ac34-504ed4beb1ab
+		summarizeBy: none
+		sourceColumn: client_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column licence_category_name
+		dataType: string
+		lineageTag: e1173657-735d-47ec-8936-5fedbb932679
+		summarizeBy: none
+		sourceColumn: licence_category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column licence_type_name
+		dataType: string
+		lineageTag: 0714e1ce-bdfe-4f71-9afd-0b2e5442a10f
+		summarizeBy: none
+		sourceColumn: licence_type_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: ae94f4c9-6e77-4196-9648-5d72a28d71d5
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_issued
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ee5f4377-179b-482a-9fc2-19be5d57afa4
+		summarizeBy: none
+		sourceColumn: date_issued
+
+		variation Variation
+			isDefault
+			relationship: 1f414826-105a-4d91-b8c9-c903b430a900
+			defaultHierarchy: LocalDateTable_5db4e70e-000b-4a18-98f5-7619d3d59062.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_of_effect
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8666f166-bb1f-40da-ac87-f59c286d5c4b
+		summarizeBy: none
+		sourceColumn: date_of_effect
+
+		variation Variation
+			isDefault
+			relationship: 554aa815-32e4-4014-8178-090f6299cdbb
+			defaultHierarchy: LocalDateTable_f89038dc-b083-4b34-9ff6-e5c3eccf4a5c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_of_expiry
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 619f2e34-5ce6-43f0-9901-98213aec3be8
+		summarizeBy: none
+		sourceColumn: date_of_expiry
+
+		variation Variation
+			isDefault
+			relationship: f4e45801-c2c5-4e85-9221-58b3e54b523d
+			defaultHierarchy: LocalDateTable_a038184b-838a-446e-85b2-3d0b6ff848f0.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_active
+		dataType: string
+		lineageTag: 9dc1886c-98e1-4f87-ac10-61aa5c3ddc84
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_broadcasting
+		dataType: string
+		lineageTag: c7bb2e8a-f920-4623-ba4e-501e5c3a5a3c
+		summarizeBy: none
+		sourceColumn: is_broadcasting
+
+		annotation SummarizationSetBy = Automatic
+
+	column call_sign
+		dataType: string
+		lineageTag: 19314974-da3d-405a-ae86-8764b7cf5423
+		summarizeBy: none
+		sourceColumn: call_sign
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_air_id
+		dataType: string
+		lineageTag: dc3e8129-1e33-4b34-adf4-13ca473e4051
+		summarizeBy: none
+		sourceColumn: on_air_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_category
+		dataType: string
+		lineageTag: e9e2dcbe-f0af-46b9-93b8-0199e0f33f78
+		summarizeBy: none
+		sourceColumn: region_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column community_interest
+		dataType: string
+		lineageTag: 277f92a6-0e9f-4969-8f8a-5463e3800c32
+		summarizeBy: none
+		sourceColumn: community_interest
+
+		annotation SummarizationSetBy = Automatic
+
+	column base_licence_no
+		dataType: string
+		lineageTag: afcb5e2a-7997-4afc-9033-b72941aa881d
+		summarizeBy: none
+		sourceColumn: base_licence_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column sublicense_index
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f95ab5d-71b9-4fef-9785-add2b3fc31f9
+		summarizeBy: sum
+		sourceColumn: sublicense_index
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_licence = m
+		mode: import
+		source =
+				let
+				    DBSource = let
+				    Source = DuckDbSource,
+				    Tables = Table.SelectRows(Source, each [Kind] = "Table")
+				in
+				    Source,
+				    #"Filtered Rows" = Table.SelectRows(DBSource, each ([Name] = """master"".""conform"".""acnc_entity""" or [Name] = """master"".""conform"".""client_bsl_flags""" or [Name] = """master"".""conform"".""dim_client""" or [Name] = """master"".""conform"".""dim_licence""" or [Name] = """master"".""conform"".""dim_site""" or [Name] = """master"".""conform"".""dim_transmitter""" or [Name] = """master"".""conform"".""lga_region""" or [Name] = """master"".""mart"".""device_reach_lga_population""" or [Name] = """master"".""mart"".""device_reach_sal_population""")),
+				    dim_licence_conform_master1 = #"Filtered Rows"{[Item="dim_licence",Schema="conform",Catalog="master"]}[Data]
+				in
+				    dim_licence_conform_master1
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

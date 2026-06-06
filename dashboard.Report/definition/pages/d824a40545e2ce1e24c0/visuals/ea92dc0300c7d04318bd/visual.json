@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "ea92dc0300c7d04318bd",
+  "position": {
+    "x": 187.81186094069531,
+    "y": 94.233128834355824,
+    "z": 2000,
+    "height": 104.04907975460122,
+    "width": 191.73824130879345,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Global Measures"
+                    }
+                  },
+                  "Property": "Total Applications"
+                }
+              },
+              "queryRef": "Global Measures.Total Applications",
+              "nativeQueryRef": "Total Applications"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Global Measures"
+                  }
+                },
+                "Property": "Total Applications"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "42f4c50a4c74c0b06007",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Global Measures"
+              }
+            },
+            "Property": "Total Applications"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

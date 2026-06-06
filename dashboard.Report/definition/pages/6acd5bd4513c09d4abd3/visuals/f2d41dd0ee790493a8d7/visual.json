@@ -1,0 +1,227 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "f2d41dd0ee790493a8d7",
+  "position": {
+    "x": 640.34650785056851,
+    "y": 598.76556578234977,
+    "z": 8000,
+    "height": 121.27774769897131,
+    "width": 636.18841364374669,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "client_bsl_flags"
+                    }
+                  },
+                  "Property": "Location Focus"
+                }
+              },
+              "queryRef": "client_bsl_flags.Location Focus",
+              "nativeQueryRef": "Location Focus",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard 4"
+                    }
+                  },
+                  "Property": "Funding % by Location"
+                }
+              },
+              "queryRef": "Dashboard 4.Funding % by Location",
+              "nativeQueryRef": "Funding % by Location"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard 4"
+                    }
+                  },
+                  "Property": "Organisation Count by Location"
+                }
+              },
+              "queryRef": "Dashboard 4.Organisation Count by Location",
+              "nativeQueryRef": "Organisation Count by Location"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard 4"
+                    }
+                  },
+                  "Property": "Approval Rate by Location"
+                }
+              },
+              "queryRef": "Dashboard 4.Approval Rate by Location",
+              "nativeQueryRef": "Approval Rate by Location"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dashboard 4"
+                  }
+                },
+                "Property": "Organisation Count by Location"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "af434a3b850030223139",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "client_bsl_flags"
+              }
+            },
+            "Property": "Location Focus"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "c",
+              "Entity": "client_bsl_flags",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "c"
+                              }
+                            },
+                            "Property": "Location Focus"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'Not Applicable'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "287f4636b100be93e226",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dashboard 4"
+              }
+            },
+            "Property": "Funding % by Location"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4e29c34729ce9a42b02b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dashboard 4"
+              }
+            },
+            "Property": "Organisation Count by Location"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9a466df303227ec0b926",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dashboard 4"
+              }
+            },
+            "Property": "Approval Rate by Location"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

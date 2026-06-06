@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "7d9792255871dd8ddec8",
+  "displayName": "Coverage & Population Impact Dashboard",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

@@ -1,0 +1,62 @@
+table dim_site
+	lineageTag: 96293194-e6e9-4d0d-8b07-ef30b168e63d
+
+	column site_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d4e5ea3-59e3-4e44-9fe3-b606234dd85c
+		summarizeBy: none
+		sourceColumn: site_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		lineageTag: 582c626d-bb5b-4fec-a780-e723ffc3fc78
+		summarizeBy: none
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column longitude
+		dataType: double
+		lineageTag: c5aea7e0-e96b-401b-bed9-d8c477bfdd6d
+		summarizeBy: none
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column elevation
+		dataType: int64
+		formatString: 0
+		lineageTag: 548983ae-3b45-4941-a79e-926e43151104
+		summarizeBy: none
+		sourceColumn: elevation
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_site = m
+		mode: import
+		source =
+				let
+				    DbPath = Text.From(DbPath),
+				    Source = DuckDB.Contents(
+				        DbPath,
+				        "",     // Connection string
+				        true,   // useNativeQuery
+				        true,   // hierarchicalNavigation (Enables Navigator UI)
+				        "single",
+				        []
+				    ),
+				    dim_site_conform_master1 = Source{[Item="dim_site",Schema="conform",Catalog="master"]}[Data]
+				in
+				    dim_site_conform_master1
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

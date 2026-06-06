@@ -1,0 +1,68 @@
+table DBSource
+	lineageTag: 50655c78-fd25-4129-953a-2bcec0435a6a
+
+	column Name
+		dataType: string
+		lineageTag: 3211e8c8-ba4d-43b9-b2a5-04fc9755fadb
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		lineageTag: 73d0143b-a5d3-4e58-b918-35549bd36051
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Schema
+		dataType: string
+		lineageTag: a1d49986-a407-45b0-ac8c-d0a2247b8fcb
+		summarizeBy: none
+		sourceColumn: Schema
+
+		annotation SummarizationSetBy = Automatic
+
+	column Catalog
+		dataType: string
+		lineageTag: a553c4b7-2919-4016-8641-3d1a38c946d2
+		summarizeBy: none
+		sourceColumn: Catalog
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 1bc611c3-aad4-43ff-a046-ed0542657e27
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kind
+		dataType: string
+		lineageTag: 72cbd3dc-8f17-4878-a05f-b2cb35518e31
+		summarizeBy: none
+		sourceColumn: Kind
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DBSource = m
+		mode: import
+		source =
+				let
+				    DBSource = let
+				    Source = DuckDbSource,
+				    Tables = Table.SelectRows(Source, each [Kind] = "Table")
+				in
+				    Source,
+				    #"Filtered Rows" = Table.SelectRows(DBSource, each true)
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

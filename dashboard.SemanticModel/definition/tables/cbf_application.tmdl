@@ -1,0 +1,75 @@
+table cbf_application
+	lineageTag: a54746d7-8412-46cf-b7fb-fbf291582747
+
+	column application_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7bb81eb8-d2b8-45f1-ab12-7bba47df5a27
+		summarizeBy: sum
+		sourceColumn: application_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column abn
+		dataType: string
+		lineageTag: 7b0a5a45-705f-47a8-9c2f-ae6277c3d184
+		summarizeBy: none
+		sourceColumn: abn
+
+		annotation SummarizationSetBy = Automatic
+
+	column application_approved
+		dataType: string
+		lineageTag: 4143a87c-5b8b-4721-86c4-dc85819fb90d
+		summarizeBy: none
+		sourceColumn: application_approved
+
+		annotation SummarizationSetBy = Automatic
+
+	column funding_amount
+		dataType: double
+		lineageTag: 82edc6ca-0716-487e-aff6-0a11d6c077f8
+		summarizeBy: sum
+		sourceColumn: funding_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column application_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1e986eff-494c-4ed4-b0fd-3baa7d1f96fc
+		summarizeBy: none
+		sourceColumn: application_date
+
+		variation Variation
+			isDefault
+			relationship: eef62256-8bf1-4e49-952b-bf41ac2d4e53
+			defaultHierarchy: LocalDateTable_871ff7fc-75e0-498b-9281-cc68c124329e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition cbf_application = m
+		mode: import
+		source =
+				let
+				    DbPath = Text.From(DbPath),
+				    Source = DuckDB.Contents(
+				        DbPath,
+				        "",     // Connection string
+				        true,   // useNativeQuery
+				        true,   // hierarchicalNavigation (Enables Navigator UI)
+				        "single",
+				        []
+				    ),
+				    cbf_application_conform_master1 = Source{[Item="cbf_application",Schema="conform",Catalog="master"]}[Data]
+				in
+				    cbf_application_conform_master1
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

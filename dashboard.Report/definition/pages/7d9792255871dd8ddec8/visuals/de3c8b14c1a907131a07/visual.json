@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "de3c8b14c1a907131a07",
+  "position": {
+    "x": 0,
+    "y": 94.250135354629137,
+    "z": 2000,
+    "height": 104.64537087168382,
+    "width": 279.28532755820248,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard 3"
+                    }
+                  },
+                  "Property": "Distinct Estimated Population Reached"
+                }
+              },
+              "queryRef": "Dashboard 3.Distinct Estimated Population Reached",
+              "nativeQueryRef": "Distinct Estimated Population Reached"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dashboard 3"
+                  }
+                },
+                "Property": "Distinct Estimated Population Reached"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "f68c145f806b342000b7",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dashboard 3"
+              }
+            },
+            "Property": "Distinct Estimated Population Reached"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

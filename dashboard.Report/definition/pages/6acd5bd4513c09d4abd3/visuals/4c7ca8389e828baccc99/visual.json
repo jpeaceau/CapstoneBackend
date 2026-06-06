@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "4c7ca8389e828baccc99",
+  "position": {
+    "x": 0,
+    "y": 206.42857142857144,
+    "z": 6000,
+    "height": 270.71428571428572,
+    "width": 640,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "hundredPercentStackedAreaChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_licence"
+                    }
+                  },
+                  "Property": "region_category"
+                }
+              },
+              "queryRef": "dim_licence.region_category",
+              "nativeQueryRef": "region_category",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_licence"
+                    }
+                  },
+                  "Property": "community_interest"
+                }
+              },
+              "queryRef": "dim_licence.community_interest",
+              "nativeQueryRef": "community_interest"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard 4"
+                    }
+                  },
+                  "Property": "Total Allocated by Licence"
+                }
+              },
+              "queryRef": "Dashboard 4.Total Allocated by Licence",
+              "nativeQueryRef": "Total Allocated by Licence"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dashboard 4"
+                  }
+                },
+                "Property": "Total Allocated by Licence"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

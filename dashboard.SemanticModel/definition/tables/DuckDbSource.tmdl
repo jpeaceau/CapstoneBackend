@@ -1,0 +1,71 @@
+table DuckDbSource
+	lineageTag: 9ad2e7d9-20ce-4383-ac9c-c12f1327ae5e
+
+	column Name
+		dataType: string
+		lineageTag: 42d66a54-f618-4edd-a1e4-45ccdd03a0ef
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		lineageTag: 099c21de-cf8d-41c7-a5d6-14f53252b161
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Schema
+		dataType: string
+		lineageTag: c40092f2-fcb7-492b-8f7f-81ba2edb5b34
+		summarizeBy: none
+		sourceColumn: Schema
+
+		annotation SummarizationSetBy = Automatic
+
+	column Catalog
+		dataType: string
+		lineageTag: 796847db-55c2-4066-9cfa-fbff529d2703
+		summarizeBy: none
+		sourceColumn: Catalog
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: b72e0e24-60d2-4917-b10f-0057bb1dce04
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kind
+		dataType: string
+		lineageTag: 3a5ed0ac-96da-4ef4-86cd-033eeebffe71
+		summarizeBy: none
+		sourceColumn: Kind
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DuckDbSource = m
+		mode: import
+		source =
+				let
+				    DbPath = Text.From(DbPath),
+				    Source = DuckDB.Contents(
+				        DbPath,
+				        "",     // Connection string
+				        true,   // useNativeQuery
+				        true,   // hierarchicalNavigation (Enables Navigator UI)
+				        "single",
+				        []
+				    )
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

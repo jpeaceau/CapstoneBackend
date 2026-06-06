@@ -1,0 +1,72 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "afe43b1001390e8e67c0",
+  "position": {
+    "x": 0,
+    "y": 431.24744376278119,
+    "z": 7007,
+    "height": 77.873210633946826,
+    "width": 198.93660531697341,
+    "tabOrder": 7007
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_licence"
+                    }
+                  },
+                  "Property": "region_category"
+                }
+              },
+              "queryRef": "dim_licence.region_category",
+              "nativeQueryRef": "region_category",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "23e15d0892a490063b88",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_licence"
+              }
+            },
+            "Property": "region_category"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

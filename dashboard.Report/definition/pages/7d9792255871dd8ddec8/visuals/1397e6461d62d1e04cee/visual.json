@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "1397e6461d62d1e04cee",
+  "position": {
+    "x": 884.28803465078511,
+    "y": 198.89550622631296,
+    "z": 5001,
+    "height": 267.50406063887385,
+    "width": 395.71196534921495,
+    "tabOrder": 5001
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_licence"
+                    }
+                  },
+                  "Property": "region_category"
+                }
+              },
+              "queryRef": "dim_licence.region_category",
+              "nativeQueryRef": "region_category",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard 3"
+                    }
+                  },
+                  "Property": "Distinct Estimated Population Reached"
+                }
+              },
+              "queryRef": "Dashboard 3.Distinct Estimated Population Reached",
+              "nativeQueryRef": "Distinct Estimated Population Reached"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dashboard 3"
+                  }
+                },
+                "Property": "Distinct Estimated Population Reached"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "1b2a21270cd061715602",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_licence"
+              }
+            },
+            "Property": "region_category"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "28ded5c1ce6b004c0727",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dashboard 3"
+              }
+            },
+            "Property": "Distinct Estimated Population Reached"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

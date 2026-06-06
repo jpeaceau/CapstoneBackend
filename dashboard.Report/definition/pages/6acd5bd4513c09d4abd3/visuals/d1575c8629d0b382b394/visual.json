@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "d1575c8629d0b382b394",
+  "position": {
+    "x": 702.85714285714289,
+    "y": 206.42857142857144,
+    "z": 5000,
+    "height": 361.42857142857144,
+    "width": 577.14285714285722,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_licence"
+                    }
+                  },
+                  "Property": "community_interest"
+                }
+              },
+              "queryRef": "dim_licence.community_interest",
+              "nativeQueryRef": "community_interest",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard 4"
+                    }
+                  },
+                  "Property": "Total Allocated by Licence"
+                }
+              },
+              "queryRef": "Dashboard 4.Total Allocated by Licence",
+              "nativeQueryRef": "Total Allocated by Licence"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dashboard 4"
+                  }
+                },
+                "Property": "Total Allocated by Licence"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "1f010ce14c73a410d1ae",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_licence"
+              }
+            },
+            "Property": "community_interest"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "d4846566b03beb005053",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dashboard 4"
+              }
+            },
+            "Property": "Total Allocated by Licence"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

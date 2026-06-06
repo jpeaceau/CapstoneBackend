@@ -1,0 +1,50 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-AU
+	maxParallelismPerRefresh: 1
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DbPath","DuckDbSource","DBSource","dim_site","cbf_application","acnc_entity","client_bsl_flags","dim_client","dim_licence","dim_transmitter","lga_region","device_reach_lga_population","device_reach_sal_population","Global Measures","Dashboard 1","Dashboard 2","ABN_Client","Dashboard 4","Dashboard 5","RefreshMetadata","Dashboard 3"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DuckDbSource
+ref table DBSource
+ref table dim_site
+ref table cbf_application
+ref table acnc_entity
+ref table DateTableTemplate_fea517f2-e3dd-4d6f-81ec-abc50b08b0be
+ref table LocalDateTable_c16884a5-c90a-4d99-bace-1c733828450a
+ref table LocalDateTable_09ea73e8-603e-4b1c-a019-beae3254d9a2
+ref table client_bsl_flags
+ref table dim_client
+ref table dim_licence
+ref table LocalDateTable_5db4e70e-000b-4a18-98f5-7619d3d59062
+ref table LocalDateTable_f89038dc-b083-4b34-9ff6-e5c3eccf4a5c
+ref table LocalDateTable_a038184b-838a-446e-85b2-3d0b6ff848f0
+ref table dim_transmitter
+ref table lga_region
+ref table LocalDateTable_d2c6a09c-c804-4e56-8e37-cfe35f5cbefd
+ref table device_reach_lga_population
+ref table device_reach_sal_population
+ref table 'Global Measures'
+ref table 'Dashboard 1'
+ref table 'Dashboard 2'
+ref table ABN_Client
+ref table 'Dashboard 4'
+ref table 'Dashboard 5'
+ref table RefreshMetadata
+ref table LocalDateTable_8542d742-fa2c-479b-b7f7-27f586797bb0
+ref table LocalDateTable_fdf0c3a6-1019-4eeb-bf2b-305460658d24
+ref table LocalDateTable_871ff7fc-75e0-498b-9281-cc68c124329e
+ref table 'Data Quality Checks'
+ref table 'Dataset Completeness'
+ref table 'Dashboard 3'
+
+ref cultureInfo en-US
+

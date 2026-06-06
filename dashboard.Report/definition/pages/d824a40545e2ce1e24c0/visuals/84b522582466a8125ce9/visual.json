@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "84b522582466a8125ce9",
+  "position": {
+    "x": 603.61667569030863,
+    "y": 94.250135354629137,
+    "z": 3000,
+    "height": 103.25933946940987,
+    "width": 191.27233351380619,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Global Measures"
+                    }
+                  },
+                  "Property": "Total Allocated"
+                }
+              },
+              "queryRef": "Global Measures.Total Allocated",
+              "nativeQueryRef": "Total Allocated"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Global Measures"
+                  }
+                },
+                "Property": "Total Allocated"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "ab1a7566e85ca83ab000",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Global Measures"
+              }
+            },
+            "Property": "Total Allocated"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

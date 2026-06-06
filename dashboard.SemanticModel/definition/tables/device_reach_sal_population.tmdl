@@ -1,0 +1,88 @@
+table device_reach_sal_population
+	lineageTag: ee0d24f7-5fbc-4803-a4de-50b3dbaa2f6e
+
+	column sdd_id
+		dataType: int64
+		formatString: 0
+		lineageTag: e4cb40f0-9443-48dd-926b-2c179e94f6f6
+		summarizeBy: none
+		sourceColumn: sdd_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column census_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c8fbd64-5860-4633-91e3-2bec50b17da7
+		summarizeBy: sum
+		sourceColumn: census_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_total_population
+		dataType: double
+		lineageTag: 0e1431ff-1a2e-4cce-a9d6-c9e2534c2d69
+		summarizeBy: sum
+		sourceColumn: est_total_population
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column est_working_age_population
+		dataType: double
+		lineageTag: 7a92e4b6-4452-4b41-9ab7-2003f47aea3a
+		summarizeBy: sum
+		sourceColumn: est_working_age_population
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column est_pop_weighted_median_age
+		dataType: double
+		lineageTag: 276b0e73-ad1c-4c8c-ac81-6b0d05ba0e5d
+		summarizeBy: sum
+		sourceColumn: est_pop_weighted_median_age
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column est_pop_weighted_median_hh_income
+		dataType: double
+		lineageTag: e17b60fb-c285-4697-b34b-4aab82486978
+		summarizeBy: sum
+		sourceColumn: est_pop_weighted_median_hh_income
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sal_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 71279ef3-c400-4970-8c4a-f3a3babd1e76
+		summarizeBy: sum
+		sourceColumn: sal_count
+
+		annotation SummarizationSetBy = Automatic
+
+	partition device_reach_sal_population = m
+		mode: import
+		source =
+				let
+				    DBSource = let
+				    Source = DuckDbSource,
+				    Tables = Table.SelectRows(Source, each [Kind] = "Table")
+				in
+				    Source,
+				    #"Filtered Rows" = Table.SelectRows(DBSource, each ([Name] = """master"".""conform"".""acnc_entity""" or [Name] = """master"".""conform"".""client_bsl_flags""" or [Name] = """master"".""conform"".""dim_client""" or [Name] = """master"".""conform"".""dim_licence""" or [Name] = """master"".""conform"".""dim_site""" or [Name] = """master"".""conform"".""dim_transmitter""" or [Name] = """master"".""conform"".""lga_region""" or [Name] = """master"".""mart"".""device_reach_lga_population""" or [Name] = """master"".""mart"".""device_reach_sal_population""")),
+				    device_reach_sal_population_mart_master1 = #"Filtered Rows"{[Item="device_reach_sal_population",Schema="mart",Catalog="master"]}[Data]
+				in
+				    device_reach_sal_population_mart_master1
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

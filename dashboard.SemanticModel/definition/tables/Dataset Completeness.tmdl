@@ -1,0 +1,62 @@
+table 'Dataset Completeness'
+	lineageTag: 2371e706-c414-4c3c-8806-0b53b759594a
+
+	measure 'Dataset Records' =
+			
+			SUMX(
+			    'Dataset Completeness',
+			    SWITCH(
+			        'Dataset Completeness'[Dataset],
+			        "ACNC Entity", COUNTROWS(acnc_entity),
+			        "CBF Application", COUNTROWS(cbf_application),
+			        "Client", COUNTROWS(dim_client),
+			        "Device Details", COUNTROWS(dim_transmitter),
+			        "Licence", COUNTROWS(dim_licence),
+			        "Site", COUNTROWS(dim_site),
+			        0
+			    )
+			)
+		formatString: 0
+		lineageTag: f19c9c4a-9f0e-4762-8865-4c844fe6b481
+
+	measure 'Dataset Complete' =
+			
+			[Dataset Records]
+		formatString: 0
+		lineageTag: 2f5eb3fb-4e86-4281-b4e8-3cc0e786142b
+
+	measure 'Dataset % Complete' =
+			
+			DIVIDE(
+			    [Dataset Complete],
+			    [Dataset Records]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5a81a97d-c99e-49b9-8bf2-4619677ff931
+
+	column Dataset
+		lineageTag: fb6a439d-bd88-4359-a7b4-5577c51f6625
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dataset]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dataset Completeness' = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Dataset", STRING,
+				    {
+				        {"ACNC Entity"},
+				        {"CBF Application"},
+				        {"Client"},
+				        {"Device Details"},
+				        {"Licence"},
+				        {"Site"}
+				    }
+				)
+
+	annotation PBI_Id = e44e344562eb4a15b890d63f9dd1ad13
+

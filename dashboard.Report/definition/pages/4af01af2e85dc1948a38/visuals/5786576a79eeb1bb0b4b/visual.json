@@ -1,0 +1,102 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "5786576a79eeb1bb0b4b",
+  "position": {
+    "x": 100.77709611451942,
+    "y": 244.08997955010224,
+    "z": 5000,
+    "height": 262.41308793456034,
+    "width": 490.79754601226995,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard 5"
+                    }
+                  },
+                  "Property": "Matched Client ABNs"
+                }
+              },
+              "queryRef": "Dashboard 5.Matched Client ABNs",
+              "nativeQueryRef": "Matched Client ABNs"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard 5"
+                    }
+                  },
+                  "Property": "Unmatched Client ABNs"
+                }
+              },
+              "queryRef": "Dashboard 5.Unmatched Client ABNs",
+              "nativeQueryRef": "Unmatched Client ABNs"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dashboard 5"
+                  }
+                },
+                "Property": "Matched Client ABNs"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "e8b4bf3aecc0b8285ddb",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dashboard 5"
+              }
+            },
+            "Property": "Matched Client ABNs"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4794f9c5dcab004c10db",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dashboard 5"
+              }
+            },
+            "Property": "Unmatched Client ABNs"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "429b82ce90507c42a711",
+  "position": {
+    "x": 738.75473741201949,
+    "y": 553.71954520844611,
+    "z": 5002,
+    "height": 166.32376827287493,
+    "width": 492.73416350839204,
+    "tabOrder": 5002
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Quality Checks"
+                    }
+                  },
+                  "Property": "Check"
+                }
+              },
+              "queryRef": "Data Quality Checks.Check",
+              "nativeQueryRef": "Check"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard 5"
+                    }
+                  },
+                  "Property": "Data Quality Check Count"
+                }
+              },
+              "queryRef": "Dashboard 5.Data Quality Check Count",
+              "nativeQueryRef": "Data Quality Check Count"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Quality Checks"
+                    }
+                  },
+                  "Property": "Severity"
+                }
+              },
+              "queryRef": "Data Quality Checks.Severity",
+              "nativeQueryRef": "Severity"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Data Quality Checks"
+                  }
+                },
+                "Property": "Severity"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "bef4fc2c08c2de120c45",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Quality Checks"
+              }
+            },
+            "Property": "Check"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c650b193204370a48376",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dashboard 5"
+              }
+            },
+            "Property": "Data Quality Check Count"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ba1f6fd561082190d669",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Quality Checks"
+              }
+            },
+            "Property": "Severity"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

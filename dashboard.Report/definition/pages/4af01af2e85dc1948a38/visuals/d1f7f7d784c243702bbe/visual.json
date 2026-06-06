@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "d1f7f7d784c243702bbe",
+  "position": {
+    "x": 391.98364008179959,
+    "y": 94.233128834355824,
+    "z": 2000,
+    "height": 149.85685071574642,
+    "width": 239.50920245398774,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard 5"
+                    }
+                  },
+                  "Property": "Unmatched Client ABNs"
+                }
+              },
+              "queryRef": "Dashboard 5.Unmatched Client ABNs",
+              "nativeQueryRef": "Unmatched Client ABNs"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dashboard 5"
+                  }
+                },
+                "Property": "Unmatched Client ABNs"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "9959eae0d2527c809801",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dashboard 5"
+              }
+            },
+            "Property": "Unmatched Client ABNs"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

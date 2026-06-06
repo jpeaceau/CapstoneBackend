@@ -1,0 +1,51 @@
+table 'Dashboard 3'
+	lineageTag: 0796e9e4-b7e4-4a10-a09a-d551c1186def
+
+	measure 'Total Estimated Population Reached' =
+			
+			SUM(device_reach_lga_population[est_total_population])
+		lineageTag: 09bc126a-efdb-4b95-a5c0-8f874aefa5da
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Working Age Population Reached' =
+			
+			SUM(device_reach_lga_population[est_working_age_population])
+		lineageTag: ac0d8773-6887-444c-801a-566dfef3a1d7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Median Age' =
+			
+			AVERAGE(device_reach_lga_population[est_pop_weighted_median_age])
+		lineageTag: 5d1d1967-49fe-43f3-ba39-5d8f89faed6a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Median Household Income' =
+			
+			AVERAGE(device_reach_lga_population[est_pop_weighted_median_hh_income])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 425444c0-d2d3-4813-8f10-7cdaf0271903
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Distinct Estimated Population Reached' =
+			
+			MAX(device_reach_lga_population[est_total_population])
+		lineageTag: 4b819a98-dd53-4bb1-b479-d91566c4405d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Dashboard 3' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

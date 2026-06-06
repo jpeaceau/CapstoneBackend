@@ -1,0 +1,124 @@
+table dim_client
+	lineageTag: b4756474-29eb-40fe-9800-dc34c6b8a48e
+
+	column client_no
+		dataType: int64
+		formatString: 0
+		lineageTag: 97226bfb-9e08-4e2f-a0a0-74d045657376
+		summarizeBy: none
+		sourceColumn: client_no
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_type
+		dataType: string
+		lineageTag: ea310ff8-a91b-4550-8bb5-fcb23baf4bef
+		summarizeBy: none
+		sourceColumn: client_type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_fee_status
+		dataType: string
+		lineageTag: ae4f3fa7-4911-4211-bca3-f72f036711b6
+		summarizeBy: none
+		sourceColumn: client_fee_status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column industry_category
+		dataType: string
+		lineageTag: 392414b1-b956-44c2-9c83-02d63700d162
+		summarizeBy: none
+		sourceColumn: industry_category
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column licencee
+		dataType: string
+		lineageTag: ba7bb266-921c-49f0-a532-917cb774eefb
+		summarizeBy: none
+		sourceColumn: licencee
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column trading_name
+		dataType: string
+		lineageTag: e74ff62b-4e98-4097-98ed-f5206965353c
+		summarizeBy: none
+		sourceColumn: trading_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column acn
+		dataType: string
+		lineageTag: 33204505-bb7c-4878-a138-f3287caf5f76
+		summarizeBy: none
+		sourceColumn: acn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column abn
+		dataType: string
+		lineageTag: 8f60742c-c01a-4fe5-a076-5bcd38cbfbdf
+		summarizeBy: none
+		sourceColumn: abn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column postal_suburb
+		dataType: string
+		lineageTag: 9290030d-c6bf-44f4-a020-75398543022d
+		summarizeBy: none
+		sourceColumn: postal_suburb
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column postal_postcode
+		dataType: string
+		lineageTag: 43c0183b-349e-46cc-b550-7f311a89008f
+		summarizeBy: none
+		sourceColumn: postal_postcode
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_client = m
+		mode: import
+		source =
+				let
+				    DBSource = let
+				    Source = DuckDbSource,
+				    Tables = Table.SelectRows(Source, each [Kind] = "Table")
+				in
+				    Source,
+				    #"Filtered Rows" = Table.SelectRows(DBSource, each ([Name] = """master"".""conform"".""acnc_entity""" or [Name] = """master"".""conform"".""client_bsl_flags""" or [Name] = """master"".""conform"".""dim_client""" or [Name] = """master"".""conform"".""dim_licence""" or [Name] = """master"".""conform"".""dim_site""" or [Name] = """master"".""conform"".""dim_transmitter""" or [Name] = """master"".""conform"".""lga_region""" or [Name] = """master"".""mart"".""device_reach_lga_population""" or [Name] = """master"".""mart"".""device_reach_sal_population""")),
+				    dim_client_conform_master1 = #"Filtered Rows"{[Item="dim_client",Schema="conform",Catalog="master"]}[Data]
+				in
+				    dim_client_conform_master1
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

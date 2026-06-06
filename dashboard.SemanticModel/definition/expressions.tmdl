@@ -1,0 +1,7 @@
+expression DbPath = "C:/Users/User/Downloads/CapstoneBackend-master/CapstoneBackend-master/data/master.duckdb" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 9563896d-b7e6-45d6-a4fa-cbeaa99d91aa
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

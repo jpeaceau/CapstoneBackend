@@ -1,0 +1,220 @@
+table acnc_entity
+	lineageTag: ddd19bcc-2d92-4b2d-be76-b303a3615477
+
+	column abn
+		dataType: int64
+		formatString: 0
+		lineageTag: f8e5910b-69d1-4483-b5ee-54e7c9f8d723
+		summarizeBy: sum
+		sourceColumn: abn
+
+		annotation SummarizationSetBy = Automatic
+
+	column charity_legal_name
+		dataType: string
+		lineageTag: a82f28a5-830d-43c5-bfeb-90fa13779f79
+		summarizeBy: none
+		sourceColumn: charity_legal_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column other_organisation_names
+		dataType: string
+		lineageTag: e8b7c090-f148-4bf7-805e-8dbe5a5b95d5
+		summarizeBy: none
+		sourceColumn: other_organisation_names
+
+		annotation SummarizationSetBy = Automatic
+
+	column charity_status
+		dataType: string
+		lineageTag: ea312e92-c80d-4dbb-880e-f18c7489477e
+		summarizeBy: none
+		sourceColumn: charity_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column registration_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 80b3ef24-6b43-4857-927c-98098dfe83d4
+		summarizeBy: none
+		sourceColumn: registration_date
+
+		variation Variation
+			isDefault
+			relationship: 3d1ad06b-b545-4a4e-82ba-d9201256d8da
+			defaultHierarchy: LocalDateTable_c16884a5-c90a-4d99-bace-1c733828450a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column charity_size
+		dataType: string
+		lineageTag: 1094fa55-874f-48ef-b86d-303bfebbab74
+		summarizeBy: none
+		sourceColumn: charity_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column dgr_endorsement
+		dataType: string
+		lineageTag: 93794169-fcf6-4722-943f-f927428a81e6
+		summarizeBy: none
+		sourceColumn: dgr_endorsement
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_advancing_religion
+		dataType: string
+		lineageTag: eaec4070-73a4-4daa-8072-2e106f7d3f00
+		summarizeBy: none
+		sourceColumn: is_advancing_religion
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_advancing_education
+		dataType: string
+		lineageTag: 3144240b-4157-4058-8c6e-50a8805c4288
+		summarizeBy: none
+		sourceColumn: is_advancing_education
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_advancing_culture
+		dataType: string
+		lineageTag: d846b2e6-8826-46c0-9308-481ee21b7149
+		summarizeBy: none
+		sourceColumn: is_advancing_culture
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_advancing_social_welfare
+		dataType: string
+		lineageTag: bfb215e1-4722-4f23-8ff8-6b3b51ab1393
+		summarizeBy: none
+		sourceColumn: is_advancing_social_welfare
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_pbi
+		dataType: string
+		lineageTag: 43f989df-81c4-460c-9440-edf14a7e53e1
+		summarizeBy: none
+		sourceColumn: is_pbi
+
+		annotation SummarizationSetBy = Automatic
+
+	column benefits_aboriginal_tsi
+		dataType: string
+		lineageTag: e3fa5b29-6f3a-45ae-b590-0d451d198dfc
+		summarizeBy: none
+		sourceColumn: benefits_aboriginal_tsi
+
+		annotation SummarizationSetBy = Automatic
+
+	column benefits_females
+		dataType: string
+		lineageTag: 54521d84-c5a9-4d8e-9779-2f84379500ac
+		summarizeBy: none
+		sourceColumn: benefits_females
+
+		annotation SummarizationSetBy = Automatic
+
+	column benefits_financially_disadvantaged
+		dataType: string
+		lineageTag: c4fc349c-bad0-484c-905e-5daafacec18c
+		summarizeBy: none
+		sourceColumn: benefits_financially_disadvantaged
+
+		annotation SummarizationSetBy = Automatic
+
+	column benefits_general_community
+		dataType: string
+		lineageTag: 193cf1c3-3040-4e5e-a079-9663ab341dcf
+		summarizeBy: none
+		sourceColumn: benefits_general_community
+
+		annotation SummarizationSetBy = Automatic
+
+	column benefits_disabled
+		dataType: string
+		lineageTag: 807172b7-3f2c-4451-8852-c04d7ed9542e
+		summarizeBy: none
+		sourceColumn: benefits_disabled
+
+		annotation SummarizationSetBy = Automatic
+
+	column benefits_rural_regional_remote
+		dataType: string
+		lineageTag: c9a73ac8-45fd-4900-be5d-5284236aca1d
+		summarizeBy: none
+		sourceColumn: benefits_rural_regional_remote
+
+		annotation SummarizationSetBy = Automatic
+
+	column benefits_religion
+		dataType: string
+		lineageTag: 3e2c662e-2316-41ac-a6bd-db0366433560
+		summarizeBy: none
+		sourceColumn: benefits_religion
+
+		annotation SummarizationSetBy = Automatic
+
+	column benefits_youth
+		dataType: string
+		lineageTag: 08c32866-1a1d-490d-a5b0-903a213fbd65
+		summarizeBy: none
+		sourceColumn: benefits_youth
+
+		annotation SummarizationSetBy = Automatic
+
+	column benefits_elderly
+		dataType: string
+		lineageTag: 2bc026df-f810-4cb1-ba79-c3b7914ba698
+		summarizeBy: none
+		sourceColumn: benefits_elderly
+
+		annotation SummarizationSetBy = Automatic
+
+	column benefits_ethnic_groups
+		dataType: string
+		lineageTag: 07dd2481-962b-4cc2-b6e4-dbb23ffa0440
+		summarizeBy: none
+		sourceColumn: benefits_ethnic_groups
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_synced
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fff0242a-e6fe-45ab-ae10-468f3b85b883
+		summarizeBy: none
+		sourceColumn: last_synced
+
+		variation Variation
+			isDefault
+			relationship: 73fc8b67-c5b3-4bd0-9e89-b0dd30fec64d
+			defaultHierarchy: LocalDateTable_09ea73e8-603e-4b1c-a019-beae3254d9a2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition acnc_entity = m
+		mode: import
+		source =
+				let
+				    DBSource = let
+				    Source = DuckDbSource,
+				    Tables = Table.SelectRows(Source, each [Kind] = "Table")
+				in
+				    Source,
+				    #"Filtered Rows" = Table.SelectRows(DBSource, each ([Name] = """master"".""conform"".""acnc_entity""")),
+				    acnc_entity_conform_master1 = #"Filtered Rows"{[Item="acnc_entity",Schema="conform",Catalog="master"]}[Data]
+				in
+				    acnc_entity_conform_master1
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,140 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "a3b087574bea415401a9",
+  "position": {
+    "x": 738.75473741201949,
+    "y": 259.88088792636711,
+    "z": 5001,
+    "height": 230.774228478614,
+    "width": 541.24526258798051,
+    "tabOrder": 5001
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dataset Completeness"
+                    }
+                  },
+                  "Property": "Dataset"
+                }
+              },
+              "queryRef": "Dataset Completeness.Dataset",
+              "nativeQueryRef": "Dataset"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dataset Completeness"
+                    }
+                  },
+                  "Property": "Dataset Records"
+                }
+              },
+              "queryRef": "Dataset Completeness.Dataset Records",
+              "nativeQueryRef": "Dataset Records"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dataset Completeness"
+                    }
+                  },
+                  "Property": "Dataset Complete"
+                }
+              },
+              "queryRef": "Dataset Completeness.Dataset Complete",
+              "nativeQueryRef": "Dataset Complete"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dataset Completeness"
+                    }
+                  },
+                  "Property": "Dataset % Complete"
+                }
+              },
+              "queryRef": "Dataset Completeness.Dataset % Complete",
+              "nativeQueryRef": "Dataset % Complete"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "0b0bec2e4b3607289e5a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dataset Completeness"
+              }
+            },
+            "Property": "Dataset"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "3b941dfd8e70e74d019c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dataset Completeness"
+              }
+            },
+            "Property": "Dataset Records"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "047b22e024102c1d5e73",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dataset Completeness"
+              }
+            },
+            "Property": "Dataset Complete"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "067f4074204478497d4b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dataset Completeness"
+              }
+            },
+            "Property": "Dataset % Complete"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

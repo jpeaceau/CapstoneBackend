@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "226e97cb9b2b556a29d0",
+  "position": {
+    "x": 683.8445807770961,
+    "y": 94.233128834355824,
+    "z": 3000,
+    "height": 149.85685071574642,
+    "width": 238.85480572597137,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard 5"
+                    }
+                  },
+                  "Property": "Missing Coordinates"
+                }
+              },
+              "queryRef": "Dashboard 5.Missing Coordinates",
+              "nativeQueryRef": "Missing Coordinates"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dashboard 5"
+                  }
+                },
+                "Property": "Missing Coordinates"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "9bc46950082c007098d5",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dashboard 5"
+              }
+            },
+            "Property": "Missing Coordinates"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

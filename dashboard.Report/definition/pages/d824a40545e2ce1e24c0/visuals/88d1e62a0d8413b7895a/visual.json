@@ -1,0 +1,103 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "88d1e62a0d8413b7895a",
+  "position": {
+    "x": 0,
+    "y": 275.50102249488754,
+    "z": 7005,
+    "height": 77.873210633946826,
+    "width": 198.93660531697341,
+    "tabOrder": 7005
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cbf_application"
+                    }
+                  },
+                  "Property": "application_approved"
+                }
+              },
+              "queryRef": "cbf_application.application_approved",
+              "nativeQueryRef": "application_approved",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "cbf_application"
+                  }
+                },
+                "Property": "application_approved"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "orientation": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "53d2ca625903b8897902",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "cbf_application"
+              }
+            },
+            "Property": "application_approved"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

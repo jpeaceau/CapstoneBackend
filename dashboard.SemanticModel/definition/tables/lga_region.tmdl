@@ -1,0 +1,71 @@
+table lga_region
+	lineageTag: 2090f2b1-ab5a-4dce-bded-28e13717d2dc
+
+	column lga_code
+		dataType: string
+		lineageTag: ba611c6a-4537-418f-a59d-9e6c68048384
+		summarizeBy: none
+		sourceColumn: lga_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column lga_name
+		dataType: string
+		lineageTag: bd161e30-e0e6-4587-b271-94a2f7442d87
+		summarizeBy: none
+		sourceColumn: lga_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column lga_start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 620f7d33-408a-48ef-a683-630229ca4c32
+		summarizeBy: none
+		sourceColumn: lga_start_date
+
+		variation Variation
+			isDefault
+			relationship: 7cef2be8-8bed-45bf-a4a7-5fe6a4adc233
+			defaultHierarchy: LocalDateTable_d2c6a09c-c804-4e56-8e37-cfe35f5cbefd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column state
+		dataType: string
+		lineageTag: ca1da929-9e2b-4b6f-9c39-5ac0ebea0417
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_sqkm
+		dataType: double
+		lineageTag: d23d2c38-9e71-4fd4-aa0a-64e57e984bf4
+		summarizeBy: sum
+		sourceColumn: area_sqkm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition lga_region = m
+		mode: import
+		source =
+				let
+				    DBSource = let
+				    Source = DuckDbSource,
+				    Tables = Table.SelectRows(Source, each [Kind] = "Table")
+				in
+				    Source,
+				    #"Filtered Rows" = Table.SelectRows(DBSource, each ([Name] = """master"".""conform"".""acnc_entity""" or [Name] = """master"".""conform"".""client_bsl_flags""" or [Name] = """master"".""conform"".""dim_client""" or [Name] = """master"".""conform"".""dim_licence""" or [Name] = """master"".""conform"".""dim_site""" or [Name] = """master"".""conform"".""dim_transmitter""" or [Name] = """master"".""conform"".""lga_region""" or [Name] = """master"".""mart"".""device_reach_lga_population""" or [Name] = """master"".""mart"".""device_reach_sal_population""")),
+				    lga_region_conform_master1 = #"Filtered Rows"{[Item="lga_region",Schema="conform",Catalog="master"]}[Data]
+				in
+				    lga_region_conform_master1
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

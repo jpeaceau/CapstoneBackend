@@ -1,0 +1,75 @@
+relationship 3d1ad06b-b545-4a4e-82ba-d9201256d8da
+	joinOnDateBehavior: datePartOnly
+	fromColumn: acnc_entity.registration_date
+	toColumn: LocalDateTable_c16884a5-c90a-4d99-bace-1c733828450a.Date
+
+relationship 73fc8b67-c5b3-4bd0-9e89-b0dd30fec64d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: acnc_entity.last_synced
+	toColumn: LocalDateTable_09ea73e8-603e-4b1c-a019-beae3254d9a2.Date
+
+relationship 1f414826-105a-4d91-b8c9-c903b430a900
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_licence.date_issued
+	toColumn: LocalDateTable_5db4e70e-000b-4a18-98f5-7619d3d59062.Date
+
+relationship 554aa815-32e4-4014-8178-090f6299cdbb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_licence.date_of_effect
+	toColumn: LocalDateTable_f89038dc-b083-4b34-9ff6-e5c3eccf4a5c.Date
+
+relationship f4e45801-c2c5-4e85-9221-58b3e54b523d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_licence.date_of_expiry
+	toColumn: LocalDateTable_a038184b-838a-446e-85b2-3d0b6ff848f0.Date
+
+relationship 7cef2be8-8bed-45bf-a4a7-5fe6a4adc233
+	joinOnDateBehavior: datePartOnly
+	fromColumn: lga_region.lga_start_date
+	toColumn: LocalDateTable_d2c6a09c-c804-4e56-8e37-cfe35f5cbefd.Date
+
+relationship AutoDetected_5b5b0075-e5c9-4afb-ad4a-de8ad1bee20a
+	fromColumn: dim_transmitter.SITE_ID
+	toColumn: dim_site.site_id
+
+relationship AutoDetected_3d5fb042-fcb4-44ef-abbd-094ed4de87f9
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: client_bsl_flags.CLIENT_NO
+	toColumn: dim_client.client_no
+
+relationship AutoDetected_277501bd-75f4-4bb9-b95a-732da5e1edd8
+	fromColumn: dim_licence.client_no
+	toColumn: dim_client.client_no
+
+relationship AutoDetected_93057614-0020-4531-a54b-b1b8e37d596d
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: device_reach_lga_population.sdd_id
+	toColumn: device_reach_sal_population.sdd_id
+
+relationship AutoDetected_82a09ae7-af44-4915-a5a7-116ce490a823
+	fromColumn: cbf_application.abn
+	toColumn: ABN_Client.abn
+
+relationship AutoDetected_2415990b-ab5e-481b-9e4b-f0d0ce8846c8
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromColumn: dim_client.abn
+	toColumn: ABN_Client.abn
+
+relationship 6e7303a8-6826-4ac6-87a4-3bf8b7b96a43
+	joinOnDateBehavior: datePartOnly
+	fromColumn: RefreshMetadata.RefreshDateTime
+	toColumn: LocalDateTable_8542d742-fa2c-479b-b7f7-27f586797bb0.Date
+
+relationship 6be5c973-288d-4ef9-8e84-45d950b255f9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: RefreshMetadata.RefreshDate
+	toColumn: LocalDateTable_fdf0c3a6-1019-4eeb-bf2b-305460658d24.Date
+
+relationship eef62256-8bf1-4e49-952b-bf41ac2d4e53
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cbf_application.application_date
+	toColumn: LocalDateTable_871ff7fc-75e0-498b-9281-cc68c124329e.Date
+

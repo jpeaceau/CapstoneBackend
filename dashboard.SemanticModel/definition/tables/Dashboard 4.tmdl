@@ -1,0 +1,193 @@
+table 'Dashboard 4'
+	lineageTag: b928495e-cf20-4c83-ad4c-04119cf35a60
+
+	measure 'Funding Indigenous %' =
+			
+			VAR IndigenousClientNos =
+			    CALCULATETABLE(
+			        VALUES(dim_licence[client_no]),
+			        dim_licence[community_interest] = "Indigenous"
+			    )
+			
+			VAR IndigenousABNs =
+			    CALCULATETABLE(
+			        VALUES(dim_client[abn]),
+			        TREATAS(IndigenousClientNos, dim_client[client_no]),
+			        NOT(ISBLANK(dim_client[abn]))
+			    )
+			
+			VAR IndigenousFunding =
+			    CALCULATE(
+			        [Total Allocated],
+			        TREATAS(IndigenousABNs, cbf_application[abn])
+			    )
+			
+			RETURN
+			    DIVIDE(
+			        IndigenousFunding,
+			        [Total Allocated]
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: fbd65801-5af2-48a0-b6a3-228432b56775
+
+	measure 'Funding Regional Remote %' =
+			
+			VAR RegionalRemoteClientNos =
+			    CALCULATETABLE(
+			        VALUES(client_bsl_flags[CLIENT_NO]),
+			        client_bsl_flags[is_regional] = "true"
+			            || client_bsl_flags[is_remote] = "true"
+			    )
+			
+			VAR RegionalRemoteABNs =
+			    CALCULATETABLE(
+			        VALUES(dim_client[abn]),
+			        TREATAS(RegionalRemoteClientNos, dim_client[client_no]),
+			        NOT(ISBLANK(dim_client[abn]))
+			    )
+			
+			VAR RegionalRemoteFunding =
+			    CALCULATE(
+			        [Total Allocated],
+			        TREATAS(RegionalRemoteABNs, cbf_application[abn])
+			    )
+			
+			RETURN
+			    DIVIDE(
+			        RegionalRemoteFunding,
+			        [Total Allocated]
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 54b63b93-9974-433f-a87f-602733cdab47
+
+	measure 'Funding Religious %' =
+			
+			VAR ReligiousClientNos =
+			    CALCULATETABLE(
+			        VALUES(client_bsl_flags[CLIENT_NO]),
+			        client_bsl_flags[is_christian] = "true"
+			            || client_bsl_flags[is_muslim] = "true"
+			    )
+			
+			VAR ReligiousABNs =
+			    CALCULATETABLE(
+			        VALUES(dim_client[abn]),
+			        TREATAS(ReligiousClientNos, dim_client[client_no]),
+			        NOT(ISBLANK(dim_client[abn]))
+			    )
+			
+			VAR ReligiousFunding =
+			    CALCULATE(
+			        [Total Allocated],
+			        TREATAS(ReligiousABNs, cbf_application[abn])
+			    )
+			
+			RETURN
+			    DIVIDE(
+			        ReligiousFunding,
+			        [Total Allocated]
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 35fdad7d-6546-48d0-b660-a982ce338703
+
+	measure 'Total Allocated by Licence' =
+			
+			VAR SelectedClientNos =
+			    VALUES(dim_licence[client_no])
+			VAR SelectedABNs =
+			    CALCULATETABLE(
+			        VALUES(dim_client[abn]),
+			        TREATAS(SelectedClientNos, dim_client[client_no]),
+			        NOT(ISBLANK(dim_client[abn]))
+			    )
+			RETURN
+			    CALCULATE(
+			        [Total Allocated],
+			        TREATAS(SelectedABNs, cbf_application[abn])
+			    )
+		lineageTag: d69a5401-9113-44ce-946b-f012176e0f26
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Allocated by Location and Community' =
+			
+			VAR SelectedLocationClientNos =
+			    VALUES(client_bsl_flags[CLIENT_NO])
+			
+			VAR SelectedCommunityClientNos =
+			    VALUES(dim_licence[client_no])
+			
+			VAR MatchingClientNos =
+			    INTERSECT(
+			        SelectedLocationClientNos,
+			        SelectedCommunityClientNos
+			    )
+			
+			VAR MatchingABNs =
+			    CALCULATETABLE(
+			        VALUES(dim_client[abn]),
+			        TREATAS(MatchingClientNos, dim_client[client_no]),
+			        NOT(ISBLANK(dim_client[abn]))
+			    )
+			
+			RETURN
+			    CALCULATE(
+			        [Total Allocated],
+			        TREATAS(MatchingABNs, cbf_application[abn])
+			    )
+		lineageTag: aa0d0aee-802c-4c24-9d7b-9aa9158a5e19
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Funding % by Location' =
+			
+			DIVIDE(
+			    [Total Allocated by Location],
+			    CALCULATE(
+			        [Total Allocated by Location],
+			        ALL(client_bsl_flags[Location Focus])
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b8a2d870-a4e0-420e-a24a-75b580230df6
+
+	measure 'Organisation Count by Location' =
+			
+			VAR SelectedClientNos =
+			    VALUES(client_bsl_flags[CLIENT_NO])
+			RETURN
+			    COUNTROWS(SelectedClientNos)
+		formatString: 0
+		lineageTag: 1dcaa5ae-1e94-4224-b638-c7b82deef13c
+
+	measure 'Approval Rate by Location' =
+			
+			VAR SelectedClientNos =
+			    VALUES(client_bsl_flags[CLIENT_NO])
+			VAR SelectedABNs =
+			    CALCULATETABLE(
+			        VALUES(dim_client[abn]),
+			        TREATAS(SelectedClientNos, dim_client[client_no]),
+			        NOT(ISBLANK(dim_client[abn]))
+			    )
+			RETURN
+			    CALCULATE(
+			        [Approval Rate],
+			        TREATAS(SelectedABNs, cbf_application[abn])
+			    )
+		lineageTag: 3ca6a86b-8817-431a-9899-0b662f320e04
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Dashboard 4' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

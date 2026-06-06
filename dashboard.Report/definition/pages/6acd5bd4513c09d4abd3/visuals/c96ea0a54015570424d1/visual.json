@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "c96ea0a54015570424d1",
+  "position": {
+    "x": 0,
+    "y": 477.05521472392638,
+    "z": 7000,
+    "height": 242.78118609406954,
+    "width": 609.89775051124741,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "hundredPercentStackedBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "client_bsl_flags"
+                    }
+                  },
+                  "Property": "Location Focus"
+                }
+              },
+              "queryRef": "client_bsl_flags.Location Focus",
+              "nativeQueryRef": "Location Focus",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_licence"
+                    }
+                  },
+                  "Property": "community_interest"
+                }
+              },
+              "queryRef": "dim_licence.community_interest",
+              "nativeQueryRef": "community_interest"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard 4"
+                    }
+                  },
+                  "Property": "Total Allocated by Location and Community"
+                }
+              },
+              "queryRef": "Dashboard 4.Total Allocated by Location and Community",
+              "nativeQueryRef": "Total Allocated by Location and Community"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dashboard 4"
+                  }
+                },
+                "Property": "Total Allocated by Location and Community"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

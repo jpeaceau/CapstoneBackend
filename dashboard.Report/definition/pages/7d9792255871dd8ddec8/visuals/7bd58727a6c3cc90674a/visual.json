@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "7bd58727a6c3cc90674a",
+  "position": {
+    "x": 598.07255008121285,
+    "y": 94.943151055766108,
+    "z": 3000,
+    "height": 103.95235517054684,
+    "width": 319.48023822414729,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard 3"
+                    }
+                  },
+                  "Property": "Average Median Age"
+                }
+              },
+              "queryRef": "Dashboard 3.Average Median Age",
+              "nativeQueryRef": "Average Median Age"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dashboard 3"
+                  }
+                },
+                "Property": "Average Median Age"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "6535ebaeb78d5913d74b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dashboard 3"
+              }
+            },
+            "Property": "Average Median Age"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
