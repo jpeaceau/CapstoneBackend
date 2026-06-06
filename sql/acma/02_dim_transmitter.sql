@@ -11,7 +11,7 @@ SELECT
     CAST(sl.client_no AS BIGINT) AS client_no,
     CAST(d.licence_no AS TEXT) AS licence_no,
     SPLIT_PART(CAST(d.licence_no AS VARCHAR), '/', 1) AS base_licence_no,
-    TRY_CAST(SPLIT_PART(CAST(d.licence_no AS VARCHAR), '/', 2) AS INTEGER) AS sublicense_index,
+    COALESCE(TRY_CAST(SPLIT_PART(CAST(d.licence_no AS VARCHAR), '/', 2) AS INTEGER), 1) AS sublicense_index,
     
     -- Prefer Broadcast specs if available, fallback to Spectra
     CAST(COALESCE(ts.Carrier_Frequency, ts.Assign_Frequency, CAST(d.frequency AS BIGINT)) AS BIGINT) AS frequency,

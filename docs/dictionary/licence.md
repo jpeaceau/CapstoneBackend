@@ -8,7 +8,7 @@ Regulatory permission for radiocommunications granted to a client.
 |---|---|:-:|---|
 | `licence_no` | TEXT | no | Primary key (e.g. '12345/1'). |
 | `base_licence_no` | TEXT | no | Base licence number (e.g. '12345'). |
-| `sublicense_index` | INTEGER | yes | Suffix index (e.g. 1). |
+| `sublicense_index` | INTEGER | no | Suffix index (defaults to 1 if no suffix present). |
 | `client_no` | BIGINT | no | FK to Client. |
 | `licence_category_name` | TEXT | no | Literal categorising the licence. |
 | `licence_type_name` | TEXT | no | Literal identifying the licence type. |
