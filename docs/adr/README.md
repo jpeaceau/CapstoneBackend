@@ -70,6 +70,7 @@ What did we decide?
 | [0021](ADRs/0021-piecewise-threshold-area-weighting.md) | Piecewise threshold function for SAL-LGA area weighting | Accepted |
 | [0022](ADRs/0022-abstract-class-reach-inheritance.md) | Abstract class for materialised reach pattern | Accepted |
 | [0023](ADRs/0023-fact-grain-principle-and-concordance-independence.md) | Fact-grain principle and Concordance independence from facts | Accepted |
+| [0024](ADRs/0024-standardise-acma-licence-numbering.md) | Standardise ACMA licence numbering and sublicense indexing | Accepted |
 
 ADRs are individually backfilled as needed; see the template at
 [`_template.md`](_template.md).
