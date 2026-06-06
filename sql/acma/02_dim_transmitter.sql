@@ -9,7 +9,9 @@ SELECT
     d.sdd_id AS device_id,
     d.site_id,
     CAST(sl.client_no AS BIGINT) AS client_no,
-    SPLIT_PART(CAST(d.licence_no AS VARCHAR), '/', 1) AS licence_no, -- ADDED: Essential for correct join in training views
+    CAST(d.licence_no AS TEXT) AS licence_no,
+    SPLIT_PART(CAST(d.licence_no AS VARCHAR), '/', 1) AS base_licence_no,
+    TRY_CAST(SPLIT_PART(CAST(d.licence_no AS VARCHAR), '/', 2) AS INTEGER) AS sublicense_index,
     
     -- Prefer Broadcast specs if available, fallback to Spectra
     CAST(COALESCE(ts.Carrier_Frequency, ts.Assign_Frequency, CAST(d.frequency AS BIGINT)) AS BIGINT) AS frequency,
@@ -53,7 +55,7 @@ SELECT
 
 FROM staging.acma_spectra_device_details d
 LEFT JOIN staging.acma_spectra_licence sl
-    ON SPLIT_PART(CAST(d.licence_no AS VARCHAR), '/', 1) = SPLIT_PART(CAST(sl.licence_no AS VARCHAR), '/', 1)
+    ON CAST(d.licence_no AS VARCHAR) = CAST(sl.licence_no AS VARCHAR)
 -- Join to Broadcast Tech_spec using tech_spec_id
 LEFT JOIN (
     SELECT * FROM (

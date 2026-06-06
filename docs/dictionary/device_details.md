@@ -8,7 +8,9 @@ Technical specifications for a single transmitter device associated with a licen
 |---|---|:-:|---|
 | `sdd_id` | BIGINT | no | Primary key (System Device ID). |
 | `site_id` | BIGINT | yes | FK to Site (0..1 relationship). |
-| `licence_no` | TEXT | no | FK to Licence (suffix-stripped). |
+| `licence_no` | TEXT | no | FK to Licence (full identifier). |
+| `base_licence_no` | TEXT | no | Base licence number identifier. |
+| `sublicense_index` | INTEGER | yes | Suffix index identifier. |
 | `tech_spec_id` | BIGINT | yes | Technical specification ID from broadcast `.mdb`. |
 | `primary_sal_code` | TEXT | yes | Primary Suburb code for the device (nullable if unsited). |
 | `primary_lga_code` | BIGINT | yes | Primary LGA code for the device (nullable if unsited). |

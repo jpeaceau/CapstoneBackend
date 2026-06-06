@@ -13,9 +13,9 @@ acma_stock AS (
     SELECT 
         y.lga_code,
         y.year,
-        COUNT(DISTINCT CASE WHEN l.date_issued < CAST(y.year || '-01-01' AS DATE) AND l.is_broadcasting = true THEN l.licence_no END) AS existing_bc_license_count,
+        COUNT(DISTINCT CASE WHEN l.date_issued < CAST(y.year || '-01-01' AS DATE) AND l.is_broadcasting = true THEN l.base_licence_no END) AS existing_bc_license_count,
         COUNT(DISTINCT CASE WHEN l.date_issued < CAST(y.year || '-01-01' AS DATE) AND l.is_broadcasting = true THEN l.client_no END) AS existing_bc_client_count,
-        COUNT(DISTINCT CASE WHEN l.date_issued < CAST(y.year || '-01-01' AS DATE) THEN l.licence_no END) AS total_existing_license_count,
+        COUNT(DISTINCT CASE WHEN l.date_issued < CAST(y.year || '-01-01' AS DATE) THEN l.base_licence_no END) AS total_existing_license_count,
         COUNT(DISTINCT CASE WHEN l.date_issued < CAST(y.year || '-01-01' AS DATE) THEN l.client_no END) AS total_existing_client_count,
         COUNT(DISTINCT CASE WHEN l.date_issued < CAST(y.year || '-01-01' AS DATE) THEN t.device_id END) AS existing_transmitter_count,
         COUNT(DISTINCT CASE WHEN l.date_issued < CAST(y.year || '-01-01' AS DATE) AND t.site_id IS NOT NULL THEN t.site_id END) AS existing_site_count,
@@ -51,7 +51,7 @@ license_activity AS (
         SELECT 
             t.primary_lga_code AS lga_code,
             l.client_no,
-            l.licence_no AS base_licence_no,
+            l.base_licence_no,
             l.date_issued,
             MAX(t.eirp_w) as max_eirp,
             MIN(l.date_issued) OVER(PARTITION BY t.primary_lga_code, l.client_no) as entry_date
