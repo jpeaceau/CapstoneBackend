@@ -6,6 +6,12 @@ data/master.backup.duckdb
 data/source/**
 !data/source/abs_geo_raw/.gitkeep
 !data/source/abs_population/.gitkeep
+!data/source/cbf_application/field_mapping.yml
+!data/source/cbf_application/cbf_application.csv
+
+# Redundant ACMA extracts
+data/source/acma/extracted/
+data/source/acma/spectra/
 
 data/geo/**.gpkg
 data/geo/*.parquet
