@@ -13,6 +13,9 @@ data/source/**
 data/source/acma/extracted/
 data/source/acma/spectra/
 
+# Redundant ABS extracts
+data/source/abs/
+
 data/geo/**.gpkg
 data/geo/*.parquet
 data/exports/**
