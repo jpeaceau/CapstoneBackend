@@ -6,7 +6,9 @@ CREATE SCHEMA IF NOT EXISTS conform;
 
 CREATE OR REPLACE TABLE conform.dim_licence AS
 SELECT 
-    CAST(L.LICENCE_NO AS TEXT) AS licence_no,
+    -- Standardise to 'base/index' format
+    SPLIT_PART(CAST(L.LICENCE_NO AS VARCHAR), '/', 1) || '/' || 
+        COALESCE(NULLIF(SPLIT_PART(CAST(L.LICENCE_NO AS VARCHAR), '/', 2), ''), '1') AS licence_no,
     SPLIT_PART(CAST(L.LICENCE_NO AS VARCHAR), '/', 1) AS base_licence_no,
     COALESCE(TRY_CAST(SPLIT_PART(CAST(L.LICENCE_NO AS VARCHAR), '/', 2) AS INTEGER), 1) AS sublicense_index,
     CAST(L.CLIENT_NO AS BIGINT) AS client_no,
@@ -33,6 +35,14 @@ LEFT JOIN staging.acma_spectra_licence_status LS
     ON L.STATUS = LS.STATUS
 LEFT JOIN staging.acma_spectra_bsl B
     ON CAST(L.BSL_NO AS VARCHAR) = CAST(B.BSL_NO AS VARCHAR)
--- Strip the suffix from the Spectra Licence_No (e.g. '12345/1' -> '12345') to match Broadcast DB
-LEFT JOIN staging.acma_broadcast_licence BL 
+-- Deduplicate Broadcast Licence to avoid multiplying rows
+LEFT JOIN (
+    SELECT 
+        Licence_No,
+        MAX(Licence_Type) as Licence_Type,
+        MAX(Licence_Sub_Type) as Licence_Sub_Type,
+        MAX(Callsign) as Callsign
+    FROM staging.acma_broadcast_licence
+    GROUP BY Licence_No
+) BL 
     ON SPLIT_PART(CAST(L.LICENCE_NO AS VARCHAR), '/', 1) = CAST(BL.Licence_No AS VARCHAR);

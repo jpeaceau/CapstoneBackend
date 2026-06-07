@@ -9,8 +9,9 @@ SELECT
     d.sdd_id AS device_id,
     d.site_id,
     CAST(sl.client_no AS BIGINT) AS client_no,
-    -- Join with Licence table to ensure we have the full suffixed ID if available
-    COALESCE(CAST(sl.LICENCE_NO AS TEXT), CAST(d.licence_no AS TEXT)) AS licence_no,
+    -- Join with Licence table using standardized 'base/index' format
+    SPLIT_PART(COALESCE(CAST(sl.LICENCE_NO AS VARCHAR), CAST(d.licence_no AS VARCHAR)), '/', 1) || '/' || 
+        COALESCE(NULLIF(SPLIT_PART(COALESCE(CAST(sl.LICENCE_NO AS VARCHAR), CAST(d.licence_no AS VARCHAR)), '/', 2), ''), '1') AS licence_no,
     SPLIT_PART(COALESCE(CAST(sl.LICENCE_NO AS VARCHAR), CAST(d.licence_no AS VARCHAR)), '/', 1) AS base_licence_no,
     COALESCE(TRY_CAST(SPLIT_PART(COALESCE(CAST(sl.LICENCE_NO AS VARCHAR), CAST(d.licence_no AS VARCHAR)), '/', 2) AS INTEGER), 1) AS sublicense_index,
     
