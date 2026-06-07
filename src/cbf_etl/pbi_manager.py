@@ -7,15 +7,14 @@ log = logging.getLogger(__name__)
 
 def update_pbip_connectivity():
     """
-    Finds .pbip files in the current directory and updates ONLY the 'ProjectRoot' 
-    parameter value to the current absolute path. No other code is touched.
+    Finds .pbip files in the current directory and updates ONLY the 'DbPath' 
+    parameter value to the absolute path of the master.duckdb file.
     """
     try:
         root_path = os.getcwd()
+        db_path = os.path.join(root_path, "data", "master.duckdb")
         # Use forward slashes for the parameter value as they are most reliable in M-code
-        normalized_root = root_path.replace("\\", "/")
-        if not normalized_root.endswith("/"):
-            normalized_root += "/"
+        normalized_db_path = db_path.replace("\\", "/")
             
         pbip_files = glob.glob("*.pbip")
         if not pbip_files:
@@ -38,24 +37,24 @@ def update_pbip_connectivity():
                 with open(tmdl_file, "r", encoding="utf-8") as f:
                     content = f.read()
 
-                # Regex to find 'expression ProjectRoot = "..."'
+                # Regex to find 'expression DbPath = "..."'
                 # We ONLY capture the value inside the quotes to be extremely surgical.
-                pattern = r'(expression\s+ProjectRoot\s*=\s*")([^"]+)(")'
+                pattern = r'(expression\s+DbPath\s*=\s*")([^"]+)(")'
                 
                 if re.search(pattern, content):
                     found = True
-                    new_content = re.sub(pattern, rf'\1{normalized_root}\3', content)
+                    new_content = re.sub(pattern, rf'\1{normalized_db_path}\3', content)
                     
                     if content != new_content:
                         with open(tmdl_file, "w", encoding="utf-8") as f:
                             f.write(new_content)
-                        log.info(f"Updated {os.path.basename(tmdl_file)}: ProjectRoot synchronized.")
+                        log.info(f"Updated {os.path.basename(tmdl_file)}: DbPath synchronized.")
                         updated = True
             
             if not found:
-                log.warning(f"Could not find 'ProjectRoot' parameter in {pbip_name} metadata.")
+                log.warning(f"Could not find 'DbPath' parameter in {pbip_name} metadata.")
             elif not updated:
-                log.debug(f"ProjectRoot in {pbip_name} is already up to date.")
+                log.debug(f"DbPath in {pbip_name} is already up to date.")
                 
     except Exception as e:
         log.error(f"Failed to update Power BI connectivity: {e}")
