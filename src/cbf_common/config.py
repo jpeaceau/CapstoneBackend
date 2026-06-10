@@ -22,7 +22,7 @@ class Settings(BaseSettings):
 
     # Values populated by load_data_sources()
     acma_spectra_url: str = ""
-    acma_broadcast_url: str = ""
+    acma_broadcast_index_url: str = ""
     acnc_register_url: str = ""
     abs_asgs_index_url: str = ""
 
@@ -39,7 +39,7 @@ class Settings(BaseSettings):
             
         if "acma" in data:
             self.acma_spectra_url = data["acma"].get("spectra_url", "")
-            self.acma_broadcast_url = data["acma"].get("broadcast_url", "")
+            self.acma_broadcast_index_url = data["acma"].get("broadcast_index_url", "")
             
         if "acnc" in data:
             self.acnc_register_url = data["acnc"].get("register_url", "")

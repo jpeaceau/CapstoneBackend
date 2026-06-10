@@ -87,12 +87,10 @@ class ABSScraper:
 class ACMAScraper:
     """Scraper for discovering latest ACMA broadcast download links."""
     
-    BASE_URL = "https://www.acma.gov.au/list-transmitters-licence-broadcast"
-
     def get_latest_broadcast_zip(self) -> Optional[str]:
         """Find the latest BroadcastingTransmitterAccess.zip link."""
         try:
-            r = requests.get(self.BASE_URL, timeout=30)
+            r = requests.get(settings.acma_broadcast_index_url, timeout=30)
             r.raise_for_status()
             soup = BeautifulSoup(r.text, 'html.parser')
             
@@ -108,7 +106,7 @@ class ACMAScraper:
                     log.info(f"Discovered ACMA Broadcast ZIP: {href}")
                     return href
             
-            log.warning("Could not find BroadcastingTransmitterAccess.zip link on ACMA page.")
+            log.warning(f"Could not find BroadcastingTransmitterAccess.zip link on {settings.acma_broadcast_index_url}")
             return None
         except Exception as e:
             log.error(f"Failed to scrape ACMA page: {e}")
@@ -194,8 +192,8 @@ def fetch_acma_broadcast(force: bool = False) -> Optional[Path]:
     url = scraper.get_latest_broadcast_zip()
     
     if not url:
-        # Fallback to config if scraper fails
-        url = settings.acma_broadcast_url
+        log.error("Could not discover ACMA Broadcast URL. Scraping failed.")
+        return None
         
     dest = settings.source_dir / "acma" / "BroadcastTransmitterAccess.zip"
     success, changed = download_file(url, dest, "ACMA_BROADCAST_URL", force)

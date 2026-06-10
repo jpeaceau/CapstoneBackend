@@ -3,7 +3,7 @@
 
 acma:
   spectra_url: "https://web.acma.gov.au/rrl-updates/spectra_rrl.zip"
-  broadcast_url: "https://www.acma.gov.au/sites/default/files/2026-02/BroadcastTransmitterAccess.zip"
+  broadcast_index_url: "https://www.acma.gov.au/list-transmitters-licence-broadcast"
 
 acnc:
   register_url: "https://data.gov.au/data/dataset/b050b242-4487-4306-abf5-07ca073e5594/resource/8fb32972-24e9-4c95-885e-7140be51be8a/download/datadotgov_main.csv"
